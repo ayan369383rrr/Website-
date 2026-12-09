@@ -18,14 +18,18 @@
   --text:#F8FAFC; --muted:#9298AC; --muted2:#6E7490;
   --green:#34D399; --amber:#FBBF24; --red:#F87171;
   --radius:20px;
+  --scrollGlow:0;
+  --marqueeDur:26s;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45);
   --glow:0 0 0 1px rgba(139,92,246,.35),0 10px 36px rgba(98,70,234,.45);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
+html.lenis{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
 section,.sec-head,.view,footer{scroll-margin-top:88px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;
-  background-image:radial-gradient(900px 480px at 85% -10%,rgba(98,70,234,.28),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(139,92,246,.14),transparent 60%)}
+  background-image:radial-gradient(900px 480px at calc(85% - var(--scrollGlow,0)*40%) calc(-10% + var(--scrollGlow,0)*35%),rgba(98,70,234,.28),transparent 60%),radial-gradient(700px 420px at calc(-10% + var(--scrollGlow,0)*25%) calc(30% + var(--scrollGlow,0)*25%),rgba(139,92,246,.14),transparent 60%)}
 img{max-width:100%}
 a{color:var(--accent)}
 button,input,select{font:inherit;color:inherit}
@@ -36,6 +40,14 @@ h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em;font-family:"Space Grot
 p{margin:0}
 .view{display:none}
 .view.active{display:block}
+/* View transitions (additive only): keyframes start from the element's natural
+   visible state and fill is none, so if the animation never runs the view is
+   simply already visible. Never opacity:0 by default. */
+.view.view-enter{animation:viewIn .5s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.view.view-exit{animation:viewOut .18s ease-in forwards}
+@keyframes viewOut{from{opacity:1}to{opacity:0}}
+@keyframes navItemIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .hidden{display:none!important}
 /* Header */
 header{position:sticky;top:0;z-index:40;background:rgba(9,10,18,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
@@ -50,6 +62,9 @@ header{position:sticky;top:0;z-index:40;background:rgba(9,10,18,.88);backdrop-fi
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:14px;padding:13px 22px;min-height:48px;transition:transform .15s ease,box-shadow .2s ease,background .15s ease,border-color .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
+.btn-primary:active{box-shadow:0 0 0 3px rgba(139,92,246,.4),0 8px 24px rgba(98,70,234,.55)}
+/* Global press feedback (transform/opacity only, <=250ms). */
+.chip:active,.nav nav a:active{transform:scale(.97)}
 .btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 8px 24px rgba(98,70,234,.45)}
 .btn-primary:hover{box-shadow:0 12px 32px rgba(98,70,234,.6)}
 .btn-white{background:var(--surface2);color:var(--text);border:1.5px solid var(--line)}
@@ -91,7 +106,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(9,10,18,.88);backdrop-fi
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 /* Marquee */
 .marquee{background:var(--surface);border-bottom:1px solid var(--line2);overflow:hidden;padding:14px 0}
-.marquee-track{display:flex;gap:14px;width:max-content;animation:marquee 26s linear infinite}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:marquee var(--marqueeDur,26s) linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track .mq-item{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 10px;font-weight:700;font-size:.92rem;white-space:nowrap;color:var(--text)}
 .marquee-track .mq-item img{height:26px;width:auto;object-fit:contain;background:#fff;border-radius:6px;padding:2px 6px}
@@ -123,6 +138,11 @@ select{background:var(--surface);color:var(--text);border:1.5px solid var(--line
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .2s ease,border-color .2s}
 .card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.45);box-shadow:var(--glow)}
+.card:active{transform:scale(.97)}
+/* 3D tilt (JS adds .tilting + inline rotateX/rotateY): logo lifts toward viewer. */
+.card.tilting{transform-style:preserve-3d;will-change:transform}
+.card.tilting .brand-logo,.card.tilting .gift-visual img{transform:translateZ(24px)}
+.brand-logo,.gift-visual img{transition:transform .25s ease}
 .card.featured{border-color:var(--accent);box-shadow:var(--glow)}
 .featured-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin:14px 20px 0;width:max-content}
 .card-top{padding:18px 20px 0;display:flex;align-items:flex-start;gap:14px}
@@ -145,6 +165,7 @@ select{background:var(--surface);color:var(--text);border:1.5px solid var(--line
 .vals span{font-size:.82rem;font-weight:700;color:var(--muted)}
 .val-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:40px;transition:transform .12s,background .15s}
 .val-btn:hover{transform:translateY(-1px)}
+.val-btn:active{transform:scale(1.12)}
 .val-btn[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .meta span{font-size:.78rem;font-weight:600;background:rgba(148,163,184,.12);border-radius:999px;padding:5px 10px;color:var(--muted)}
@@ -224,8 +245,18 @@ footer nav a:hover{color:#fff}
 .disclosure{border-top:1px solid rgba(255,255,255,.14);margin-top:28px;padding-top:20px;line-height:1.65;max-width:62rem}
 /* Modal */
 .overlay{position:fixed;inset:0;background:rgba(5,6,12,.72);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
-.overlay.open{display:flex}
-.sheet{background:var(--surface2);color:var(--text);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:26px;border:1px solid var(--line)}
+.overlay.open{display:flex;animation:overlayFade .25s ease-out}
+@keyframes overlayFade{from{opacity:0}to{opacity:1}}
+/* Purple wipe on open: sheet clips in top-down with a purple gradient sweep. */
+.overlay.open .sheet{animation:sheetWipe .45s cubic-bezier(.22,.9,.28,1)}
+@keyframes sheetWipe{0%{opacity:0;transform:translateY(26px) scale(.96);clip-path:inset(0 0 100% 0)}55%{opacity:1;clip-path:inset(0 0 0% 0)}100%{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0% 0)}}
+.overlay.open .sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(98,70,234,.55),rgba(139,92,246,.28) 55%,transparent);animation:wipeGlow .45s ease-out forwards}
+@keyframes wipeGlow{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:0;clip-path:inset(0 0 0 0)}}
+.overlay.closing{animation:overlayOut .2s ease-in forwards}
+@keyframes overlayOut{from{opacity:1}to{opacity:0}}
+.overlay.closing .sheet{animation:sheetOut .2s ease-in forwards}
+@keyframes sheetOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.98)}}
+.sheet{position:relative;background:var(--surface2);color:var(--text);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:26px;border:1px solid var(--line)}
 @media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:22px}}
 .sheet-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
 .sheet-head h2{font-size:1.45rem;font-weight:700}
@@ -267,6 +298,16 @@ footer nav a:hover{color:#fff}
   .menu-btn{display:inline-flex}
   .nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 20px 18px;gap:4px}
   .nav nav.open{display:flex}
+  /* Staggered menu entry (mobile only): items fade/slide in ~10ms apart, max ~70ms. */
+  .nav nav.open>*{animation:navItemIn .35s ease-out backwards}
+  .nav nav.open>*:nth-child(2){animation-delay:10ms}
+  .nav nav.open>*:nth-child(3){animation-delay:20ms}
+  .nav nav.open>*:nth-child(4){animation-delay:30ms}
+  .nav nav.open>*:nth-child(5){animation-delay:40ms}
+  .nav nav.open>*:nth-child(6){animation-delay:50ms}
+  .nav nav.open>*:nth-child(7){animation-delay:60ms}
+  .nav nav.open>*:nth-child(8){animation-delay:70ms}
+  .nav nav.open>*:nth-child(9){animation-delay:70ms}
   .nav nav a,.nav nav .btn{width:100%;text-align:left}
   .nav{position:relative}
 }
@@ -677,6 +718,15 @@ footer nav a:hover{color:#fff}
   var toastTimer = null;
   var vals = {};
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Smooth-scroll helpers: Lenis (when loaded) owns scrolling; fall back to native. */
+  function scrollToTop(){
+    if (window.__beastLenis) { try { window.__beastLenis.scrollTo(0, {immediate: true}); return; } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+  function scrollToTopSmooth(){
+    if (window.__beastLenis) { try { window.__beastLenis.scrollTo(0); return; } catch (e) {} }
+    window.scrollTo({top: 0, behavior: reduceMotion ? 'auto' : 'smooth'});
+  }
   var VIEWS = ['home','marketplace','how','faq','dashboard','profile','privacy','terms'];
 
   /* ---------- Local device records: my clicks + saved offers ---------- */
@@ -711,17 +761,35 @@ footer nav a:hover{color:#fff}
     document.getElementById('authGate').hidden = true;
     document.getElementById('siteContent').hidden = false;
     var name = currentViewName();
+    var prev = document.querySelector('.view.active');
+    var prevId = prev ? prev.id : null;
     VIEWS.forEach(function(v){
       var el = document.getElementById(v);
       if (el) el.classList.toggle('active', v === name);
     });
+    /* View transition (additive only): the incoming view fades/slides in
+       from its natural visible state; the outgoing view fades out fast.
+       No content is hidden by default — if the animation never runs, the
+       view is simply already visible. Timeouts clear the classes. */
+    if (!reduceMotion && prev && prevId !== name) {
+      prev.classList.add('active', 'view-exit');
+      setTimeout(function(){
+        prev.classList.remove('view-exit');
+        if (currentViewName() !== prevId) prev.classList.remove('active');
+      }, 200);
+      var incoming = document.getElementById(name);
+      if (incoming) {
+        incoming.classList.add('view-enter');
+        setTimeout(function(){ incoming.classList.remove('view-enter'); }, 550);
+      }
+    }
     document.querySelectorAll('[data-view-link]').forEach(function(a){
       if (a.getAttribute('data-view-link') === name) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
     if (name === 'dashboard') renderDashboard();
     if (name === 'profile') renderProfile();
-    window.scrollTo(0, 0);
+    scrollToTop();
     /* Views switch from display:none to block; observers created while a
        view was hidden may not re-fire, so re-check reveals explicitly. */
     if (window.__beastRevealCheck) window.__beastRevealCheck();
@@ -863,7 +931,7 @@ footer nav a:hover{color:#fff}
   document.getElementById('signOutBtn2').addEventListener('click', signOut);
   document.getElementById('signOutBtn3').addEventListener('click', signOut);
   document.getElementById('signInBtn').addEventListener('click', function(){
-    showGate(); window.scrollTo({top: 0, behavior: 'smooth'});
+    showGate(); scrollToTopSmooth();
   });
 
   var BRAND = {
@@ -974,20 +1042,26 @@ footer nav a:hover{color:#fff}
       document.getElementById('count').textContent = 'Could not load offers: ' + e.message;
     });
   });
-  async function handleOfferClick(id){
-    if (!currentUser) { showGate(); window.scrollTo({top: 0, behavior: 'smooth'}); toast('Sign up first to claim a gift card.'); return; }
+  async function handleOfferClick(id, btn){
+    if (!currentUser) { showGate(); scrollToTopSmooth(); toast('Sign up first to claim a gift card.'); return; }
     var offer = state ? state.offers.find(function(x){ return x.id === id; }) : null;
+    /* Claim-button loading state: "Claiming…" while the click is recorded,
+       "Opening…" briefly on success, restored on any no-link/error. */
+    var origLabel = null;
+    if (btn) { origLabel = btn.textContent; btn.disabled = true; btn.textContent = 'Claiming…'; }
+    function restoreBtn(){ if (btn) { btn.disabled = false; btn.textContent = origLabel; } }
     try {
       var r = await api('/api/click', {offerId: id});
       if (r.ok && r.url) {
         if (offer) recordMyClick(offer);
         if (state) state.clicks.push({offerId: id});
-        window.open(r.url, '_blank', 'noopener'); renderOffers();
+        if (btn) btn.textContent = 'Opening…';
+        setTimeout(function(){ window.open(r.url, '_blank', 'noopener'); renderOffers(); }, 300);
       }
-      else if (r.error === 'no-link') toast('This gift card has no link yet — the owner still needs to add one. Check back soon.');
-      else if (r.error === 'paused') toast('This offer is paused.');
-      else toast('Could not open this offer right now.');
-    } catch (e) { toast('Click could not be recorded: ' + e.message); }
+      else if (r.error === 'no-link') { restoreBtn(); toast('This gift card has no link yet — the owner still needs to add one. Check back soon.'); }
+      else if (r.error === 'paused') { restoreBtn(); toast('This offer is paused.'); }
+      else { restoreBtn(); toast('Could not open this offer right now.'); }
+    } catch (e) { restoreBtn(); toast('Click could not be recorded: ' + e.message); }
   }
   async function handleSlotClick(id){
     try {
@@ -1004,7 +1078,7 @@ footer nav a:hover{color:#fff}
     var us = e.target.closest ? e.target.closest('[data-unsave]') : null;
     if (us) { toggleSaved(us.getAttribute('data-unsave')); renderOffers(); return; }
     var oc = e.target.closest ? e.target.closest('[data-offer-click]') : null;
-    if (oc) { handleOfferClick(oc.getAttribute('data-offer-click')); return; }
+    if (oc) { handleOfferClick(oc.getAttribute('data-offer-click'), oc); return; }
     var sc = e.target.closest ? e.target.closest('[data-slot-click]') : null;
     if (sc) { e.preventDefault(); handleSlotClick(sc.getAttribute('data-slot-click')); return; }
     var d = e.target.closest ? e.target.closest('[data-details]') : null;
@@ -1039,18 +1113,27 @@ footer nav a:hover{color:#fff}
     document.getElementById('dTime').textContent = o.minutes ? ('~' + o.minutes + ' min') : '—';
     document.getElementById('dSteps').innerHTML = (o.steps || []).map(function(s){ return '<li><span aria-hidden="true">✓</span><span>' + esc(s) + '</span></li>'; }).join('') || '<li><span>Follow the instructions on the advertiser\'s page.</span></li>';
     document.getElementById('dMoreBody').textContent = 'Network: ' + (o.network || '—') + '. Action: ' + (o.action || '—') + '. Clicks so far: ' + clickCountFor(o.id) + '.' + (o.payout ? ' Payout shown on the card: ' + o.payout + '.' : '') + ' Eligibility, deadlines and reward details are set by the advertiser — see their page for the full terms.';
+    document.getElementById('dCta').disabled = false; /* reset any Claim loading state */
     refreshModalVals();
     detailsOverlay.classList.add('open');
     var closeBtn = detailsOverlay.querySelector('.x');
     if (closeBtn) closeBtn.focus();
   }
+  /* Purple wipe on close: quick fade-out, then remove .open (timeout is the
+     fallback so the overlay can never get stuck open). */
+  function closeDetails(){
+    if (!detailsOverlay.classList.contains('open')) return;
+    if (reduceMotion) { detailsOverlay.classList.remove('open'); return; }
+    detailsOverlay.classList.add('closing');
+    setTimeout(function(){ detailsOverlay.classList.remove('open', 'closing'); }, 200);
+  }
   document.getElementById('dCta').addEventListener('click', function(){
-    detailsOverlay.classList.remove('open');
-    if (currentDetailId) handleOfferClick(currentDetailId);
+    closeDetails();
+    if (currentDetailId) handleOfferClick(currentDetailId, this);
   });
-  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ detailsOverlay.classList.remove('open'); }); });
-  detailsOverlay.addEventListener('click', function(e){ if (e.target === detailsOverlay) detailsOverlay.classList.remove('open'); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') detailsOverlay.classList.remove('open'); });
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closeDetails); });
+  detailsOverlay.addEventListener('click', function(e){ if (e.target === detailsOverlay) closeDetails(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDetails(); });
 
   /* ---------- Dashboard + Profile (real records only) ---------- */
   function renderDashboard(){
@@ -1126,6 +1209,7 @@ footer nav a:hover{color:#fff}
     document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
       el.classList.add('in');
       el.style.opacity = ''; el.style.transform = ''; /* clear any stale inline hiding */
+      clearRevealDelay(el);
     });
   }
   function revealCheck(){
@@ -1133,19 +1217,45 @@ footer nav a:hover{color:#fff}
       var r = el.getBoundingClientRect();
       if (r.top < (window.innerHeight || 800) * 0.92 && r.bottom > 0) {
         el.classList.add('in'); el.style.opacity = ''; el.style.transform = '';
+        clearRevealDelay(el);
       }
     });
   }
   window.__beastRevealCheck = function(){ revealCheck(); setTimeout(forceReveal, 350); };
+  /* Card stagger uses transitionDelay; clear it once the reveal finishes so
+     later hover/press transitions are not delayed. */
+  function clearRevealDelay(el){
+    setTimeout(function(){ el.style.transitionDelay = ''; }, 750);
+  }
   if (!reduceMotion && 'IntersectionObserver' in window) {
     revealObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); clearRevealDelay(en.target); revealObserver.unobserve(en.target); } });
     }, {threshold: 0.12});
     document.querySelectorAll('.benefit, .preview-card, .step').forEach(function(el){ el.classList.add('reveal'); revealObserver.observe(el); });
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
   window.addEventListener('scroll', revealCheck, {passive: true});
+  /* ---------- Scroll-linked glow + marquee speed (transform/opacity only) ----------
+     One rAF-throttled passive scroll listener: --scrollGlow (0-1 scroll
+     progress) drifts the body's radial glows; the marquee speeds up while
+     scrolling and eases back to 26s after 400ms idle. Reduced motion skips it. */
+  var scrollFxTicking = false, marqueeIdleTimer = null;
+  function onScrollFx(){
+    if (reduceMotion) return;
+    if (scrollFxTicking) return;
+    scrollFxTicking = true;
+    requestAnimationFrame(function(){
+      scrollFxTicking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      document.documentElement.style.setProperty('--scrollGlow', p.toFixed(3));
+      document.documentElement.style.setProperty('--marqueeDur', '12s');
+      clearTimeout(marqueeIdleTimer);
+      marqueeIdleTimer = setTimeout(function(){ document.documentElement.style.setProperty('--marqueeDur', '26s'); }, 400);
+    });
+  }
+  window.addEventListener('scroll', onScrollFx, {passive: true});
   window.addEventListener('resize', revealCheck);
   setTimeout(forceReveal, 1500); /* safety net: never leave content hidden */
   function observeCards(){
@@ -1157,6 +1267,41 @@ footer nav a:hover{color:#fff}
     revealCheck();
   }
   function renderAll(){ if (!state) return; renderOffers(); renderDashboard(); renderProfile(); }
+
+  /* ---------- 3D tilt on gift cards (event delegation, dynamic cards included) ----------
+     Skipped entirely when reduced-motion is on, or on coarse pointers with no
+     hover (touch devices keep the tap press instead). Tilt max ~6deg toward the
+     pointer; the brand logo lifts via translateZ (.tilting). Reset on leave. */
+  var tiltOK = !reduceMotion && !(window.matchMedia('(pointer:coarse)').matches && !window.matchMedia('(hover:hover)').matches);
+  var tiltedCard = null;
+  function resetTilt(){
+    if (!tiltedCard) return;
+    tiltedCard.style.transform = '';
+    tiltedCard.classList.remove('tilting');
+    tiltedCard = null;
+  }
+  if (tiltOK) {
+    document.addEventListener('pointermove', function(e){
+      var card = (e.target && e.target.closest) ? e.target.closest('.card') : null;
+      if (!card) { resetTilt(); return; }
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      if (card !== tiltedCard) { resetTilt(); tiltedCard = card; card.classList.add('tilting'); }
+      card.style.transform = 'perspective(800px) rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg) translateY(-2px)';
+    }, {passive: true});
+    document.addEventListener('pointerout', function(e){
+      if (tiltedCard && e.target && e.target.closest && e.target.closest('.card') === tiltedCard) {
+        var rel = e.relatedTarget;
+        if (!rel || !rel.closest || rel.closest('.card') !== tiltedCard) resetTilt();
+      }
+    });
+    document.addEventListener('pointercancel', resetTilt);
+    /* Let the CSS :active press scale show instead of the tilt while tapping. */
+    document.addEventListener('pointerdown', function(e){
+      if (tiltedCard && e.target && e.target.closest && e.target.closest('.card') === tiltedCard) resetTilt();
+    });
+  }
 
   /* ---------- GSAP scroll reveals: REMOVED ----------
      Previously this loaded GSAP and ran a from-animation on every
@@ -1229,11 +1374,22 @@ footer nav a:hover{color:#fff}
       });
       (function animate(){
         requestAnimationFrame(animate);
+        /* Shared rAF: when Lenis is loaded, this loop drives it (the
+           standalone Lenis loop stops itself once the driver flips). */
+        if (window.__beastLenis) {
+          window.__beastLenisDriver = 'three';
+          try { window.__beastLenis.raf(performance.now()); } catch (e) {}
+        }
         if (!visible) return;
         var t = clock.getElapsedTime();
-        group.rotation.y = t * 0.45;
-        group.rotation.x = Math.sin(t * 0.5) * 0.08;
-        group.position.y = Math.sin(t * 1.1) * 0.18;
+        /* Scroll-linked rotation/tilt: as the hero scrolls away the box
+           turns a little further, leans and sinks slightly, then settles
+           (progress clamped 0-1). The base float is kept. Reduced motion
+           never reaches here (initThree returns early). */
+        var scrollP = Math.min(Math.max((window.scrollY || 0) / (window.innerHeight || 800), 0), 1);
+        group.rotation.y = t * 0.45 + scrollP * 0.9;
+        group.rotation.x = Math.sin(t * 0.5) * 0.08 + scrollP * 0.18;
+        group.position.y = Math.sin(t * 1.1) * 0.18 - scrollP * 0.35;
         points.rotation.y = t * 0.05;
         renderer.render(scene, camera);
       })();
@@ -1252,6 +1408,31 @@ footer nav a:hover{color:#fff}
     obs.observe(stage);
   }
 
+  /* ---------- Lenis smooth scrolling (CDN, guarded: failure = normal scroll) ----------
+     Loads only when reduced motion is off. Any load/init failure leaves
+     native scrolling untouched. If the Three.js hero loop is running it
+     drives Lenis from its own rAF (see initThree); otherwise Lenis runs a
+     standalone loop that stops itself once Three takes over. */
+  function initLenis(){
+    if (reduceMotion || typeof Lenis === 'undefined') return;
+    try {
+      var lenis = new Lenis({duration: 1.15, smoothWheel: true});
+      window.__beastLenis = lenis;
+      window.__beastLenisDriver = 'standalone';
+      (function raf(time){
+        if (window.__beastLenisDriver !== 'standalone') return; /* Three.js took over */
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      })(0);
+    } catch (e) { window.__beastLenis = null; }
+  }
+  function loadLenis(){
+    if (reduceMotion) return;
+    loadScript('https://unpkg.com/lenis@1/dist/lenis.min.js').catch(function(){
+      return loadScript('https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js');
+    }).then(initLenis).catch(function(){ /* Lenis unavailable: native scroll stays */ });
+  }
+
   // Sign-up gate first: offers stay hidden until Firebase Auth signs the
   // visitor in (or the gate explains that Firebase isn't connected yet).
   initAuth();
@@ -1263,6 +1444,7 @@ footer nav a:hover{color:#fff}
     toast('Backend error: ' + e.message);
   });
   loadGsap();
+  loadLenis();
   setupThreeLazy();
 })();
 </script>
