@@ -13,7 +13,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#090A12; --surface:#131528; --surface-2:#0E1020; --surface-3:#1A1D33;
+  /* BEAST CODE — PREMIUM DESIGN SYSTEM (user-supplied, merged 2026-12-10) */
+  --bg:#080912; --surface:#111326; --surface-2:#191b32; --surface-3:#1A1D33;
+  --border:rgba(255,255,255,.09); --glass:rgba(255,255,255,.055);
+  --purple:#8b5cf6; --purple-light:#a78bfa; --cyan:#22d3ee;
+  --transition:.35s cubic-bezier(.2,.8,.2,1);
   --ink:#F8FAFC; --muted:#9298AC; --line:rgba(167,139,250,.16); --line-strong:#2A2E4A;
   --primary:#6246EA; --primary-hover:#5338D8; --secondary:#8B5CF6; --accent:#A78BFA;
   --accent-soft:rgba(139,92,246,.16); --green:#34D399; --green-bg:rgba(52,211,153,.14);
@@ -23,7 +27,20 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;overflow-x:hidden}
+.site-background{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(ellipse at 15% 15%,rgba(139,92,246,.18),transparent 40%),
+  radial-gradient(ellipse at 85% 65%,rgba(34,211,238,.10),transparent 38%),var(--bg)}
+.noise-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.gradient-text{background:linear-gradient(100deg,#a78bfa,#22d3ee,#a78bfa);background-size:200% auto;color:transparent;-webkit-background-clip:text;background-clip:text;animation:gradientFlow 5s linear infinite}
+@keyframes gradientFlow{to{background-position:200% center}}
+.glass-card{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(18px);box-shadow:0 15px 45px rgba(0,0,0,.25)}
+.dashboard-layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{padding:30px 20px;background:var(--surface);border-right:1px solid var(--border)}
+.dashboard-content{padding:35px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat-card{transition:transform var(--transition)}
+.stat-card:hover{transform:translateY(-5px)}
 img{max-width:100%}
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit}
@@ -31,7 +48,7 @@ button,[role=button],select,summary{min-height:44px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.02em;font-family:"Space Grotesk",Inter,system-ui,sans-serif}
 p{margin:0}
-header{position:sticky;top:0;z-index:40;background:rgba(9,10,18,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:100;background:rgba(8,9,18,.78);backdrop-filter:blur(22px);border-bottom:1px solid var(--border)}
 .nav{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.2rem;font-family:"Space Grotesk",Inter,system-ui,sans-serif}
 .logo img{width:40px;height:40px;border-radius:11px;display:block}
@@ -42,10 +59,10 @@ header{position:sticky;top:0;z-index:40;background:rgba(9,10,18,.88);backdrop-fi
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px;min-height:48px;transition:transform .12s,background .15s,box-shadow .15s}
 .btn:active{transform:scale(.97)}
 .btn:focus-visible,.subtabs button:focus-visible,.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,.nav nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn-green{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 6px 20px rgba(98,70,234,.4)}
-.btn-green:hover{background:linear-gradient(135deg,var(--primary-hover),#7C3AED)}
-.btn-indigo{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 6px 20px rgba(98,70,234,.4)}
-.btn-indigo:hover{background:linear-gradient(135deg,var(--primary-hover),#7C3AED)}
+.btn-green{background:linear-gradient(110deg,#7544e8,#4d7df5);color:#fff;box-shadow:0 8px 30px rgba(139,92,246,.25)}
+.btn-green:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 40px rgba(139,92,246,.5)}
+.btn-indigo{background:linear-gradient(110deg,#7544e8,#4d7df5);color:#fff;box-shadow:0 8px 30px rgba(139,92,246,.25)}
+.btn-indigo:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 12px 40px rgba(139,92,246,.5)}
 .btn-white{background:var(--surface-3);color:var(--ink);border:1.5px solid var(--line-strong)}
 .btn-white:hover{border-color:var(--accent)}
 .btn-sm{padding:10px 15px;min-height:44px;font-size:.9rem}
@@ -65,10 +82,10 @@ header{position:sticky;top:0;z-index:40;background:rgba(9,10,18,.88);backdrop-fi
 .admin-section{display:none}
 .admin-section.active{display:block}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.stat{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--border);border-radius:var(--radius);padding:20px;backdrop-filter:blur(18px);box-shadow:0 15px 45px rgba(0,0,0,.25)}
 .stat b{font-size:1.9rem;display:block;line-height:1.1;font-family:"Space Grotesk",Inter,system-ui,sans-serif;background:linear-gradient(135deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .stat span{color:var(--muted);font-weight:600;font-size:.88rem}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:18px;backdrop-filter:blur(18px);box-shadow:0 15px 45px rgba(0,0,0,.25)}
 .panel h3{font-size:1.2rem;margin-bottom:14px}
 .panel.editing{outline:3px solid var(--secondary);outline-offset:2px;box-shadow:0 0 0 6px rgba(139,92,246,.22),var(--shadow)}
 .edit-banner{display:none;background:var(--accent-soft);border:1px solid rgba(167,139,250,.4);color:#E9E2FF;border-radius:10px;padding:12px 14px;font-weight:700;font-size:.92rem;margin-bottom:14px}
@@ -124,6 +141,8 @@ footer a{color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
+<div class="site-background" aria-hidden="true"></div>
+<div class="noise-overlay" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="/" aria-label="Back to Beast Code site">
@@ -227,12 +246,12 @@ footer a{color:var(--accent);font-weight:700}
     </div>
 
     <div class="admin-section" id="admin-dashboard">
-      <div class="stats">
-        <div class="stat"><b id="statClicks">0</b><span>Total clicks</span></div>
-        <div class="stat"><b id="statToday">0</b><span>Clicks today</span></div>
-        <div class="stat"><b id="statConv">0</b><span>Conversions</span></div>
-        <div class="stat"><b id="statRev">$0.00</b><span>Revenue recorded</span></div>
-        <div class="stat"><b id="statUsers">0</b><span>Signed-up users</span></div>
+      <div class="stats stat-grid">
+        <div class="stat stat-card"><b id="statClicks">0</b><span>Total clicks</span></div>
+        <div class="stat stat-card"><b id="statToday">0</b><span>Clicks today</span></div>
+        <div class="stat stat-card"><b id="statConv">0</b><span>Conversions</span></div>
+        <div class="stat stat-card"><b id="statRev">$0.00</b><span>Revenue recorded</span></div>
+        <div class="stat stat-card"><b id="statUsers">0</b><span>Signed-up users</span></div>
       </div>
       <div class="panel"><h3>Clicks — last 7 days</h3><div class="chart" id="chart"></div></div>
       <div class="panel"><h3>Top offers</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Network</th><th>Clicks</th><th>Conversions</th><th>Revenue</th></tr></thead><tbody id="topRows"></tbody></table></div></div>
