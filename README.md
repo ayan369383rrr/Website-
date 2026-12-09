@@ -1,22 +1,24 @@
-# TopOffers — CPA offers site with a real backend (Vercel)
+# Beast Code — gift-card offers site with a real backend (Vercel)
 
-Public landing page for CPA offers (AdBlueMedia / CPAGrip / Adsterra) with a
+Public gift-card page (Google Play, Amazon, Xbox, Apple, PayPal) with a
 working backend: offers are stored server-side, clicks are recorded before
 the visitor is sent to the advertiser, and the owner can manage offers and
-see a dashboard — no file re-uploads.
+see a dashboard — no file re-uploads. Tapping an offer redirects to the
+owner's own tracking link, where the visitor signs up / logs in.
 
 ## Live
 
 - Vercel project: `topoffers` (team `ayan`, Hobby)
-- Production URL: see the Vercel deployment (e.g. `https://topoffers.vercel.app`)
+- Production URL: https://topoffers-green.vercel.app/ (also https://topoffers-ayan-e371.vercel.app/)
 - GitHub mirror: branch `vercel-deploy` in `ayan369383rrr/Website-`
   (the `main` branch keeps the original static GitHub Pages site live at
   https://ayan369383rrr.github.io/Website-/)
 
 ## How it works
 
-- Frontend: `public/index.html` — one static page with three views:
-  Offers (public), Manage (owner), Dashboard (owner).
+- Frontend: `public/index.html` — one static page with two views:
+  Offers (public gift cards) and Admin (owner: Manage offers, ad slots,
+  site settings, Dashboard).
 - API (Vercel Serverless Functions, Node.js, no framework):
   - `GET /api/state` — whole site state.
   - `POST /api/click` — records a click, returns the stored tracking link.

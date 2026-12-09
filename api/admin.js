@@ -5,8 +5,8 @@
 // Returns { ok, state, persisted }.
 const { readState, writeState, seed, newId } = require('./_lib');
 
-const CATEGORIES = ['surveys', 'apps', 'gaming', 'finance', 'shopping', 'sweepstakes'];
-const NETWORKS = ['AdBlueMedia', 'CPAGrip', 'Adsterra'];
+const CATEGORIES = ['gift-cards', 'surveys', 'apps', 'gaming', 'finance', 'shopping', 'sweepstakes'];
+const NETWORKS = ['My Link', 'AdBlueMedia', 'CPAGrip', 'Adsterra'];
 
 function cleanOffer(o, existing) {
   const title = String(o.title || '').trim();
@@ -16,7 +16,7 @@ function cleanOffer(o, existing) {
   return {
     id: o.id || newId('offer'),
     title,
-    category: CATEGORIES.includes(o.category) ? o.category : 'surveys',
+    category: CATEGORIES.includes(o.category) ? o.category : 'gift-cards',
     network: NETWORKS.includes(o.network) ? o.network : 'CPAGrip',
     desc: String(o.desc || '').trim(),
     action: String(o.action || 'View offer').trim(),
