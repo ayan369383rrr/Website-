@@ -1,0 +1,60 @@
+# TopOffers — CPA offers site with a real backend (Vercel)
+
+Public landing page for CPA offers (AdBlueMedia / CPAGrip / Adsterra) with a
+working backend: offers are stored server-side, clicks are recorded before
+the visitor is sent to the advertiser, and the owner can manage offers and
+see a dashboard — no file re-uploads.
+
+## Live
+
+- Vercel project: `topoffers` (team `ayan`, Hobby)
+- Production URL: see the Vercel deployment (e.g. `https://topoffers.vercel.app`)
+- GitHub mirror: branch `vercel-deploy` in `ayan369383rrr/Website-`
+  (the `main` branch keeps the original static GitHub Pages site live at
+  https://ayan369383rrr.github.io/Website-/)
+
+## How it works
+
+- Frontend: `public/index.html` — one static page with three views:
+  Offers (public), Manage (owner), Dashboard (owner).
+- API (Vercel Serverless Functions, Node.js, no framework):
+  - `GET /api/state` — whole site state.
+  - `POST /api/click` — records a click, returns the stored tracking link.
+    The frontend only opens the link after this call succeeds.
+  - `POST /api/admin` — create/update/delete/pause offers, manage Adsterra
+    ad slots, record conversions, save settings, load starter offers,
+    reset click stats.
+
+## Persistence — Vercel Blob
+
+- Store: `topoffers-data` (`store_B8vr4ahGCKRl9pfq`, region `iad1`,
+  public access), connected to the `topoffers` project.
+- The store connection injects `BLOB_READ_WRITE_TOKEN` into the project
+  (production + preview + development).
+- All state lives in versioned JSON documents in that store,
+  `topoffers-data-<milliseconds>.json`. `api/_lib.js` reads the newest
+  version by `uploadedAt` (via `list`) and writes a new version on every
+  save, pruning older ones (keeps the newest two). Versioned pathnames
+  are deliberate: overwriting one fixed pathname worked, but reads kept
+  returning the older cached copy of that URL, so a recorded click never
+  showed up in a later state read.
+- If the token is ever missing, the API falls back to in-memory state and
+  the page shows “Backend: NOT saving” — data would not survive a
+  redeploy in that case. With the token present, `persisted: true`.
+- Known limitation: reads-modify-write are not atomic, so two simultaneous
+  admin writes could overwrite each other. Fine for a single owner; a
+  Postgres/KV store would be the upgrade path if traffic grows.
+
+## Local test
+
+```bash
+npm install
+npx vercel dev   # needs BLOB_READ_WRITE_TOKEN in .env.local for persistence
+```
+
+## Deploy
+
+Inline-file deployment via the Vercel MCP `create_deployment` tool
+(`create_project` first, framework `null`, SSO protection off so the
+public URL needs no login). No build step: `package.json` only declares
+the `@vercel/blob` dependency, installed by Vercel for the functions.

@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>TopOffers — CPA Offers</title>
+<meta name="description" content="Browse sponsored CPA offers: surveys, app installs, gaming, finance quotes, shopping deals and sweepstakes entries in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --surface2:#e6edf2; --ink:#0b1526; --muted:#526174;
+  --line:#d5dee6; --lime:#b8e62e; --lime-ink:#16240a; --blue:#1d5cff; --blue-soft:#e3ebff;
+  --navy:#0b1526; --navy2:#12233d; --amber:#ffb020; --pink:#ff5c7a; --teal:#0db5a6; --violet:#7c5cff;
+  --shadow:0 18px 40px rgba(11,21,38,.10); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#080e18;--surface:#101a2b;--surface2:#16233a;--ink:#eef3f9;--muted:#a7b4c6;--line:#23344e;
+  --blue-soft:#16294f;--shadow:0 18px 40px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,input,select{font:inherit}
+button,[role=button],select,summary{min-height:40px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Archivo,Manrope,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+p{margin:0}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:900;font-size:1.15rem;letter-spacing:-.02em;min-height:40px}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);flex:none}
+.logo span em{font-style:normal;color:var(--blue)}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:700;font-size:.93rem;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
+  font-weight:800;border-radius:12px;padding:12px 20px;min-height:46px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{background:#c9f24d}
+.btn-dark{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.btn-dark{background:#eef3f9;color:#0b1526}}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{padding:9px 16px;min-height:40px;font-size:.92rem}
+
+/* Hero */
+.hero{background:var(--navy);color:#f2f6fb;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 300px at 88% -10%,rgba(184,230,46,.28),transparent 65%),
+  radial-gradient(520px 320px at -10% 110%,rgba(29,92,255,.35),transparent 65%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding-top:58px;padding-bottom:64px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+  padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.1rem);font-weight:900;margin:20px 0 16px}
+.hero h1 .hl{color:var(--lime)}
+.hero .sub{color:#b9c6d8;font-size:1.08rem;max-width:34rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.hero-note{margin-top:16px;font-size:.85rem;color:#8fa2ba}
+.picks{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px}
+.picks h2{font-size:1rem;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center}
+.picks h2 span{font-family:Manrope,sans-serif;font-size:.75rem;font-weight:800;color:var(--lime-ink);background:var(--lime);padding:3px 9px;border-radius:999px}
+.pick{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.10);text-decoration:none;min-height:56px}
+.pick:last-child{border-bottom:0}
+.pick-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:#0b1526}
+.pick b{display:block;font-size:.98rem;line-height:1.3}
+.pick small{color:#9db0c7;font-weight:600}
+.pick .go{margin-left:auto;color:var(--lime);font-weight:900;font-size:1.1rem}
+.networks{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.networks span{font-size:.8rem;font-weight:800;letter-spacing:.04em;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;color:#cdd9e8}
+
+/* Ad slot */
+.adslot{border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:18px}
+.adslot b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.adslot span{font-size:.88rem;font-weight:600}
+.adslot.wide{min-height:104px;margin:26px 0 0}
+.adslot.box{min-height:250px}
+
+/* Toolbar */
+section{padding:52px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900}
+.sec-head p{color:var(--muted);max-width:36rem;margin-top:8px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+.search svg{flex:none;color:var(--muted)}
+.search input{border:0;background:transparent;color:var(--ink);width:100%;min-height:46px;outline:none;font-weight:600}
+select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px;font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;min-height:40px}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.chip[aria-pressed=true]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}}
+.count{color:var(--muted);font-weight:700;font-size:.9rem;margin:10px 0 18px}
+
+/* Offer cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.card-top{padding:20px 20px 0;display:flex;align-items:flex-start;gap:14px}
+.card-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:#0b1526;flex:none}
+.card-top .cat{font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sponsored{margin-left:auto;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--surface2);color:var(--muted);padding:4px 8px;border-radius:6px;flex:none}
+.card-body{padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.22rem;font-weight:800}
+.card .desc{color:var(--muted);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.meta span{font-size:.78rem;font-weight:700;background:var(--surface2);border-radius:999px;padding:5px 10px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.card-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.card-actions .offer-cta{flex:1}
+.empty{display:none;text-align:center;padding:52px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty b{color:var(--ink);font-family:Archivo,sans-serif;font-size:1.2rem;display:block;margin-bottom:6px}
+
+/* How it works */
+.how{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:26px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
+.step .num{width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--lime);display:grid;place-items:center;
+  font-family:Archivo,sans-serif;font-weight:900;font-size:1.05rem;margin-bottom:16px}
+@media(prefers-color-scheme:dark){.step .num{background:var(--lime);color:var(--lime-ink)}}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+.split{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;align-items:stretch;margin-top:18px}
+.tips{background:var(--navy);color:#eef3f9;border-radius:var(--radius);padding:28px}
+.tips h3{font-size:1.3rem;margin-bottom:14px}
+.tips ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.tips li{display:flex;gap:11px;color:#b9c6d8;font-size:.96rem}
+.tips li svg{flex:none;margin-top:3px;color:var(--lime)}
+.tips b{color:#fff}
+
+/* FAQ */
+.faq{max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Archivo,sans-serif;font-size:1.3rem;color:var(--blue);flex:none}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 18px;color:var(--muted)}
+
+/* Footer */
+footer{background:var(--navy);color:#9db0c7;padding:44px 0 34px;font-size:.9rem}
+footer .logo{color:#fff}
+.foot-grid{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer nav{display:flex;gap:4px;flex-wrap:wrap}
+footer nav a{padding:10px 12px;text-decoration:none;font-weight:700;border-radius:10px}
+footer nav a:hover{color:#fff}
+.disclosure{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:20px;line-height:1.65;max-width:62rem}
+
+/* Modal + drawer */
+.overlay{position:fixed;inset:0;background:rgba(5,10,20,.62);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);color:var(--ink);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:26px}
+@media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:22px}}
+.sheet-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.sheet-head h2{font-size:1.45rem;font-weight:900}
+.sheet-head p{color:var(--muted);font-size:.9rem;font-weight:700;margin-top:4px}
+.x{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1.05rem}
+.sheet .desc{color:var(--muted);margin-bottom:16px}
+.checklist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:11px;font-weight:600}
+.checklist svg{flex:none;margin-top:3px;color:var(--teal)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:46px;outline:none}
+.field input:focus{border-color:var(--blue)}
+.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sheet-actions .btn{flex:1}
+.hint{background:var(--blue-soft);border-radius:12px;padding:14px 16px;font-size:.9rem;color:var(--muted);margin-bottom:18px}
+.hint b{color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy);color:#fff;font-weight:700;padding:13px 20px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-color-scheme:dark){.toast{background:#eef3f9;color:#0b1526}}
+
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;padding-top:42px;padding-bottom:48px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .nav nav{display:none}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  section{padding:40px 0}
+  .nav .btn{padding:9px 14px}
+  .hero-ctas .btn{flex:1;padding-left:12px;padding-right:12px}
+  .card-actions{flex-direction:column}
+  .card-actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* --- Full-system additions: tabs, admin, dashboard --- */
+.tabs{display:flex;gap:6px}
+.tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.tabs button[aria-pressed=true]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}}
+.view{display:none}
+.view.active{display:block}
+.backend-note{font-size:.85rem;font-weight:700;padding:8px 12px;border-radius:999px;background:var(--blue-soft);color:var(--muted)}
+.backend-note.bad{background:#ffe1e1;color:#8a1f1f}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.stat b{font-family:Archivo,sans-serif;font-size:1.9rem;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-weight:700;font-size:.88rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.2rem;margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:46px;outline:none;font:inherit}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th{text-align:left;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.badge.paused{background:#ffe1e1;color:#8a1f1f}
+.badge.active{background:#dff5c0;color:#2c4a05}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.bar i{display:block;width:100%;max-width:44px;background:var(--blue);border-radius:8px 8px 0 0;min-height:3px}
+.bar span{font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.bar b{font-size:.8rem}
+.muted{color:var(--muted)}
+@media(max-width:920px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#offers" aria-label="Top Offers home">
+      <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+      <span id="logoName">Top<em>Offers</em></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#offers" data-view-link="offers">Offers</a>
+      <a href="#how" data-view-link="offers">How it works</a>
+      <a href="#faq" data-view-link="offers">FAQ</a>
+    </nav>
+    <div class="tabs" role="group" aria-label="Site views" style="margin-left:auto">
+      <button type="button" data-view="offers" aria-pressed="true">Offers</button>
+      <button type="button" data-view="manage" aria-pressed="false">Manage</button>
+      <button type="button" data-view="dashboard" aria-pressed="false">Dashboard</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ OFFERS VIEW ============ -->
+  <div class="view active" id="view-offers">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill"><i></i> Sponsored offers · <span id="backendNote" class="backend-note" style="background:transparent;padding:0">Backend: checking…</span></span>
+          <h1 id="heroHeadline">Today's top offers, <span class="hl">all in one place.</span></h1>
+          <p class="sub" id="heroSub">Browse surveys, app installs, games, finance quotes, shopping deals and sweepstakes entries. Pick an offer, follow the steps on the advertiser's page, and complete the action to qualify.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-lime" href="#offers">Browse offers
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <p class="hero-note">Free to browse. Every offer is sponsored — terms, eligibility and rewards are set by each advertiser.</p>
+          <div class="networks" aria-label="Ad networks this page is built for">
+            <span>ADBLUEMEDIA</span><span>CPAGRIP</span><span>ADSTERRA</span>
+          </div>
+        </div>
+        <div class="picks" aria-label="Featured offer categories">
+          <h2>Featured picks <span>SPONSORED</span></h2>
+          <a class="pick" href="#offers" data-jump="surveys">
+            <span class="pick-ic" style="background:var(--lime)">&#128203;</span>
+            <span><b>Paid surveys</b><small>Share your opinion · ~5–15 min</small></span><span class="go">→</span>
+          </a>
+          <a class="pick" href="#offers" data-jump="apps">
+            <span class="pick-ic" style="background:var(--amber)">&#128241;</span>
+            <span><b>App installs</b><small>Install &amp; open · ~2 min</small></span><span class="go">→</span>
+          </a>
+          <a class="pick" href="#offers" data-jump="gaming">
+            <span class="pick-ic" style="background:var(--pink)">&#127918;</span>
+            <span><b>Play &amp; earn games</b><small>Reach a level · varies</small></span><span class="go">→</span>
+          </a>
+          <a class="pick" href="#offers" data-jump="sweepstakes">
+            <span class="pick-ic" style="background:var(--teal)">&#127873;</span>
+            <span><b>Sweepstakes entries</b><small>Enter the draw · ~3 min</small></span><span class="go">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap" id="slotTopWrap"></div>
+
+    <section id="offers">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Browse offers</h2>
+            <p>Filter by category or search. Tap “Details” to see exactly what each offer asks you to do before you start.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="goManage">Manage offers</button>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="search" type="search" placeholder="Search offers — try “survey” or “game”" aria-label="Search offers">
+          </label>
+          <select id="sort" aria-label="Sort offers">
+            <option value="featured">Sort: Featured</option>
+            <option value="quick">Sort: Quickest first</option>
+            <option value="az">Sort: A to Z</option>
+            <option value="clicks">Sort: Most clicked</option>
+          </select>
+          <select id="networkFilter" aria-label="Filter by network">
+            <option value="all">Network: All</option>
+            <option value="AdBlueMedia">AdBlueMedia</option>
+            <option value="CPAGrip">CPAGrip</option>
+            <option value="Adsterra">Adsterra</option>
+          </select>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All offers</button>
+          <button class="chip" type="button" data-filter="surveys" aria-pressed="false">Surveys</button>
+          <button class="chip" type="button" data-filter="apps" aria-pressed="false">App installs</button>
+          <button class="chip" type="button" data-filter="gaming" aria-pressed="false">Gaming</button>
+          <button class="chip" type="button" data-filter="finance" aria-pressed="false">Finance</button>
+          <button class="chip" type="button" data-filter="shopping" aria-pressed="false">Shopping</button>
+          <button class="chip" type="button" data-filter="sweepstakes" aria-pressed="false">Sweepstakes</button>
+        </div>
+        <p class="count" id="count" aria-live="polite">Loading offers…</p>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty">
+          <b>No offers match that search</b>
+          Try a different keyword, or clear the filter to see everything.
+          <div style="margin-top:16px"><button class="btn btn-dark btn-sm" type="button" id="reset">Show all offers</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <div class="sec-head"><div><h2>How it works</h2><p>Three steps, no account needed on this page.</p></div></div>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><h3>Pick an offer</h3><p>Choose a category above and read the details — what you need to do, roughly how long it takes, and which devices it works on.</p></div>
+          <div class="step"><div class="num">2</div><h3>Complete the action</h3><p>You'll be taken to the advertiser's page. Follow their instructions exactly — a survey finished in full, an app installed and opened, a level reached.</p></div>
+          <div class="step"><div class="num">3</div><h3>Qualify for the reward</h3><p>The advertiser checks the completed action and applies the reward or entry described on their page. Timelines and eligibility are theirs to set.</p></div>
+        </div>
+        <div class="split">
+          <div class="tips">
+            <h3>Before you start</h3>
+            <ul>
+              <li><b>Read the offer page first.</b> Reward amounts, deadlines and eligibility live there — not on this page.</li>
+              <li><b>Use accurate details.</b> Fake information usually disqualifies an offer and can close your account with the advertiser.</li>
+              <li><b>Never pay to “unlock” a reward.</b> Legitimate offers don't ask for an upfront fee to release earnings.</li>
+              <li><b>One account per person.</b> Duplicate sign-ups are the most common reason offers don't credit.</li>
+            </ul>
+          </div>
+          <div id="slotSideWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq">
+        <div class="sec-head"><div><h2>Questions</h2></div></div>
+        <details><summary>Is this page free to use?</summary><p>Yes. Browsing offers costs nothing. Some advertisers may offer paid products or trials on their own pages — always check their pricing and terms before agreeing to anything.</p></details>
+        <details><summary>Who pays the rewards?</summary><p>The advertiser behind each offer. This page links to sponsored offers from networks such as AdBlueMedia and CPAGrip; the advertiser verifies your completed action and handles any reward, entry or payout.</p></details>
+        <details><summary>Why didn't my offer credit?</summary><p>Common reasons: the action wasn't finished in full, you already had an account or the app installed, a VPN or ad blocker interrupted tracking, or the offer's deadline passed. The advertiser's support team can check a specific case.</p></details>
+        <details><summary>Are sweepstakes guaranteed?</summary><p>No. A sweepstakes entry is a chance to win, never a guarantee. Read the official rules on the advertiser's page for prize details, draw dates and eligibility.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ MANAGE VIEW ============ -->
+  <div class="view" id="view-manage">
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Manage offers</h2><p>Add, edit, pause or delete offers. Every change is saved to the backend (Vercel Blob) and shows on the Offers page straight away.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" type="button" id="loadStarter">Load 9 starter offers</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="resetClicks">Reset click stats</button>
+        </div></div>
+
+        <div class="panel">
+          <h3 id="offerFormTitle">Add a new offer</h3>
+          <form id="offerForm">
+            <input type="hidden" id="fId">
+            <div class="form-grid">
+              <div class="field"><label for="fTitle">Title *</label><input id="fTitle" required placeholder="e.g. Install a free app"></div>
+              <div class="field"><label for="fCategory">Category</label><select id="fCategory"><option value="surveys">Surveys</option><option value="apps">App installs</option><option value="gaming">Gaming</option><option value="finance">Finance</option><option value="shopping">Shopping</option><option value="sweepstakes">Sweepstakes</option></select></div>
+              <div class="field"><label for="fNetwork">Network</label><select id="fNetwork"><option>AdBlueMedia</option><option>CPAGrip</option><option>Adsterra</option></select></div>
+              <div class="field"><label for="fAction">Action</label><input id="fAction" placeholder="e.g. Install & open"></div>
+              <div class="field"><label for="fMinutes">Time (minutes)</label><input id="fMinutes" type="number" min="1" value="5"></div>
+              <div class="field"><label for="fDevice">Device</label><select id="fDevice"><option>Any</option><option>Mobile</option><option>Desktop</option></select></div>
+              <div class="field"><label for="fPayout">Payout (optional)</label><input id="fPayout" placeholder="e.g. $1.20 or leave blank"></div>
+              <div class="field"><label for="fStatus">Status</label><select id="fStatus"><option value="active">Active</option><option value="paused">Paused</option></select></div>
+              <div class="field full"><label for="fDesc">Description</label><textarea id="fDesc" placeholder="One or two honest lines about what the visitor has to do."></textarea></div>
+              <div class="field full"><label for="fLink">Tracking link (AdBlueMedia / CPAGrip / Adsterra) *</label><input id="fLink" type="url" placeholder="https://your-tracking-link…"></div>
+              <div class="field full"><label for="fSteps">Steps (one per line)</label><textarea id="fSteps" placeholder="Open the offer link&#10;Complete the action exactly as described&#10;Keep the confirmation screen"></textarea></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+              <button class="btn btn-lime" type="submit" id="offerSubmit">Save offer</button>
+              <button class="btn btn-ghost" type="button" id="offerCancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>All offers (<span id="manageCount">0</span>)</h3>
+          <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Category</th><th>Network</th><th>Link</th><th>Clicks</th><th>Status</th><th></th></tr></thead><tbody id="manageRows"></tbody></table></div>
+        </div>
+
+        <div class="panel">
+          <h3>Ad slots (Adsterra)</h3>
+          <form id="slotForm" style="margin-bottom:16px">
+            <div class="form-grid">
+              <div class="field"><label for="sLabel">Label</label><input id="sLabel" placeholder="e.g. Adsterra banner · 728 × 90"></div>
+              <div class="field"><label for="sSize">Size</label><input id="sSize" placeholder="728 × 90"></div>
+              <div class="field"><label for="sPosition">Position</label><select id="sPosition"><option value="top">Top (wide)</option><option value="sidebar">Sidebar (box)</option></select></div>
+              <div class="field"><label for="sLink">Destination link</label><input id="sLink" type="url" placeholder="https://…"></div>
+            </div>
+            <div style="margin-top:14px"><button class="btn btn-dark" type="submit">Add ad slot</button></div>
+          </form>
+          <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Label</th><th>Size</th><th>Position</th><th>Clicks</th><th></th></tr></thead><tbody id="slotRows"></tbody></table></div>
+        </div>
+
+        <div class="panel">
+          <h3>Site settings</h3>
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div class="field"><label for="setName">Site name</label><input id="setName"></div>
+              <div class="field full"><label for="setHeadline">Headline</label><input id="setHeadline"></div>
+              <div class="field full"><label for="setSub">Sub-headline</label><textarea id="setSub"></textarea></div>
+            </div>
+            <div style="margin-top:14px"><button class="btn btn-lime" type="submit">Save settings</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ DASHBOARD VIEW ============ -->
+  <div class="view" id="view-dashboard">
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><div><h2>Dashboard</h2><p>Clicks are recorded on the server before a visitor is sent to the advertiser.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" type="button" id="csvClicks">Export clicks (CSV)</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="csvConv">Export conversions (CSV)</button>
+        </div></div>
+
+        <div class="stats">
+          <div class="stat"><b id="statClicks">0</b><span>Total clicks</span></div>
+          <div class="stat"><b id="statToday">0</b><span>Clicks today</span></div>
+          <div class="stat"><b id="statConv">0</b><span>Conversions</span></div>
+          <div class="stat"><b id="statRev">$0.00</b><span>Revenue recorded</span></div>
+        </div>
+
+        <div class="panel"><h3>Clicks — last 7 days</h3><div class="chart" id="chart"></div></div>
+
+        <div class="panel"><h3>Top offers</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Network</th><th>Clicks</th><th>Conversions</th><th>Revenue</th></tr></thead><tbody id="topRows"></tbody></table></div></div>
+
+        <div class="panel">
+          <h3>Record a conversion</h3>
+          <p class="muted" style="margin-bottom:14px">Conversions are reported by your network (AdBlueMedia / CPAGrip). Add them here with the payout so revenue is tracked.</p>
+          <form id="convForm">
+            <div class="form-grid">
+              <div class="field"><label for="cOffer">Offer</label><select id="cOffer"></select></div>
+              <div class="field"><label for="cAmount">Payout ($) *</label><input id="cAmount" type="number" step="0.01" min="0" required placeholder="e.g. 2.50"></div>
+              <div class="field full"><label for="cNote">Note (optional)</label><input id="cNote" placeholder="e.g. Network postback / manual check"></div>
+            </div>
+            <div style="margin-top:14px"><button class="btn btn-lime" type="submit">Record conversion</button></div>
+          </form>
+          <div style="overflow-x:auto;margin-top:18px"><table class="tbl"><thead><tr><th>Offer</th><th>Amount</th><th>When</th><th>Note</th><th></th></tr></thead><tbody id="convRows"></tbody></table></div>
+        </div>
+
+        <div class="panel"><h3>Recent clicks</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer / slot</th><th>Network</th><th>When</th></tr></thead><tbody id="clickRows"></tbody></table></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="logo" href="#offers"><span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span id="footName">TopOffers</span></a>
+      <nav aria-label="Footer"><a href="#offers">Offers</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+    </div>
+    <p class="disclosure"><strong style="color:#fff">Advertising disclosure:</strong> This page contains sponsored CPA (cost-per-action) offers and advertising slots. When you click an offer and complete the required action, the site owner may earn a commission from the advertiser or network (such as AdBlueMedia, CPAGrip or Adsterra) at no extra cost to you. Rewards, prizes and eligibility are determined solely by each advertiser under their own terms. Nothing on this page guarantees earnings or a prize.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="detailsOverlay" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sheet">
+    <div class="sheet-head"><div><h2 id="dTitle">Offer</h2><p id="dMeta"></p></div><button class="x" type="button" data-close aria-label="Close">✕</button></div>
+    <p class="desc" id="dDesc"></p>
+    <ul class="checklist" id="dSteps"></ul>
+    <div class="sheet-actions">
+      <button class="btn btn-lime" id="dCta" type="button">Go to offer →</button>
+      <button class="btn btn-ghost" type="button" data-close>Back to offers</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var state = null;
+  var activeFilter = 'all';
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var CAT_LABEL = {surveys:'Surveys',apps:'App installs',gaming:'Gaming',finance:'Finance',shopping:'Shopping',sweepstakes:'Sweepstakes'};
+  var CAT_COLOR = {surveys:'var(--lime)',apps:'var(--amber)',gaming:'var(--pink)',finance:'#9ec1ff',shopping:'#ffc4d1',sweepstakes:'var(--teal)'};
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400);
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtDate(ts){ return new Date(ts).toLocaleString(); }
+  function fmtDay(ts){ return new Date(ts).toLocaleDateString(undefined, {weekday:'short'}); }
+
+  async function api(path, body){
+    var res = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)} : undefined);
+    var data = await res.json().catch(function(){ return {}; });
+    if (!res.ok) throw new Error(data.error || ('Request failed: ' + res.status));
+    return data;
+  }
+  async function loadState(){
+    var data = await api('/api/state');
+    state = data;
+    var note = document.getElementById('backendNote');
+    if (data.persisted) { note.textContent = 'Backend: connected (Vercel Blob)'; note.classList.remove('bad'); }
+    else { note.textContent = 'Backend: NOT saving — Blob token missing'; note.classList.add('bad'); }
+    document.getElementById('logoName').innerHTML = esc(data.settings.siteName).replace(/Offers/i, '<em>Offers</em>');
+    document.getElementById('footName').textContent = data.settings.siteName;
+    document.getElementById('heroHeadline').innerHTML = esc(data.settings.headline).replace(/all in one place\./i, '<span class="hl">all in one place.</span>');
+    document.getElementById('heroSub').textContent = data.settings.subheadline;
+    renderAll();
+  }
+  function clickCountFor(id){ return state.clicks.filter(function(c){ return c.offerId === id || c.slotId === id; }).length; }
+
+  /* ---------- Views ---------- */
+  function showView(name){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + name); });
+    document.querySelectorAll('[data-view]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view') === name ? 'true' : 'false'); });
+    if (name === 'manage') renderManage();
+    if (name === 'dashboard') renderDashboard();
+    window.scrollTo({top: 0});
+  }
+  document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-view')); }); });
+  document.querySelectorAll('[data-view-link]').forEach(function(a){ a.addEventListener('click', function(){ showView('offers'); }); });
+  document.getElementById('goManage').addEventListener('click', function(){ showView('manage'); });
+
+  /* ---------- Offers rendering ---------- */
+  function activeOffers(){ return state.offers.filter(function(o){ return o.status === 'active'; }); }
+  function renderSlots(){
+    var top = state.adSlots.filter(function(s){ return s.status === 'active' && s.position === 'top'; })[0];
+    var side = state.adSlots.filter(function(s){ return s.status === 'active' && s.position === 'sidebar'; })[0];
+    document.getElementById('slotTopWrap').innerHTML = top
+      ? '<div class="adslot wide" role="complementary"><b>Advertisement</b><span>' + esc(top.label) + (top.link ? ' — <a href="#" data-slot-click="' + top.id + '">Visit advertiser →</a>' : ' — no link set yet') + '</span></div>' : '';
+    document.getElementById('slotSideWrap').innerHTML = side
+      ? '<div class="adslot box" role="complementary"><b>Advertisement</b><span>' + esc(side.label) + (side.link ? '<br><a href="#" data-slot-click="' + side.id + '">Visit advertiser →</a>' : '<br>No link set yet') + '</span></div>' : '';
+  }
+  function renderOffers(){
+    var q = document.getElementById('search').value.trim().toLowerCase();
+    var net = document.getElementById('networkFilter').value;
+    var sort = document.getElementById('sort').value;
+    var list = activeOffers().filter(function(o){
+      var hay = (o.title + ' ' + o.desc + ' ' + o.category + ' ' + o.network).toLowerCase();
+      return (activeFilter === 'all' || o.category === activeFilter) && (!q || hay.indexOf(q) > -1) && (net === 'all' || o.network === net);
+    });
+    if (sort === 'quick') list.sort(function(a,b){ return a.minutes - b.minutes; });
+    if (sort === 'az') list.sort(function(a,b){ return a.title.localeCompare(b.title); });
+    if (sort === 'clicks') list.sort(function(a,b){ return clickCountFor(b.id) - clickCountFor(a.id); });
+    var grid = document.getElementById('grid');
+    grid.innerHTML = list.map(function(o){
+      var clicks = clickCountFor(o.id);
+      return '<article class="card"><div class="card-top"><span class="card-ic" style="background:' + (CAT_COLOR[o.category] || 'var(--lime)') + '">' + esc(o.title.charAt(0)) + '</span><span class="cat">' + esc(CAT_LABEL[o.category] || o.category) + ' · ' + esc(o.network) + '</span><span class="sponsored">Sponsored</span></div>'
+        + '<div class="card-body"><h3>' + esc(o.title) + '</h3><p class="desc">' + esc(o.desc) + '</p>'
+        + '<div class="meta"><span>Action <b>' + esc(o.action) + '</b></span><span>Time <b>~' + o.minutes + ' min</b></span><span>Device <b>' + esc(o.device) + '</b></span>' + (o.payout ? '<span>Payout <b>' + esc(o.payout) + '</b></span>' : '') + '<span>Clicks <b>' + clicks + '</b></span></div>'
+        + '<div class="card-actions"><button class="btn btn-lime offer-cta" type="button" data-offer-click="' + o.id + '">View offer →</button><button class="btn btn-ghost" type="button" data-details="' + o.id + '">Details</button></div></div></article>';
+    }).join('');
+    document.getElementById('count').textContent = list.length + (list.length === 1 ? ' offer' : ' offers') + (activeFilter === 'all' ? '' : ' in this category');
+    document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+    grid.style.display = list.length ? '' : 'none';
+    renderSlots();
+  }
+  function setFilter(cat){
+    activeFilter = cat;
+    document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter') === cat ? 'true' : 'false'); });
+    renderOffers();
+  }
+  document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ setFilter(c.getAttribute('data-filter')); }); });
+  document.getElementById('search').addEventListener('input', renderOffers);
+  document.getElementById('sort').addEventListener('change', renderOffers);
+  document.getElementById('networkFilter').addEventListener('change', renderOffers);
+  document.getElementById('reset').addEventListener('click', function(){ document.getElementById('search').value=''; setFilter('all'); });
+  document.querySelectorAll('[data-jump]').forEach(function(a){ a.addEventListener('click', function(){ setFilter(a.getAttribute('data-jump')); }); });
+
+  /* ---------- Click recording (click first, then open) ---------- */
+  async function handleOfferClick(id){
+    try {
+      var r = await api('/api/click', {offerId: id});
+      if (r.ok && r.url) { window.open(r.url, '_blank', 'noopener'); renderOffers(); renderDashboard(); }
+      else if (r.error === 'no-link') toast('This offer link isn\'t set yet — add the tracking link in Manage.');
+      else if (r.error === 'paused') toast('This offer is paused.');
+      else toast('Could not open this offer right now.');
+    } catch (e) { toast('Click could not be recorded: ' + e.message); }
+  }
+  async function handleSlotClick(id){
+    try {
+      var r = await api('/api/click', {slotId: id});
+      if (r.ok && r.url) window.open(r.url, '_blank', 'noopener');
+      else toast('This ad slot has no link yet — add one in Manage.');
+    } catch (e) { toast('Click could not be recorded: ' + e.message); }
+  }
+  document.addEventListener('click', function(e){
+    var oc = e.target.closest ? e.target.closest('[data-offer-click]') : null;
+    if (oc) { handleOfferClick(oc.getAttribute('data-offer-click')); return; }
+    var sc = e.target.closest ? e.target.closest('[data-slot-click]') : null;
+    if (sc) { e.preventDefault(); handleSlotClick(sc.getAttribute('data-slot-click')); return; }
+    var d = e.target.closest ? e.target.closest('[data-details]') : null;
+    if (d) openDetails(d.getAttribute('data-details'));
+  });
+
+  /* ---------- Details modal ---------- */
+  var detailsOverlay = document.getElementById('detailsOverlay');
+  var currentDetailId = null;
+  function openDetails(id){
+    var o = state.offers.find(function(x){ return x.id === id; });
+    if (!o) return;
+    currentDetailId = id;
+    document.getElementById('dTitle').textContent = o.title;
+    document.getElementById('dMeta').textContent = (CAT_LABEL[o.category] || o.category) + ' · ' + o.network + ' · Sponsored offer';
+    document.getElementById('dDesc').textContent = o.desc;
+    document.getElementById('dSteps').innerHTML = (o.steps || []).map(function(s){ return '<li><span>✓</span><span>' + esc(s) + '</span></li>'; }).join('');
+    detailsOverlay.classList.add('open');
+  }
+  document.getElementById('dCta').addEventListener('click', function(){
+    detailsOverlay.classList.remove('open');
+    if (currentDetailId) handleOfferClick(currentDetailId);
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ detailsOverlay.classList.remove('open'); }); });
+  detailsOverlay.addEventListener('click', function(e){ if (e.target === detailsOverlay) detailsOverlay.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') detailsOverlay.classList.remove('open'); });
+
+  /* ---------- Manage ---------- */
+  function renderManage(){
+    document.getElementById('manageCount').textContent = state.offers.length;
+    document.getElementById('manageRows').innerHTML = state.offers.map(function(o){
+      return '<tr><td><b>' + esc(o.title) + '</b><br><span class="muted">' + esc(o.desc).slice(0, 80) + '</span></td><td>' + esc(CAT_LABEL[o.category] || o.category) + '</td><td>' + esc(o.network) + '</td><td>' + (o.link ? '<a href="' + esc(o.link) + '" target="_blank" rel="noopener">link ✓</a>' : '<span class="muted">no link</span>') + '</td><td>' + clickCountFor(o.id) + '</td><td><span class="badge ' + o.status + '">' + o.status + '</span></td>'
+        + '<td><div class="rowbtns"><button class="btn btn-ghost btn-sm" type="button" data-edit-offer="' + o.id + '">Edit</button><button class="btn btn-ghost btn-sm" type="button" data-toggle-offer="' + o.id + '">' + (o.status === 'paused' ? 'Resume' : 'Pause') + '</button><button class="btn btn-ghost btn-sm" type="button" data-del-offer="' + o.id + '">Delete</button></div></td></tr>';
+    }).join('');
+    document.getElementById('slotRows').innerHTML = state.adSlots.map(function(s){
+      return '<tr><td><b>' + esc(s.label) + '</b></td><td>' + esc(s.size) + '</td><td>' + esc(s.position) + '</td><td>' + clickCountFor(s.id) + '</td><td><div class="rowbtns"><button class="btn btn-ghost btn-sm" type="button" data-del-slot="' + s.id + '">Delete</button></div></td></tr>';
+    }).join('');
+    document.getElementById('setName').value = state.settings.siteName;
+    document.getElementById('setHeadline').value = state.settings.headline;
+    document.getElementById('setSub').value = state.settings.subheadline;
+    var sel = document.getElementById('cOffer');
+    sel.innerHTML = state.offers.map(function(o){ return '<option value="' + o.id + '">' + esc(o.title) + '</option>'; }).join('');
+  }
+  async function admin(action, payload){
+    var data = await api('/api/admin', Object.assign({action: action}, payload || {}));
+    if (data.ok) { state = data; renderAll(); }
+    return data;
+  }
+  document.getElementById('offerForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var offer = {
+      id: document.getElementById('fId').value || undefined,
+      title: document.getElementById('fTitle').value,
+      category: document.getElementById('fCategory').value,
+      network: document.getElementById('fNetwork').value,
+      action: document.getElementById('fAction').value,
+      minutes: document.getElementById('fMinutes').value,
+      device: document.getElementById('fDevice').value,
+      payout: document.getElementById('fPayout').value,
+      status: document.getElementById('fStatus').value,
+      desc: document.getElementById('fDesc').value,
+      link: document.getElementById('fLink').value,
+      steps: document.getElementById('fSteps').value,
+    };
+    try {
+      if (offer.id) { await admin('updateOffer', {offer: offer}); toast('Offer updated and saved.'); }
+      else { await admin('createOffer', {offer: offer}); toast('Offer added and saved.'); }
+      e.target.reset();
+      document.getElementById('fId').value = '';
+      document.getElementById('offerFormTitle').textContent = 'Add a new offer';
+      document.getElementById('offerCancel').hidden = true;
+    } catch (err) { toast('Could not save: ' + err.message); }
+  });
+  document.getElementById('offerCancel').addEventListener('click', function(){
+    document.getElementById('offerForm').reset();
+    document.getElementById('fId').value = '';
+    document.getElementById('offerFormTitle').textContent = 'Add a new offer';
+    this.hidden = true;
+  });
+  document.getElementById('slotForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    try {
+      await admin('createAdSlot', {slot: {label: document.getElementById('sLabel').value, size: document.getElementById('sSize').value, position: document.getElementById('sPosition').value, link: document.getElementById('sLink').value}});
+      toast('Ad slot added and saved.');
+      e.target.reset();
+    } catch (err) { toast('Could not save: ' + err.message); }
+  });
+  document.getElementById('settingsForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    try {
+      await admin('saveSettings', {settings: {siteName: document.getElementById('setName').value, headline: document.getElementById('setHeadline').value, subheadline: document.getElementById('setSub').value}});
+      toast('Settings saved.');
+    } catch (err) { toast('Could not save: ' + err.message); }
+  });
+  document.getElementById('loadStarter').addEventListener('click', async function(){
+    if (!confirm('Replace all offers and ad slots with the 9 starter offers?')) return;
+    try { await admin('loadStarter', {}); toast('Starter offers loaded.'); } catch (err) { toast('Could not load: ' + err.message); }
+  });
+  document.getElementById('resetClicks').addEventListener('click', async function(){
+    if (!confirm('Clear all recorded click history?')) return;
+    try { await admin('resetClicks', {}); toast('Click stats cleared.'); } catch (err) { toast('Could not reset: ' + err.message); }
+  });
+  document.getElementById('view-manage').addEventListener('click', async function(e){
+    var ed = e.target.closest('[data-edit-offer]');
+    if (ed) {
+      var o = state.offers.find(function(x){ return x.id === ed.getAttribute('data-edit-offer'); });
+      if (!o) return;
+      document.getElementById('fId').value = o.id;
+      document.getElementById('fTitle').value = o.title;
+      document.getElementById('fCategory').value = o.category;
+      document.getElementById('fNetwork').value = o.network;
+      document.getElementById('fAction').value = o.action;
+      document.getElementById('fMinutes').value = o.minutes;
+      document.getElementById('fDevice').value = o.device;
+      document.getElementById('fPayout').value = o.payout || '';
+      document.getElementById('fStatus').value = o.status;
+      document.getElementById('fDesc').value = o.desc;
+      document.getElementById('fLink').value = o.link || '';
+      document.getElementById('fSteps').value = (o.steps || []).join('\n');
+      document.getElementById('offerFormTitle').textContent = 'Edit offer';
+      document.getElementById('offerCancel').hidden = false;
+      window.scrollTo({top: 0});
+      return;
+    }
+    var tg = e.target.closest('[data-toggle-offer]');
+    if (tg) { try { await admin('toggleOffer', {offerId: tg.getAttribute('data-toggle-offer')}); toast('Offer status updated.'); } catch (err) { toast(err.message); } return; }
+    var dl = e.target.closest('[data-del-offer]');
+    if (dl) { if (!confirm('Delete this offer?')) return; try { await admin('deleteOffer', {offerId: dl.getAttribute('data-del-offer')}); toast('Offer deleted.'); } catch (err) { toast(err.message); } return; }
+    var ds = e.target.closest('[data-del-slot]');
+    if (ds) { if (!confirm('Delete this ad slot?')) return; try { await admin('deleteAdSlot', {slotId: ds.getAttribute('data-del-slot')}); toast('Ad slot deleted.'); } catch (err) { toast(err.message); } }
+  });
+
+  /* ---------- Dashboard ---------- */
+  function renderDashboard(){
+    var clicks = state.clicks;
+    var today = new Date(); today.setHours(0,0,0,0);
+    document.getElementById('statClicks').textContent = clicks.length;
+    document.getElementById('statToday').textContent = clicks.filter(function(c){ return c.ts >= today.getTime(); }).length;
+    document.getElementById('statConv').textContent = state.conversions.length;
+    document.getElementById('statRev').textContent = '$' + state.conversions.reduce(function(s,c){ return s + (c.amount || 0); }, 0).toFixed(2);
+    var days = [];
+    for (var i = 6; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); d.setHours(0,0,0,0); days.push(d); }
+    var counts = days.map(function(d){
+      var next = d.getTime() + 86400000;
+      return clicks.filter(function(c){ return c.ts >= d.getTime() && c.ts < next; }).length;
+    });
+    var max = Math.max.apply(null, counts.concat([1]));
+    document.getElementById('chart').innerHTML = days.map(function(d, i){
+      var h = Math.round((counts[i] / max) * 110);
+      return '<div class="bar"><b>' + counts[i] + '</b><i style="height:' + h + 'px"></i><span>' + fmtDay(d.getTime()) + '</span></div>';
+    }).join('');
+    var top = state.offers.map(function(o){
+      var oc = clickCountFor(o.id);
+      var convs = state.conversions.filter(function(c){ return c.offerId === o.id; });
+      var rev = convs.reduce(function(s,c){ return s + (c.amount || 0); }, 0);
+      return {o: o, clicks: oc, convs: convs.length, rev: rev};
+    }).sort(function(a,b){ return b.clicks - a.clicks; }).slice(0, 8);
+    document.getElementById('topRows').innerHTML = top.map(function(t){
+      return '<tr><td><b>' + esc(t.o.title) + '</b></td><td>' + esc(t.o.network) + '</td><td>' + t.clicks + '</td><td>' + t.convs + '</td><td>$' + t.rev.toFixed(2) + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="muted">No offers yet.</td></tr>';
+    document.getElementById('convRows').innerHTML = state.conversions.slice(0, 30).map(function(c){
+      return '<tr><td><b>' + esc(c.label) + '</b></td><td>$' + Number(c.amount).toFixed(2) + '</td><td>' + fmtDate(c.ts) + '</td><td>' + esc(c.note || '') + '</td><td><button class="btn btn-ghost btn-sm" type="button" data-del-conv="' + c.id + '">Delete</button></td></tr>';
+    }).join('') || '<tr><td colspan="5" class="muted">No conversions recorded yet.</td></tr>';
+    document.getElementById('clickRows').innerHTML = clicks.slice(0, 30).map(function(c){
+      return '<tr><td><b>' + esc(c.label) + '</b></td><td>' + esc(c.network) + '</td><td>' + fmtDate(c.ts) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="muted">No clicks recorded yet.</td></tr>';
+    var sel = document.getElementById('cOffer');
+    if (sel) sel.innerHTML = state.offers.map(function(o){ return '<option value="' + o.id + '">' + esc(o.title) + '</option>'; }).join('');
+  }
+  document.getElementById('convForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    try {
+      await admin('recordConversion', {conversion: {offerId: document.getElementById('cOffer').value, amount: document.getElementById('cAmount').value, note: document.getElementById('cNote').value}});
+      toast('Conversion recorded.');
+      e.target.reset();
+    } catch (err) { toast('Could not record: ' + err.message); }
+  });
+  document.getElementById('view-dashboard').addEventListener('click', async function(e){
+    var dc = e.target.closest('[data-del-conv]');
+    if (dc) { try { await admin('deleteConversion', {conversionId: dc.getAttribute('data-del-conv')}); toast('Conversion deleted.'); } catch (err) { toast(err.message); } }
+  });
+  function downloadCsv(filename, rows){
+    var csv = rows.map(function(r){ return r.map(function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+    a.download = filename;
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+  document.getElementById('csvClicks').addEventListener('click', function(){
+    downloadCsv('topoffers-clicks.csv', [['When','Offer / slot','Network']].concat(state.clicks.map(function(c){ return [new Date(c.ts).toISOString(), c.label, c.network]; })));
+  });
+  document.getElementById('csvConv').addEventListener('click', function(){
+    downloadCsv('topoffers-conversions.csv', [['When','Offer','Amount ($)','Note']].concat(state.conversions.map(function(c){ return [new Date(c.ts).toISOString(), c.label, c.amount, c.note || '']; })));
+  });
+
+  function renderAll(){
+    if (!state) return;
+    renderOffers();
+    if (document.getElementById('view-manage').classList.contains('active')) renderManage();
+    if (document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+  }
+
+  loadState().catch(function(e){
+    document.getElementById('count').textContent = 'Could not load offers: ' + e.message;
+    toast('Backend error: ' + e.message);
+  });
+})();
+</script>
+</body>
+</html>
