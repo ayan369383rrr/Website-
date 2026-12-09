@@ -3,177 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
 <title>Beast Code — Gift Cards</title>
-<meta name="description" content="Beast Code — tap a gift card from Google Play, Amazon, Xbox, Apple or PayPal, sign up or log in on the advertiser's page, and follow the instructions there. Sponsored offers.">
+<meta name="description" content="Beast Code — discover sponsored gift-card offers from brands you love. Sign in with Google, pick a gift card, and follow the instructions on the advertiser's page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6fb; --surface:#ffffff; --ink:#0f172a; --muted:#5b6478; --line:#e3e7f0;
-  --brand:#4f46e5; --brand-dark:#3730a3; --green:#16a34a; --green-bg:#dcfce7;
-  --amber:#b45309; --amber-bg:#fef3c7; --radius:18px;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08);
+  --bg:#090A12; --surface:#131528; --surface2:#1A1D33; --surface3:#20243F;
+  --line:rgba(167,139,250,.18); --line2:rgba(248,250,252,.09);
+  --primary:#6246EA; --primary-dark:#4E32D6; --secondary:#8B5CF6; --accent:#A78BFA;
+  --text:#F8FAFC; --muted:#9298AC; --muted2:#6E7490;
+  --green:#34D399; --amber:#FBBF24; --red:#F87171;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45);
+  --glow:0 0 0 1px rgba(139,92,246,.35),0 10px 36px rgba(98,70,234,.45);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;
+  background-image:radial-gradient(900px 480px at 85% -10%,rgba(98,70,234,.28),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(139,92,246,.14),transparent 60%)}
 img{max-width:100%}
-a{color:var(--brand)}
-button,input,select{font:inherit}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
 button,[role=button],select,summary{min-height:44px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em;font-family:"Space Grotesk",Inter,system-ui,sans-serif}
 p{margin:0}
+.view{display:none}
+.view.active{display:block}
+.hidden{display:none!important}
 /* Header */
-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:16px;padding:12px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.25rem;letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:40;background:rgba(9,10,18,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
 .logo img{width:40px;height:40px;border-radius:11px;display:block}
-.nav nav{display:flex;gap:4px;margin-left:auto}
-.nav nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 14px;border-radius:10px;color:var(--muted)}
-.nav nav a:hover{color:var(--ink);background:#f1f5f9}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 22px;min-height:48px;transition:transform .12s,box-shadow .15s,background .15s}
+.nav nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav nav a{text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 13px;border-radius:10px;color:var(--muted)}
+.nav nav a:hover{color:var(--text);background:rgba(139,92,246,.14)}
+.nav nav a[aria-current="page"]{color:var(--text);background:rgba(98,70,234,.28)}
+.menu-btn{display:none;margin-left:auto;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:14px;padding:13px 22px;min-height:48px;transition:transform .15s ease,box-shadow .2s ease,background .15s ease,border-color .15s}
+.btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.35)}
-.btn-primary:hover{background:var(--brand-dark)}
-.btn-white{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn-white:hover{border-color:#cbd5e1}
-.btn-amber{background:#f59e0b;color:#451a03}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 8px 24px rgba(98,70,234,.45)}
+.btn-primary:hover{box-shadow:0 12px 32px rgba(98,70,234,.6)}
+.btn-white{background:var(--surface2);color:var(--text);border:1.5px solid var(--line)}
+.btn-white:hover{border-color:var(--accent)}
+.btn-amber{background:#3A2A08;color:var(--amber);border:1.5px solid rgba(251,191,36,.4)}
 .btn-sm{padding:10px 16px;min-height:44px;font-size:.92rem}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--text)}
 /* Hero */
-.hero{background:linear-gradient(180deg,#eef2ff 0%,#f4f6fb 100%);border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;padding:48px 0 44px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.83rem;font-weight:700;color:var(--muted)}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
-.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:900;margin:18px 0 14px}
-.hero h1 span{color:var(--brand)}
-.hero .sub{color:var(--muted);font-size:1.08rem;max-width:32rem}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.status-line{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.88rem;color:var(--muted);font-weight:600}
-.status-line .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+.hero{border-bottom:1px solid var(--line2);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:56px 0 48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,.14);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.83rem;font-weight:700;color:var(--accent)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 10px var(--green)}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:700;margin:18px 0 14px;background:linear-gradient(90deg,#F8FAFC 0%,#F8FAFC 52%,#A78BFA 62%,#8B5CF6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--muted);font-size:1.1rem;max-width:32rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.status-line{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:.88rem;color:var(--muted);font-weight:600}
+.status-line .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 10px var(--green)}
 .hero-note{margin-top:10px;font-size:.85rem;color:var(--muted)}
-.showcase{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px}
-.showcase h3{font-size:1rem;margin-bottom:4px}
+.showcase{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:22px;animation:floaty 6s ease-in-out infinite}
+.showcase h3{font-size:1.05rem;margin-bottom:4px}
 .showcase p{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.stage{position:relative;border-radius:18px;min-height:230px;background:radial-gradient(320px 200px at 50% 30%,rgba(139,92,246,.35),transparent 70%),linear-gradient(180deg,#1B1E38,#12142A);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .stage-fallback{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:230px;padding:20px;text-align:center;color:var(--muted);font-size:.9rem}
+.stage .stage-fallback .gift-emoji{font-size:2.6rem;line-height:1}
+.stage.has-3d .stage-fallback{display:none}
 .logo-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.logo-tile{background:#f8fafc;border:1px solid var(--line);border-radius:14px;height:72px;display:flex;align-items:center;justify-content:center;padding:12px}
+.logo-tile{background:#FFFFFF;border:1px solid var(--line2);border-radius:14px;height:72px;display:flex;align-items:center;justify-content:center;padding:12px;animation:bob 4s ease-in-out infinite}
 .logo-tile img{max-height:44px;max-width:100%;object-fit:contain}
 .logo-tile.amazon img{max-height:26px}
-.pay-row{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);font-weight:600}
-.pay-row img{height:22px;width:auto}
+.logo-tile:nth-child(2){animation-delay:.5s}.logo-tile:nth-child(3){animation-delay:1s}.logo-tile:nth-child(4){animation-delay:1.5s}.logo-tile:nth-child(5){animation-delay:2s}
+.pay-row{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line2);font-size:.88rem;color:var(--muted);font-weight:600}
+.pay-row img{height:22px;width:auto;background:#fff;border-radius:6px;padding:2px 6px}
 .feature-card{margin-top:16px;border-radius:16px;padding:16px 18px;color:#fff;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#ff9900,#ff5e00)}
 .feature-card img{height:34px;width:auto;background:#fff;border-radius:8px;padding:5px 8px}
 .feature-card b{display:block;font-size:1.05rem}
 .feature-card span{font-size:.88rem;opacity:.92}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* Marquee */
+.marquee{background:var(--surface);border-bottom:1px solid var(--line2);overflow:hidden;padding:14px 0}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:marquee 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track .mq-item{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 10px;font-weight:700;font-size:.92rem;white-space:nowrap;color:var(--text)}
+.marquee-track .mq-item img{height:26px;width:auto;object-fit:contain;background:#fff;border-radius:6px;padding:2px 6px}
+.marquee-track .mq-item.amazon img{height:16px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 /* Ad slot */
-.adslot{border:1.5px dashed #cbd5e1;border-radius:14px;background:#fff;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:18px}
-.adslot b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.adslot{border:1.5px dashed rgba(167,139,250,.4);border-radius:14px;background:var(--surface);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:18px}
+.adslot b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .adslot span{font-size:.88rem;font-weight:600}
 .adslot.wide{min-height:96px;margin:26px 0 0}
 .adslot.box{min-height:250px}
 /* Sections */
 section{padding:48px 0}
 .sec-head{margin-bottom:20px}
-.sec-head h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:900}
+.sec-head h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700}
 .sec-head p{color:var(--muted);max-width:38rem;margin-top:8px}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.search{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
-.search input{border:0;background:transparent;color:var(--ink);width:100%;min-height:48px;outline:none;font-weight:600}
-select{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;font-weight:600;cursor:pointer}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+.search input{border:0;background:transparent;color:var(--text);width:100%;min-height:48px;outline:none;font-weight:600}
+.search input::placeholder{color:var(--muted2)}
+select{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;font-weight:600;cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px}
-.chip img{height:18px;width:18px;object-fit:contain}
-.chip:hover{color:var(--ink);border-color:#cbd5e1}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .15s}
+.chip img{height:18px;width:18px;object-fit:contain;background:#fff;border-radius:4px}
+.chip:hover{color:var(--text);transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .count{color:var(--muted);font-weight:600;font-size:.9rem;margin:10px 0 18px}
 /* Gift cards */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .18s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 4px 8px rgba(15,23,42,.06),0 18px 36px rgba(15,23,42,.14)}
-.card-top{padding:20px 20px 0;display:flex;align-items:flex-start;gap:14px}
-.brand-logo{width:64px;height:64px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid var(--line);background:var(--tint,#f8fafc)}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .2s ease,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.45);box-shadow:var(--glow)}
+.card.featured{border-color:var(--accent);box-shadow:var(--glow)}
+.featured-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin:14px 20px 0;width:max-content}
+.card-top{padding:18px 20px 0;display:flex;align-items:flex-start;gap:14px}
+.brand-logo{width:64px;height:64px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid var(--line2);background:#fff}
 .brand-logo img{max-width:100%;max-height:100%;object-fit:contain}
 .brand-logo.amazon img{max-height:22px}
 .card-top .brand-name{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .card-top .net{font-size:.85rem;color:var(--muted);font-weight:600}
-.sponsored{margin-left:auto;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#f1f5f9;color:var(--muted);padding:5px 9px;border-radius:6px;flex:none}
-.gift-visual{margin:16px 20px 0;border-radius:14px;padding:16px 18px;color:#fff;background:var(--grad,linear-gradient(135deg,#4f46e5,#7c3aed));display:flex;align-items:center;gap:14px;min-height:92px}
+.sponsored{margin-left:auto;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(139,92,246,.16);color:var(--accent);padding:5px 9px;border-radius:6px;flex:none}
+.gift-visual{margin:16px 20px 0;border-radius:14px;padding:16px 18px;color:#fff;background:var(--grad,linear-gradient(135deg,#6246EA,#8B5CF6));display:flex;align-items:center;gap:14px;min-height:92px}
 .gift-visual img{height:38px;width:auto;background:#fff;border-radius:9px;padding:6px 9px;flex:none}
 .gift-visual.amazon img{height:30px}
 .gift-visual b{display:block;font-size:1.05rem;line-height:1.25}
 .gift-visual span{font-size:.85rem;opacity:.92}
-.gift-visual .amt{margin-left:auto;font-weight:900;font-size:1.6rem;flex:none}
+.gift-visual .amt{margin-left:auto;font-weight:700;font-size:1.6rem;flex:none;font-family:"Space Grotesk",sans-serif}
 .card-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
-.card h3{font-size:1.25rem;font-weight:800}
+.card h3{font-size:1.25rem;font-weight:700}
 .card .desc{color:var(--muted);font-size:.95rem}
 .vals{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .vals span{font-size:.82rem;font-weight:700;color:var(--muted)}
-.val-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:40px}
-.val-btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.val-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:40px;transition:transform .12s,background .15s}
+.val-btn:hover{transform:translateY(-1px)}
+.val-btn[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.meta span{font-size:.78rem;font-weight:600;background:#f1f5f9;border-radius:999px;padding:5px 10px;color:var(--muted)}
-.meta b{color:var(--ink)}
-.card-actions{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+.meta span{font-size:.78rem;font-weight:600;background:rgba(148,163,184,.12);border-radius:999px;padding:5px 10px;color:var(--muted)}
+.meta b{color:var(--text)}
+.card-actions{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
 .card-actions .offer-cta{flex:1}
-.link-note{margin:0;font-size:.85rem;font-weight:700;color:var(--amber);background:var(--amber-bg);border-radius:10px;padding:10px 12px}
-.empty{display:none;text-align:center;padding:52px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
-.empty b{color:var(--ink);font-size:1.2rem;display:block;margin-bottom:6px}
+.save-btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.link-note{margin:0;font-size:.85rem;font-weight:700;color:var(--amber);background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);border-radius:10px;padding:10px 12px}
+.empty{display:none;text-align:center;padding:52px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty b{color:var(--text);font-size:1.2rem;display:block;margin-bottom:6px}
+.load-error{display:none;text-align:center;padding:28px 20px;background:var(--surface);border:1px solid rgba(248,113,113,.4);border-radius:var(--radius);color:var(--muted)}
+.load-error.show{display:block}
+.load-error b{color:var(--text);font-size:1.1rem;display:block;margin-bottom:6px}
+.skeleton{border-radius:20px;min-height:340px;background:linear-gradient(100deg,var(--surface) 40%,var(--surface2) 50%,var(--surface) 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border:1px solid var(--line)}
+@keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+/* Benefits / home extras */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.benefit{padding:26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.benefit .icon{font-size:1.6rem;margin-bottom:12px}
+.benefit h3{font-size:1.12rem;margin-bottom:8px}
+.benefit p{color:var(--muted);font-size:.95rem}
+.preview-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:18px}
+.preview-card h3{margin-bottom:10px}
+.preview-card p{color:var(--muted)}
 /* How it works */
-.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.how{background:var(--surface);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{padding:26px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
-.step .num{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05rem;margin-bottom:16px}
+.step{padding:26px;border-radius:var(--radius);background:var(--surface2);border:1px solid var(--line)}
+.step .num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;margin-bottom:16px;font-family:"Space Grotesk",sans-serif}
 .step h3{font-size:1.15rem;margin-bottom:8px}
 .step p{color:var(--muted);font-size:.95rem}
 .split{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;align-items:stretch;margin-top:18px}
-.tips{background:#0f172a;color:#e2e8f0;border-radius:var(--radius);padding:28px}
+.tips{background:#0B0C18;color:#E2E8F0;border-radius:var(--radius);padding:28px;border:1px solid var(--line)}
 .tips h3{font-size:1.3rem;margin-bottom:14px;color:#fff}
 .tips ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
-.tips li{color:#cbd5e1;font-size:.96rem}
+.tips li{color:#CBD5E1;font-size:.96rem}
 .tips b{color:#fff}
 /* FAQ */
 .faq{max-width:820px}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--text)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.3rem;color:var(--brand);flex:none}
+summary::after{content:"+";font-size:1.3rem;color:var(--accent);flex:none}
 details[open] summary::after{content:"–"}
 details p{padding:0 20px 18px;color:var(--muted)}
+/* Dashboard / profile */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat b{display:block;font-size:1.7rem;font-family:"Space Grotesk",sans-serif}
+.stat span{color:var(--muted);font-size:.88rem;font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+.panel h3{margin-bottom:6px}
+.panel p{color:var(--muted)}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.list li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.list li .grow{flex:1;min-width:160px}
+.list li b{color:var(--text)}
+.list li small{color:var(--muted);display:block}
+.kv{display:grid;gap:10px;margin-top:14px}
+.kv div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line2);padding:10px 0}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;font-weight:700;text-align:right}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:grid;place-items:center;font-size:1.5rem;font-weight:700;font-family:"Space Grotesk",sans-serif;color:#fff;flex:none}
+.prose{max-width:820px}
+.prose h2{margin:28px 0 10px}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:var(--muted)}
+.prose ul{padding-left:20px;display:grid;gap:8px}
+.prose p{margin-bottom:12px}
 /* Footer */
-footer{background:#0f172a;color:#94a3b8;padding:44px 0 34px;font-size:.9rem}
+footer{background:#07080F;color:#94A3B8;padding:44px 0 34px;font-size:.9rem;border-top:1px solid var(--line2)}
 footer .logo{color:#fff}
 .foot-grid{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
 footer nav{display:flex;gap:4px;flex-wrap:wrap}
-footer nav a{padding:10px 12px;text-decoration:none;font-weight:600;border-radius:10px;color:#94a3b8}
+footer nav a{padding:10px 12px;text-decoration:none;font-weight:600;border-radius:10px;color:#94A3B8}
 footer nav a:hover{color:#fff}
 .disclosure{border-top:1px solid rgba(255,255,255,.14);margin-top:28px;padding-top:20px;line-height:1.65;max-width:62rem}
 /* Modal */
-.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay{position:fixed;inset:0;background:rgba(5,6,12,.72);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
 .overlay.open{display:flex}
-.sheet{background:#fff;color:var(--ink);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:26px}
+.sheet{background:var(--surface2);color:var(--text);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:26px;border:1px solid var(--line)}
 @media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:22px}}
 .sheet-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
-.sheet-head h2{font-size:1.45rem;font-weight:900}
+.sheet-head h2{font-size:1.45rem;font-weight:700}
 .sheet-head p{color:var(--muted);font-size:.9rem;font-weight:600;margin-top:4px}
-.x{margin-left:auto;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:1.05rem}
+.x{margin-left:auto;width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.05rem}
 .sheet .desc{color:var(--muted);margin-bottom:16px}
+.sheet-banner{border-radius:16px;padding:18px;color:#fff;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sheet-banner img{height:40px;width:auto;background:#fff;border-radius:9px;padding:6px 9px}
+.sheet-banner b{display:block;font-size:1.15rem}
+.sheet-banner .amt{margin-left:auto;font-weight:700;font-size:1.7rem;font-family:"Space Grotesk",sans-serif}
+.detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.detail-meta div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.detail-meta span{display:block;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.detail-meta b{font-size:.98rem}
 .checklist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
 .checklist li{display:flex;gap:11px;font-weight:600}
 .sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .sheet-actions .btn{flex:1}
-.modal-logo{width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:#f8fafc;display:flex;align-items:center;justify-content:center;padding:9px;flex:none}
+.modal-logo{width:56px;height:56px;border-radius:14px;border:1px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;padding:9px;flex:none}
 .modal-logo img{max-width:100%;max-height:100%;object-fit:contain}
-.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:24px;background:var(--ink);color:#fff;font-weight:600;padding:13px 20px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sheet details{margin-bottom:14px}
+.sheet details p{padding:0 16px 14px}
+.disclosure-note{font-size:.85rem;color:var(--muted);background:rgba(139,92,246,.1);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:24px;background:#F8FAFC;color:#090A12;font-weight:600;padding:13px 20px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
 @media(max-width:920px){
   .hero-grid{grid-template-columns:1fr;padding:36px 0}
   .grid{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:1fr}
+  .steps,.benefits{grid-template-columns:1fr}
   .split{grid-template-columns:1fr}
-  .nav nav{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .menu-btn{display:inline-flex}
+  .nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 20px 18px;gap:4px}
+  .nav nav.open{display:flex}
+  .nav nav a,.nav nav .btn{width:100%;text-align:left}
+  .nav{position:relative}
 }
 @media(max-width:600px){
   .grid{grid-template-columns:1fr}
@@ -182,61 +271,47 @@ footer nav a:hover{color:#fff}
   .card-actions{flex-direction:column}
   .card-actions .btn{width:100%}
   .logo-row{grid-template-columns:repeat(3,1fr)}
+  .detail-meta{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 
 /* --- Sign-up gate --- */
 #siteContent[hidden]{display:none}
-.gate{background:linear-gradient(180deg,#eef2ff 0%,#f4f6fb 100%);padding:56px 0 64px}
-.gate-card{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:32px 28px;text-align:center}
+.gate{background:radial-gradient(700px 380px at 50% 0%,rgba(98,70,234,.3),transparent 65%);padding:56px 0 64px}
+.gate-card{max-width:520px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:32px 28px;text-align:center}
 .gate-card img.gate-logo{width:64px;height:64px;border-radius:16px}
-.gate-card h1{font-size:1.7rem;font-weight:900;margin:16px 0 8px}
+.gate-card h1{font-size:1.7rem;font-weight:700;margin:16px 0 8px}
 .gate-card .gate-sub{color:var(--muted);margin-bottom:22px}
-.auth-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:12px;padding:14px 18px;font-weight:800;cursor:pointer;min-height:52px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.auth-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:12px;padding:14px 18px;font-weight:800;cursor:pointer;min-height:52px;border:1.5px solid var(--line);background:#fff;color:#111}
 .auth-btn:hover{border-color:#cbd5e1}
 .auth-btn:disabled{opacity:.55;cursor:not-allowed}
 .auth-btn.google img{height:22px;width:22px}
-.auth-error{display:none;background:#fee2e2;color:#991b1b;border-radius:10px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-top:14px;text-align:left}
+.auth-error{display:none;background:rgba(248,113,113,.14);color:#FCA5A5;border:1px solid rgba(248,113,113,.4);border-radius:10px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-top:14px;text-align:left}
 .auth-error.show{display:block}
-.setup-notice{display:none;background:var(--amber-bg);border:1px solid #fcd34d;border-radius:12px;padding:14px 16px;font-size:.92rem;color:#451a03;text-align:left;margin-bottom:18px}
+.setup-notice{display:none;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);border-radius:12px;padding:14px 16px;font-size:.92rem;color:#FDE68A;text-align:left;margin-bottom:18px}
 .setup-notice.show{display:block}
-.setup-notice b{color:#451a03}
+.setup-notice b{color:#FDE68A}
 .gate-note{font-size:.85rem;color:var(--muted);margin-top:18px}
-.account-chip{display:inline-flex;align-items:center;gap:8px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;color:#312e81;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.account-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-size:.9rem;font-weight:600;color:var(--muted)}
+.account-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(98,70,234,.25);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;color:#EDE9FE;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--line2);padding:10px 0;font-size:.9rem;font-weight:600;color:var(--muted)}
 .account-bar.show{display:flex}
-
-/* --- Running / scrolling animations --- */
-.marquee{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0}
-.marquee-track{display:flex;gap:14px;width:max-content;animation:marquee 26s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track .mq-item{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 10px;font-weight:800;font-size:.92rem;white-space:nowrap}
-.marquee-track .mq-item img{height:26px;width:auto;object-fit:contain}
-.marquee-track .mq-item.amazon img{height:16px}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.showcase{animation:floaty 6s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.logo-tile{animation:bob 4s ease-in-out infinite}
-.logo-tile:nth-child(2){animation-delay:.5s}.logo-tile:nth-child(3){animation-delay:1s}.logo-tile:nth-child(4){animation-delay:1.5s}.logo-tile:nth-child(5){animation-delay:2s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-/* Scroll reveal */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
-.reveal.in{opacity:1;transform:none}
-.card{animation:none}
-@media(prefers-reduced-motion:reduce){.marquee-track,.showcase,.logo-tile{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#offers" aria-label="Beast Code home">
+    <a class="logo" href="#home" aria-label="Beast Code home">
       <img src="/images/logo.svg" alt="Beast Code logo" width="40" height="40">
       <span id="logoName">Beast Code</span>
     </a>
-    <nav aria-label="Main">
-      <a href="#offers">Gift cards</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">☰ Menu</button>
+    <nav aria-label="Main" id="mainNav">
+      <a href="#home" data-view-link="home">Home</a>
+      <a href="#marketplace" data-view-link="marketplace">Gift cards</a>
+      <a href="#how" data-view-link="how">How it works</a>
+      <a href="#faq" data-view-link="faq">FAQ</a>
+      <a href="#dashboard" data-view-link="dashboard">Dashboard</a>
+      <a href="#profile" data-view-link="profile">Profile</a>
       <span class="account-chip" id="accountChip" hidden></span>
       <button class="btn btn-white btn-sm" type="button" id="signInBtn">Sign up / Sign in</button>
       <button class="btn btn-white btn-sm" type="button" id="signOutBtn" hidden>Sign out</button>
@@ -244,7 +319,7 @@ footer nav a:hover{color:#fff}
   </div>
 </header>
 
-<!-- Sign-up gate: visitors must sign up with Gmail/Google (real Firebase Auth) before they can see the offers. -->
+<!-- Sign-up gate: visitors must sign up with Google (real Firebase Auth) before they can see the offers. -->
 <div class="gate" id="authGate" hidden>
   <div class="wrap">
     <div class="gate-card">
@@ -264,150 +339,322 @@ footer nav a:hover{color:#fff}
 <div id="siteContent" hidden>
 <div class="account-bar" id="accountBar"><div class="wrap" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>Signed in as <b id="accountBarName"></b></span><button class="btn btn-white btn-sm" type="button" id="signOutBtn2">Sign out</button></div></div>
 <main id="top">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow"><span class="dot"></span> Sponsored gift cards</span>
-        <h1 id="heroHeadline">Gift cards from the brands you love, <span>all in one place.</span></h1>
-        <p class="sub" id="heroSub">Tap a gift card, sign up or log in on the advertiser's page, and follow the instructions there. Every offer is sponsored — rewards, eligibility and terms are set by each advertiser.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#offers">Browse gift cards →</a>
-          <a class="btn btn-white" href="#how">How it works</a>
+
+  <!-- ============ HOME ============ -->
+  <div class="view" id="home">
+    <div class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Sponsored gift cards</span>
+          <h1 id="heroHeadline">Your Favorite Rewards. One Destination.</h1>
+          <p class="sub" id="heroSub">Discover sponsored gift-card offers from brands you love.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#marketplace">Explore Gift Cards →</a>
+            <a class="btn btn-white" href="#how">How It Works</a>
+          </div>
+          <p class="status-line"><span class="dot"></span><span id="backendNote">Backend: checking…</span></p>
+          <p class="hero-note">Sign up first with Google to see the gift cards. Free to browse once signed in. Sign-up may also be required on the advertiser's page, and availability varies by country.</p>
         </div>
-        <p class="status-line"><span class="dot"></span><span id="backendNote">Backend: checking…</span></p>
-        <p class="hero-note">Sign up first with Gmail to see the gift cards. Free to browse once signed in. Sign-up may also be required on the advertiser's page, and availability varies by country.</p>
-      </div>
-      <div class="showcase" aria-label="Gift card brands">
-        <h3>Real brands, one page</h3>
-        <p>Each card shows the brand's real logo. Tap one to see what it asks you to do.</p>
-        <div class="logo-row">
-          <div class="logo-tile"><img src="/images/google-play.jpg" alt="Google Play logo" loading="lazy"></div>
-          <div class="logo-tile amazon"><img src="/images/amazon.jpg" alt="Amazon logo" loading="lazy"></div>
-          <div class="logo-tile"><img src="/images/xbox.jpg" alt="Xbox logo" loading="lazy"></div>
-          <div class="logo-tile"><img src="/images/apple.jpg" alt="Apple logo" loading="lazy"></div>
-          <div class="logo-tile"><img src="/images/paypal.jpg" alt="PayPal logo" loading="lazy"></div>
-        </div>
-        <div class="pay-row"><img src="/images/apple.jpg" alt="Apple Pay logo"> Apple Pay shown on the Apple card</div>
-        <div class="feature-card">
-          <img src="/images/amazon.jpg" alt="Amazon logo">
-          <div><b>Amazon Gift Card</b><span>Tap, sign up, follow the steps on the advertiser's page.</span></div>
+        <div class="showcase" aria-label="Gift card brands">
+          <div class="stage" id="heroStage">
+            <div class="stage-fallback"><span class="gift-emoji" aria-hidden="true">🎁</span><span>Floating gift box loads here when 3D is available.<br>Your brands are below.</span></div>
+          </div>
+          <h3>Real brands, one page</h3>
+          <p>Each card shows the brand's real logo. Tap one to see what it asks you to do.</p>
+          <div class="logo-row">
+            <div class="logo-tile"><img src="/images/google-play.jpg" alt="Google Play logo" loading="lazy"></div>
+            <div class="logo-tile amazon"><img src="/images/amazon.jpg" alt="Amazon logo" loading="lazy"></div>
+            <div class="logo-tile"><img src="/images/xbox.jpg" alt="Xbox logo" loading="lazy"></div>
+            <div class="logo-tile"><img src="/images/apple.jpg" alt="Apple logo" loading="lazy"></div>
+            <div class="logo-tile"><img src="/images/paypal.jpg" alt="PayPal logo" loading="lazy"></div>
+          </div>
+          <div class="pay-row"><img src="/images/apple.jpg" alt="Apple Pay logo"> Apple Pay shown on the Apple card</div>
+          <div class="feature-card">
+            <img src="/images/amazon.jpg" alt="Amazon logo">
+            <div><b>Amazon Gift Card</b><span>Tap, sign up, follow the steps on the advertiser's page.</span></div>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="marquee" aria-label="Gift card brands scrolling">
+      <div class="marquee-track">
+        <span class="mq-item"><img src="/images/google-play.jpg" alt="Google Play logo" loading="lazy"> Google Play</span>
+        <span class="mq-item amazon"><img src="/images/amazon.jpg" alt="Amazon logo" loading="lazy"> Amazon</span>
+        <span class="mq-item"><img src="/images/xbox.jpg" alt="Xbox logo" loading="lazy"> Xbox</span>
+        <span class="mq-item"><img src="/images/apple.jpg" alt="Apple logo" loading="lazy"> Apple</span>
+        <span class="mq-item"><img src="/images/paypal.jpg" alt="PayPal logo" loading="lazy"> PayPal</span>
+        <span class="mq-item"><img src="/images/apple.jpg" alt="Apple Pay logo" loading="lazy"> Apple Pay</span>
+        <span class="mq-item"><img src="/images/google-play.jpg" alt="Google Play logo" loading="lazy"> Google Play</span>
+        <span class="mq-item amazon"><img src="/images/amazon.jpg" alt="Amazon logo" loading="lazy"> Amazon</span>
+        <span class="mq-item"><img src="/images/xbox.jpg" alt="Xbox logo" loading="lazy"> Xbox</span>
+        <span class="mq-item"><img src="/images/apple.jpg" alt="Apple logo" loading="lazy"> Apple</span>
+        <span class="mq-item"><img src="/images/paypal.jpg" alt="PayPal logo" loading="lazy"> PayPal</span>
+        <span class="mq-item"><img src="/images/apple.jpg" alt="Apple Pay logo" loading="lazy"> Apple Pay</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head gs-reveal"><h2>Featured gift card</h2><p>Our first active offer — the same card, the same steps, highlighted for you.</p></div>
+        <div id="featuredOffer"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head gs-reveal"><h2>Why Beast Code</h2><p>One page, real brands, and clear steps — nothing hidden.</p></div>
+        <div class="benefits">
+          <div class="benefit gs-reveal"><div class="icon" aria-hidden="true">🎁</div><h3>Real brands</h3><p>Google Play, Amazon, Xbox, Apple and PayPal — each card shows the brand's real logo so you know exactly which gift card you are looking at.</p></div>
+          <div class="benefit gs-reveal"><div class="icon" aria-hidden="true">🔎</div><h3>Clear steps, up front</h3><p>Every card lists what the advertiser asks you to do, roughly how long it takes, and which devices it works on — before you tap Claim.</p></div>
+          <div class="benefit gs-reveal"><div class="icon" aria-hidden="true">🛡️</div><h3>Honest about rewards</h3><p>Nothing here is instant or guaranteed. Rewards, eligibility and timing are set by each advertiser, and this page says so on every card.</p></div>
+        </div>
+        <div class="preview-card gs-reveal">
+          <h3>How it works — in short</h3>
+          <p>1. Pick a gift card &nbsp;·&nbsp; 2. Sign up / log in on the advertiser's page &nbsp;·&nbsp; 3. Follow the instructions there. <a href="#how">Read the full guide →</a></p>
+        </div>
+        <div class="preview-card gs-reveal">
+          <h3>Quick answers</h3>
+          <p><b>Is this page free to use?</b> Yes. Browsing gift cards costs nothing. The advertiser may ask you to sign up or log in on their page — always check their pricing and terms before agreeing to anything.</p>
+          <p style="margin-top:8px"><b>Do I get the gift card straight away?</b> No — nothing here is instant or guaranteed. The advertiser checks your action and handles any reward under their own terms and timeline.</p>
+          <p style="margin-top:10px"><a href="#faq">See all questions →</a></p>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="marquee" aria-label="Gift card brands scrolling">
-    <div class="marquee-track">
-      <span class="mq-item"><img src="/images/google-play.jpg" alt="Google Play logo"> Google Play</span>
-      <span class="mq-item amazon"><img src="/images/amazon.jpg" alt="Amazon logo"> Amazon</span>
-      <span class="mq-item"><img src="/images/xbox.jpg" alt="Xbox logo"> Xbox</span>
-      <span class="mq-item"><img src="/images/apple.jpg" alt="Apple logo"> Apple</span>
-      <span class="mq-item"><img src="/images/paypal.jpg" alt="PayPal logo"> PayPal</span>
-      <span class="mq-item"><img src="/images/apple.jpg" alt="Apple Pay logo"> Apple Pay</span>
-      <span class="mq-item"><img src="/images/google-play.jpg" alt="Google Play logo"> Google Play</span>
-      <span class="mq-item amazon"><img src="/images/amazon.jpg" alt="Amazon logo"> Amazon</span>
-      <span class="mq-item"><img src="/images/xbox.jpg" alt="Xbox logo"> Xbox</span>
-      <span class="mq-item"><img src="/images/apple.jpg" alt="Apple logo"> Apple</span>
-      <span class="mq-item"><img src="/images/paypal.jpg" alt="PayPal logo"> PayPal</span>
-      <span class="mq-item"><img src="/images/apple.jpg" alt="Apple Pay logo"> Apple Pay</span>
-    </div>
+  <!-- ============ MARKETPLACE ============ -->
+  <div class="view" id="marketplace">
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><h2>Pick your gift card</h2><p>Tap a card to see what it asks you to do. Choose a value, then tap “Claim gift card” — you'll go to the advertiser's page to sign up or log in.</p></div>
+        <div id="slotTopWrap"></div>
+        <div class="toolbar">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="search" type="search" placeholder="Search gift cards — try “Amazon” or “Xbox”" aria-label="Search gift cards">
+          </label>
+          <select id="sort" aria-label="Sort offers">
+            <option value="featured">Sort: Featured</option>
+            <option value="quick">Sort: Quickest first</option>
+            <option value="az">Sort: A to Z</option>
+            <option value="clicks">Sort: Most clicked</option>
+          </select>
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">Category: All</option>
+            <option value="gift-cards" selected>Category: Gift cards</option>
+          </select>
+          <select id="networkFilter" aria-label="Filter by network">
+            <option value="all">Network: All</option>
+            <option value="My Link">My Link</option>
+            <option value="AdBlueMedia">AdBlueMedia</option>
+            <option value="CPAGrip">CPAGrip</option>
+            <option value="Adsterra">Adsterra</option>
+          </select>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by brand">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All gift cards</button>
+          <button class="chip" type="button" data-filter="google-play" aria-pressed="false"><img src="/images/google-play.jpg" alt="" loading="lazy"> Google Play</button>
+          <button class="chip" type="button" data-filter="amazon" aria-pressed="false"><img src="/images/amazon.jpg" alt="" loading="lazy"> Amazon</button>
+          <button class="chip" type="button" data-filter="xbox" aria-pressed="false"><img src="/images/xbox.jpg" alt="" loading="lazy"> Xbox</button>
+          <button class="chip" type="button" data-filter="apple" aria-pressed="false"><img src="/images/apple.jpg" alt="" loading="lazy"> Apple</button>
+          <button class="chip" type="button" data-filter="paypal" aria-pressed="false"><img src="/images/paypal.jpg" alt="" loading="lazy"> PayPal</button>
+        </div>
+        <p class="count" id="count" aria-live="polite">Loading gift cards…</p>
+        <div class="load-error" id="loadError" role="alert">
+          <b>Couldn’t load the gift cards</b>
+          <span id="loadErrorMsg">The backend did not respond.</span>
+          <div style="margin-top:16px"><button class="btn btn-primary btn-sm" type="button" id="retryLoad">Retry</button></div>
+        </div>
+        <div class="grid" id="grid" aria-live="polite">
+          <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+        </div>
+        <div class="empty" id="empty">
+          <b>No gift cards match that search</b>
+          Try a different keyword, or clear the filter to see everything.
+          <div style="margin-top:16px"><button class="btn btn-primary btn-sm" type="button" id="reset">Show all gift cards</button></div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="wrap" id="slotTopWrap"></div>
-
-  <section id="offers">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Pick your gift card</h2>
-        <p>Tap a card to see what it asks you to do. Choose a value, then tap “Claim gift card” — you'll go to the advertiser's page to sign up or log in.</p>
-      </div>
-      <div class="toolbar">
-        <label class="search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="search" type="search" placeholder="Search gift cards — try “Amazon” or “Xbox”" aria-label="Search gift cards">
-        </label>
-        <select id="sort" aria-label="Sort offers">
-          <option value="featured">Sort: Featured</option>
-          <option value="quick">Sort: Quickest first</option>
-          <option value="az">Sort: A to Z</option>
-          <option value="clicks">Sort: Most clicked</option>
-        </select>
-        <select id="networkFilter" aria-label="Filter by network">
-          <option value="all">Network: All</option>
-          <option value="My Link">My Link</option>
-          <option value="AdBlueMedia">AdBlueMedia</option>
-          <option value="CPAGrip">CPAGrip</option>
-          <option value="Adsterra">Adsterra</option>
-        </select>
-      </div>
-      <div class="chips" role="group" aria-label="Filter by brand">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All gift cards</button>
-        <button class="chip" type="button" data-filter="google-play" aria-pressed="false"><img src="/images/google-play.jpg" alt=""> Google Play</button>
-        <button class="chip" type="button" data-filter="amazon" aria-pressed="false"><img src="/images/amazon.jpg" alt=""> Amazon</button>
-        <button class="chip" type="button" data-filter="xbox" aria-pressed="false"><img src="/images/xbox.jpg" alt=""> Xbox</button>
-        <button class="chip" type="button" data-filter="apple" aria-pressed="false"><img src="/images/apple.jpg" alt=""> Apple</button>
-        <button class="chip" type="button" data-filter="paypal" aria-pressed="false"><img src="/images/paypal.jpg" alt=""> PayPal</button>
-      </div>
-      <p class="count" id="count" aria-live="polite">Loading gift cards…</p>
-      <div class="grid" id="grid"></div>
-      <div class="empty" id="empty">
-        <b>No gift cards match that search</b>
-        Try a different keyword, or clear the filter to see everything.
-        <div style="margin-top:16px"><button class="btn btn-primary btn-sm" type="button" id="reset">Show all gift cards</button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="how" id="how">
-    <div class="wrap">
-      <div class="sec-head"><h2>How it works</h2><p>First sign up here with Gmail — then three steps.</p></div>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Tap a gift card</h3><p>Pick Google Play, Amazon, Xbox, Apple or PayPal above and read the details — what you need to do and which devices it works on.</p></div>
-        <div class="step"><div class="num">2</div><h3>Sign up / log in</h3><p>You'll go to the advertiser's page. Sign up or log in there with accurate details — that's how they check your action.</p></div>
-        <div class="step"><div class="num">3</div><h3>Follow the instructions</h3><p>Complete the steps on the advertiser's page to qualify. Rewards, eligibility and timing are theirs to set — this page doesn't guarantee a code.</p></div>
-      </div>
-      <div class="split">
-        <div class="tips">
-          <h3>Before you start</h3>
-          <ul>
-            <li><b>Read the advertiser's page first.</b> Card values, deadlines and eligibility live there — not on this page.</li>
-            <li><b>Use accurate details.</b> Fake information usually disqualifies an offer and can close your account with the advertiser.</li>
-            <li><b>Never pay to “unlock” a code.</b> Legitimate offers don't ask for an upfront fee to release a gift card.</li>
-            <li><b>One account per person.</b> Duplicate sign-ups are the most common reason offers don't credit.</li>
-          </ul>
+  <!-- ============ HOW IT WORKS ============ -->
+  <div class="view" id="how">
+    <section class="how">
+      <div class="wrap">
+        <div class="sec-head"><h2>How it works</h2><p>First sign up here with Google — then three steps.</p></div>
+        <div class="steps">
+          <div class="step gs-reveal"><div class="num">1</div><h3>Pick a gift card</h3><p>Pick Google Play, Amazon, Xbox, Apple or PayPal and read the details — what you need to do and which devices it works on.</p></div>
+          <div class="step gs-reveal"><div class="num">2</div><h3>Sign up / log in on the advertiser's page</h3><p>You'll go to the advertiser's page. Sign up or log in there with accurate details — that's how they check your action.</p></div>
+          <div class="step gs-reveal"><div class="num">3</div><h3>Follow the instructions there</h3><p>Complete the steps on the advertiser's page to qualify. Rewards, eligibility and timing are theirs to set — this page doesn't guarantee a code.</p></div>
         </div>
-        <div id="slotSideWrap"></div>
+        <div class="split">
+          <div class="tips">
+            <h3>Before you start</h3>
+            <ul>
+              <li><b>Read the advertiser's page first.</b> Card values, deadlines and eligibility live there — not on this page.</li>
+              <li><b>Use accurate details.</b> Fake information usually disqualifies an offer and can close your account with the advertiser.</li>
+              <li><b>Never pay to “unlock” a code.</b> Legitimate offers don't ask for an upfront fee to release a gift card.</li>
+              <li><b>One account per person.</b> Duplicate sign-ups are the most common reason offers don't credit.</li>
+            </ul>
+          </div>
+          <div id="slotSideWrap"></div>
+        </div>
+        <div style="margin-top:22px"><a class="btn btn-primary" href="#marketplace">Explore Gift Cards →</a></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section id="faq">
-    <div class="wrap faq">
-      <div class="sec-head"><h2>Questions</h2></div>
-      <details><summary>Is this page free to use?</summary><p>Yes. Browsing gift cards costs nothing. The advertiser may ask you to sign up or log in on their page — always check their pricing and terms before agreeing to anything.</p></details>
-      <details><summary>Do I get the gift card straight away?</summary><p>No — nothing here is instant or guaranteed. After you sign up and follow the advertiser's instructions, the advertiser checks your action and handles any reward under their own terms and timeline.</p></details>
-      <details><summary>Who provides the gift cards?</summary><p>The advertiser behind each offer. This page links to sponsored offers; the advertiser verifies your completed action and handles any gift card, code or reward.</p></details>
-      <details><summary>Why didn't my offer credit?</summary><p>Common reasons: the action wasn't finished in full, you already had an account, a VPN or ad blocker interrupted tracking, or the offer's deadline passed. The advertiser's support team can check a specific case.</p></details>
+  <!-- ============ FAQ ============ -->
+  <div class="view" id="faq">
+    <section>
+      <div class="wrap faq">
+        <div class="sec-head"><h2>Questions</h2></div>
+        <details><summary>Is this page free to use?</summary><p>Yes. Browsing gift cards costs nothing. The advertiser may ask you to sign up or log in on their page — always check their pricing and terms before agreeing to anything.</p></details>
+        <details><summary>Do I get the gift card straight away?</summary><p>No — nothing here is instant or guaranteed. After you sign up and follow the advertiser's instructions, the advertiser checks your action and handles any reward under their own terms and timeline.</p></details>
+        <details><summary>Who provides the gift cards?</summary><p>The advertiser behind each offer. This page links to sponsored offers; the advertiser verifies your completed action and handles any gift card, code or reward.</p></details>
+        <details><summary>Why didn't my offer credit?</summary><p>Common reasons: the action wasn't finished in full, you already had an account, a VPN or ad blocker interrupted tracking, or the offer's deadline passed. The advertiser's support team can check a specific case.</p></details>
+        <details><summary>Do I need to sign up?</summary><p>Yes — sign in with Google first to see the gift cards on this site. The advertiser may also require sign-up on their own page before you can complete an offer.</p></details>
+        <details><summary>Why do I see “Link not set yet”?</summary><p>The owner hasn't added the advertiser link for that gift card yet. The card is listed, but there is nowhere to send you until the owner adds the link in Admin. Check back soon.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <div class="view" id="dashboard">
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><h2>Your dashboard</h2><p id="dashIntro">Signed in as <b id="dashUserEmail">—</b></p></div>
+        <div class="stats">
+          <div class="stat"><b id="dashUsers">—</b><span>Total signed-up users</span></div>
+          <div class="stat"><b id="dashClicks">—</b><span>Total clicks (all visitors)</span></div>
+          <div class="stat"><b id="dashMyClicks">0</b><span>Your clicks on this device</span></div>
+          <div class="stat"><b id="dashSaved">0</b><span>Saved offers</span></div>
+        </div>
+        <div class="panel">
+          <h3>Verified claims</h3>
+          <p id="dashConversions">No verified claims recorded yet.</p>
+          <p style="margin-top:8px">Verified claims are recorded by the site owner in Admin only. They are not your claim history, and a tap on Claim is not a verified claim.</p>
+        </div>
+        <div class="panel">
+          <h3>Your clicks on this device</h3>
+          <p>Clicks you made from this browser, stored only on this device.</p>
+          <ul class="list" id="myClicksList"></ul>
+          <p id="myClicksEmpty" style="margin-top:12px">No clicks yet</p>
+        </div>
+        <div class="panel">
+          <h3>Saved offers</h3>
+          <p>Offers you saved from the marketplace, stored only in this browser.</p>
+          <ul class="list" id="savedList"></ul>
+          <p id="savedEmpty" style="margin-top:12px">No saved offers yet. <a href="#marketplace">Browse gift cards →</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ PROFILE ============ -->
+  <div class="view" id="profile">
+    <section>
+      <div class="wrap">
+        <div class="sec-head"><h2>Your profile</h2><p>Details from your real sign-in record — nothing invented.</p></div>
+        <div class="panel" style="max-width:640px">
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <div class="avatar" id="profAvatar" aria-hidden="true">B</div>
+            <div><h3 id="profName" style="margin:0">—</h3><p id="profEmail">—</p></div>
+          </div>
+          <dl class="kv">
+            <div><dt>Email</dt><dd id="profEmail2">—</dd></div>
+            <div><dt>Display name</dt><dd id="profName2">—</dd></div>
+            <div><dt>Sign-in method</dt><dd>Google</dd></div>
+            <div><dt>Account created</dt><dd id="profCreated">—</dd></div>
+            <div><dt>Saved offers</dt><dd id="profSavedCount">0</dd></div>
+            <div><dt>Your clicks on this device</dt><dd id="profClicksCount">0</dd></div>
+          </dl>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="#marketplace">Browse gift cards</a>
+            <button class="btn btn-white" type="button" id="signOutBtn3">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ PRIVACY ============ -->
+  <div class="view" id="privacy">
+    <section>
+      <div class="wrap prose">
+        <h2>Privacy</h2>
+        <p>Beast Code is a small sponsored gift-card page. This page explains, plainly, what is stored and why. There is no company address behind this site — it is run by the site owner, who manages it through the Admin page.</p>
+        <h2>What is stored</h2>
+        <ul>
+          <li><b>Your sign-in record:</b> when you sign in with Google, Firebase Auth stores your Firebase user ID, email address and display name (as provided by Google). That record is also saved by this site through its own backend so the owner can count signed-up users. No password is stored on this site — Google handles sign-in.</li>
+          <li><b>Clicks:</b> when you tap Claim on an offer or an ad slot, that click is recorded through the site backend (which offer or slot, and when) so the owner can count clicks. Clicks are not linked to your name in any public place.</li>
+          <li><b>On your own device only:</b> offers you save and clicks you make from this browser are also stored in your browser's local storage, on your device only. Clearing your browser data removes them. Nothing else is stored in your browser by this site.</li>
+        </ul>
+        <h2>What is not stored</h2>
+        <p>No passwords, no payment details, and no other personal information are collected by this site. Anything you enter on an advertiser's page is governed by that advertiser's own privacy policy, not this one.</p>
+        <h2>Advertising</h2>
+        <p>Offers on this site are sponsored. When you tap an offer you are taken to the advertiser's page, where their own terms and privacy policy apply.</p>
+        <h2>Contact</h2>
+        <p>To ask about your data, contact the site owner via Admin. There is no other contact address for this site.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ TERMS ============ -->
+  <div class="view" id="terms">
+    <section>
+      <div class="wrap prose">
+        <h2>Terms</h2>
+        <p>By using Beast Code you agree to these plain terms. If you do not agree, please do not use the site.</p>
+        <h2>What this site is</h2>
+        <p>Beast Code lists sponsored gift-card offers from advertisers. Tapping an offer takes you to the advertiser's page. This site does not sell gift cards and does not issue codes.</p>
+        <h2>No guarantee of rewards</h2>
+        <p>Nothing on this site guarantees a free code, a specific amount, or instant delivery. Gift-card values, availability, eligibility and terms are set solely by each advertiser and vary by country. Whether an offer credits, and when, is decided by the advertiser under their own terms.</p>
+        <h2>Advertiser terms apply</h2>
+        <p>When you leave this site, the advertiser's terms, pricing and privacy policy apply. Read them on their page before signing up or agreeing to anything there. Never pay an upfront fee to “unlock” a code.</p>
+        <h2>Your account</h2>
+        <p>You sign in with Google. Use accurate details, one account per person, and do not try to mislead an advertiser — duplicate or false sign-ups are the most common reason offers do not credit.</p>
+        <h2>Brands</h2>
+        <p>Brand logos are shown to identify each gift card; no brand endorses this site.</p>
+        <h2>Changes</h2>
+        <p>The owner may change offers, links or these terms at any time. The version on this page is the current one.</p>
+        <h2>Contact</h2>
+        <p>Questions about this site go to the site owner via Admin.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <a class="logo" href="#home"><img src="/images/logo.svg" alt="Beast Code logo" width="40" height="40"><span id="footName">Beast Code</span></a>
+        <nav aria-label="Footer">
+          <a href="#home">Home</a><a href="#marketplace">Gift cards</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+          <a href="#dashboard">Dashboard</a><a href="#profile">Profile</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+        </nav>
+      </div>
+      <p class="disclosure"><strong style="color:#fff">Advertising disclosure:</strong> This page contains sponsored gift-card offers and advertising slots. When you tap an offer, your click is recorded and you are taken to the advertiser's page, where you may need to sign up or log in and follow their instructions. The site owner may earn a commission from the advertiser or network when you complete the required action, at no extra cost to you. Gift-card values, availability, eligibility and terms are set solely by each advertiser and vary by country. Nothing on this page guarantees a free code, a specific amount, or instant delivery. Brand logos are shown to identify each gift card; no brand endorses this site.</p>
     </div>
-  </section>
+  </footer>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <a class="logo" href="#offers"><img src="/images/logo.svg" alt="Beast Code logo" width="40" height="40"><span id="footName">Beast Code</span></a>
-      <nav aria-label="Footer"><a href="#offers">Gift cards</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
-    </div>
-    <p class="disclosure"><strong style="color:#fff">Advertising disclosure:</strong> This page contains sponsored gift-card offers and advertising slots. When you tap an offer, your click is recorded and you are taken to the advertiser's page, where you may need to sign up or log in and follow their instructions. The site owner may earn a commission from the advertiser or network when you complete the required action, at no extra cost to you. Gift-card values, availability, eligibility and terms are set solely by each advertiser and vary by country. Nothing on this page guarantees a free code, a specific amount, or instant delivery. Brand logos are shown to identify each gift card; no brand endorses this site.</p>
-  </div>
-</footer>
 </div>
 
 <div class="overlay" id="detailsOverlay" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="sheet">
     <div class="sheet-head"><div class="modal-logo" id="dLogo"></div><div><h2 id="dTitle">Offer</h2><p id="dMeta"></p></div><button class="x" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-banner" id="dBanner"></div>
     <p class="desc" id="dDesc"></p>
+    <div class="vals" id="dVals" style="margin-bottom:16px"></div>
+    <div class="detail-meta">
+      <div><span>Device</span><b id="dDevice">—</b></div>
+      <div><span>Estimated time</span><b id="dTime">—</b></div>
+    </div>
+    <p class="disclosure-note">Sponsored offer. Rewards, eligibility and timing are set by the advertiser — this page does not guarantee a code or a specific amount.</p>
+    <h3 style="font-size:1rem;margin-bottom:8px">What you need to do</h3>
     <ul class="checklist" id="dSteps"></ul>
+    <details id="dMore"><summary>More details</summary><p id="dMoreBody"></p></details>
     <div class="sheet-actions">
       <button class="btn btn-primary" id="dCta" type="button">Claim gift card →</button>
       <button class="btn btn-white" type="button" data-close>Back to gift cards</button>
@@ -423,16 +670,88 @@ footer nav a:hover{color:#fff}
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   var vals = {};
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var VIEWS = ['home','marketplace','how','faq','dashboard','profile','privacy','terms'];
+
+  /* ---------- Local device records: my clicks + saved offers ---------- */
+  var MY_KEY = 'beastcode_myclinks_v1';
+  var SAVE_KEY = 'beastcode_saved_v1';
+  function loadList(key){ try { var v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function saveList(key, arr){ try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {} }
+  function myClicks(){ return loadList(MY_KEY); }
+  function savedOffers(){ return loadList(SAVE_KEY); }
+  function isSaved(id){ return savedOffers().indexOf(id) > -1; }
+  function toggleSaved(id){
+    var s = savedOffers();
+    var i = s.indexOf(id);
+    if (i > -1) s.splice(i, 1); else s.push(id);
+    saveList(SAVE_KEY, s);
+    renderDashboard(); renderProfile();
+  }
+  function recordMyClick(offer){
+    var list = myClicks();
+    list.unshift({offerId: offer.id, title: offer.title || offer.id, value: vals[offer.id] || '$25', time: new Date().toISOString()});
+    saveList(MY_KEY, list.slice(0, 50));
+    renderDashboard(); renderProfile();
+  }
+
+  /* ---------- Hash routing: single-page views ---------- */
+  function currentViewName(){
+    var h = (location.hash || '#home').replace('#','').split('?')[0];
+    return VIEWS.indexOf(h) > -1 ? h : 'home';
+  }
+  function route(){
+    if (!currentUser) { showGate(); return; }
+    document.getElementById('authGate').hidden = true;
+    document.getElementById('siteContent').hidden = false;
+    var name = currentViewName();
+    VIEWS.forEach(function(v){
+      var el = document.getElementById(v);
+      if (el) el.classList.toggle('active', v === name);
+    });
+    document.querySelectorAll('[data-view-link]').forEach(function(a){
+      if (a.getAttribute('data-view-link') === name) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    if (name === 'dashboard') renderDashboard();
+    if (name === 'profile') renderProfile();
+    window.scrollTo(0, 0);
+    var nav = document.getElementById('mainNav');
+    nav.classList.remove('open');
+    document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- Mobile menu ---------- */
+  document.getElementById('menuBtn').addEventListener('click', function(){
+    var nav = document.getElementById('mainNav');
+    var open = nav.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    this.textContent = open ? '✕ Close' : '☰ Menu';
+  });
+  document.querySelectorAll('#mainNav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('mainNav').classList.remove('open');
+      var b = document.getElementById('menuBtn');
+      b.setAttribute('aria-expanded','false'); b.textContent = '☰ Menu';
+    });
+  });
 
   /* ---------- Sign-up gate (real Firebase Auth: Google sign-in only) ---------- */
   var USER_KEY = 'beastcode_user_v1';
-  var currentUser = null;           // { uid, method, email, displayName }
+  var currentUser = null;           // { uid, method, email, displayName, createdAt }
   var firebaseApp = null, firebaseAuth = null, firebaseConfigured = false;
   function storedUser(){ try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch (e) { return null; } }
   function saveUser(u){ currentUser = u; try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch (e) {} updateAccountUI(); }
   function clearUser(){ currentUser = null; try { localStorage.removeItem(USER_KEY); } catch (e) {} updateAccountUI(); }
   function authError(msg){ var el = document.getElementById('authError'); el.textContent = msg; el.classList.add('show'); }
   function clearAuthError(){ var el = document.getElementById('authError'); el.textContent = ''; el.classList.remove('show'); }
+  function cleanSiteName(n){
+    if (!n) return 'Beast Code';
+    var s = String(n);
+    if (/mr\s*beast/i.test(s)) return 'Beast Code';
+    return s;
+  }
   function updateAccountUI(){
     var label = currentUser ? (currentUser.email || 'Signed in') : '';
     var chip = document.getElementById('accountChip');
@@ -442,15 +761,13 @@ footer nav a:hover{color:#fff}
     var bar = document.getElementById('accountBar');
     bar.classList.toggle('show', !!currentUser);
     document.getElementById('accountBarName').textContent = label;
+    renderDashboard(); renderProfile();
   }
   function showGate(){
     document.getElementById('authGate').hidden = false;
     document.getElementById('siteContent').hidden = true;
   }
-  function showSite(){
-    document.getElementById('authGate').hidden = true;
-    document.getElementById('siteContent').hidden = false;
-  }
+  function showSite(){ route(); }
   function loadScript(src){
     return new Promise(function(resolve, reject){
       var s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = function(){ reject(new Error('Could not load ' + src)); };
@@ -462,11 +779,17 @@ footer nav a:hover{color:#fff}
       await api('/api/auth', {uid: user.uid, method: method, email: user.email || '', displayName: user.displayName || ''});
     } catch (e) { /* recording is best-effort; sign-in itself already succeeded */ }
   }
+  function userFromFirebase(firebaseUser, method, cached){
+    var createdAt = '';
+    try { createdAt = (firebaseUser.metadata && firebaseUser.metadata.creationTime) || ''; } catch (e) {}
+    if (!createdAt && cached && cached.createdAt) createdAt = cached.createdAt;
+    return {uid: firebaseUser.uid, method: method, email: firebaseUser.email || '', displayName: firebaseUser.displayName || '', createdAt: createdAt};
+  }
   async function finishSignIn(firebaseUser, method){
-    var u = {uid: firebaseUser.uid, method: method, email: firebaseUser.email || '', displayName: firebaseUser.displayName || ''};
+    var u = userFromFirebase(firebaseUser, method, storedUser());
     await recordSignedUpUser(firebaseUser, method);
     saveUser(u);
-    showSite();
+    route();
     toast('Signed up — welcome' + (u.displayName ? ', ' + u.displayName : '') + '!');
   }
   async function initAuth(){
@@ -475,8 +798,6 @@ footer nav a:hover{color:#fff}
     try { cfg = await api('/api/config'); } catch (e) { cfg = {firebaseConfigured: false}; }
     firebaseConfigured = !!(cfg && cfg.firebaseConfigured && cfg.firebase);
     if (!firebaseConfigured) {
-      // No Firebase project connected yet: say so plainly, disable sign-up,
-      // and do NOT fake a verification or let anyone past the gate.
       document.getElementById('authNotConfigured').classList.add('show');
       document.getElementById('googleBtn').disabled = true;
       showGate();
@@ -490,11 +811,14 @@ footer nav a:hover{color:#fff}
       await firebaseAuth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL);
       firebaseAuth.onAuthStateChanged(function(user){
         if (user) {
-          var m = 'google';
           var cached = storedUser();
-          if (cached && cached.uid === user.uid) { currentUser = cached; updateAccountUI(); }
-          else { saveUser({uid: user.uid, method: m, email: user.email || '', displayName: user.displayName || ''}); }
-          showSite();
+          if (cached && cached.uid === user.uid) {
+            var merged = userFromFirebase(user, 'google', cached);
+            currentUser = merged;
+            try { localStorage.setItem(USER_KEY, JSON.stringify(merged)); } catch (e) {}
+            updateAccountUI();
+          } else { saveUser(userFromFirebase(user, 'google', cached)); }
+          route();
         } else { clearUser(); showGate(); }
       });
     } catch (e) {
@@ -528,9 +852,11 @@ footer nav a:hover{color:#fff}
   }
   document.getElementById('signOutBtn').addEventListener('click', signOut);
   document.getElementById('signOutBtn2').addEventListener('click', signOut);
+  document.getElementById('signOutBtn3').addEventListener('click', signOut);
   document.getElementById('signInBtn').addEventListener('click', function(){
     showGate(); window.scrollTo({top: 0, behavior: 'smooth'});
   });
+
   var BRAND = {
     'google-play': {name:'Google Play', img:'/images/google-play.jpg', tint:'#e8f5e9', grad:'linear-gradient(135deg,#01875f,#00c853)'},
     'amazon': {name:'Amazon', img:'/images/amazon.jpg', tint:'#fff7ed', grad:'linear-gradient(135deg,#ff9900,#ff5e00)'},
@@ -538,9 +864,12 @@ footer nav a:hover{color:#fff}
     'apple': {name:'Apple', img:'/images/apple.jpg', tint:'#f8fafc', grad:'linear-gradient(135deg,#334155,#000000)'},
     'paypal': {name:'PayPal', img:'/images/paypal.jpg', tint:'#eff6ff', grad:'linear-gradient(135deg,#009cde,#003087)'}
   };
-  function brandOf(o){ return BRAND[o.id] || {name:o.network || 'Gift Card', img:'/images/logo.svg', tint:'#eef2ff', grad:'linear-gradient(135deg,#4f46e5,#7c3aed)'}; }
+  function brandOf(o){ return BRAND[o.id] || {name:o.network || 'Gift Card', img:'/images/logo.svg', tint:'#eef2ff', grad:'linear-gradient(135deg,#6246EA,#8B5CF6)'}; }
   function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtTime(iso){
+    try { return new Date(iso).toLocaleString(); } catch (e) { return iso || ''; }
+  }
   async function api(path, body){
     var res = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)} : undefined);
     var data = await res.json().catch(function(){ return {}; });
@@ -548,14 +877,15 @@ footer nav a:hover{color:#fff}
     return data;
   }
   async function loadState(){
+    var errBox = document.getElementById('loadError');
+    errBox.classList.remove('show');
     var data = await api('/api/state');
     state = data;
     var note = document.getElementById('backendNote');
     note.textContent = data.persisted ? 'Backend: connected (Vercel Blob)' : 'Backend: NOT saving — Blob token missing';
-    document.getElementById('logoName').textContent = data.settings.siteName;
-    document.getElementById('footName').textContent = data.settings.siteName;
-    document.getElementById('heroHeadline').innerHTML = esc(data.settings.headline).replace(/all in one place\./i, '<span>all in one place.</span>');
-    document.getElementById('heroSub').textContent = data.settings.subheadline;
+    var siteName = cleanSiteName(data.settings && data.settings.siteName);
+    document.getElementById('logoName').textContent = siteName;
+    document.getElementById('footName').textContent = siteName;
     renderAll();
   }
   function clickCountFor(id){ return state.clicks.filter(function(c){ return c.offerId === id || c.slotId === id; }).length; }
@@ -568,35 +898,51 @@ footer nav a:hover{color:#fff}
     document.getElementById('slotSideWrap').innerHTML = side
       ? '<div class="adslot box" role="complementary"><b>Advertisement</b><span>' + esc(side.label) + (side.link ? '<br><a href="#" data-slot-click="' + side.id + '">Visit advertiser →</a>' : '<br>No link set yet') + '</span></div>' : '';
   }
+  function cardHTML(o, featured){
+    var clicks = clickCountFor(o.id);
+    var b = brandOf(o);
+    var v = vals[o.id] || '$25';
+    var applePay = o.id === 'apple' ? '<span>Apple Pay ✓</span>' : '';
+    var saved = isSaved(o.id);
+    return '<article class="card' + (featured ? ' featured' : '') + '">' + (featured ? '<span class="featured-badge">★ Featured</span>' : '')
+      + '<div class="card-top"><span class="brand-logo' + (o.id === 'amazon' ? ' amazon' : '') + '"><img src="' + b.img + '" alt="' + esc(b.name) + ' logo" loading="lazy"></span><span><span class="brand-name">' + esc(b.name) + '</span><br><span class="net">' + esc(o.network) + '</span></span><span class="sponsored">Sponsored</span></div>'
+      + '<div class="gift-visual' + (o.id === 'amazon' ? ' amazon' : '') + '" style="background:' + b.grad + '"><img src="' + b.img + '" alt="' + esc(b.name) + ' logo" loading="lazy"><span><b>' + esc(b.name) + ' Gift Card</b><span>Tap to claim on the advertiser\'s page</span></span><span class="amt">' + esc(v) + '</span></div>'
+      + '<div class="card-body"><h3>' + esc(o.title) + '</h3><p class="desc">' + esc(o.desc) + '</p>'
+      + '<div class="vals"><span>Choose a value:</span>' + ['$10','$25','$50'].map(function(x){ return '<button class="val-btn" type="button" data-val="' + o.id + ':' + x + '" aria-pressed="' + (v === x) + '">' + x + '</button>'; }).join('') + '</div>'
+      + '<div class="meta"><span>Action <b>' + esc(o.action) + '</b></span><span>Time <b>~' + o.minutes + ' min</b></span><span>Device <b>' + esc(o.device) + '</b></span>' + (o.payout ? '<span>Payout <b>' + esc(o.payout) + '</b></span>' : '') + '<span>Clicks <b>' + clicks + '</b></span>' + applePay + '</div>'
+      + '<div class="card-actions"><button class="btn ' + (o.link ? 'btn-primary' : 'btn-amber') + ' offer-cta" type="button" data-offer-click="' + o.id + '">Claim ' + esc(v) + ' gift card →</button><button class="btn btn-white" type="button" data-details="' + o.id + '">Details</button><button class="btn btn-ghost save-btn" type="button" data-save="' + o.id + '" aria-pressed="' + saved + '">' + (saved ? '★ Saved' : '☆ Save') + '</button></div>'
+      + (o.link ? '' : '<p class="link-note">⚠ Link not set yet — check back soon.</p>') + '</div></article>';
+  }
+  function renderFeatured(){
+    var wrap = document.getElementById('featuredOffer');
+    if (!wrap || !state) return;
+    var first = activeOffers()[0];
+    if (!first) { wrap.innerHTML = '<p style="color:var(--muted)">No active gift cards right now — check back soon.</p>'; return; }
+    wrap.innerHTML = '<div class="grid" style="grid-template-columns:minmax(0,1fr)">' + cardHTML(first, true) + '</div>';
+    observeCards();
+  }
   function renderOffers(){
+    if (!state) return;
     var q = document.getElementById('search').value.trim().toLowerCase();
     var net = document.getElementById('networkFilter').value;
+    var cat = document.getElementById('categoryFilter').value;
     var sort = document.getElementById('sort').value;
     var list = activeOffers().filter(function(o){
       var hay = (o.title + ' ' + o.desc + ' ' + o.category + ' ' + o.network + ' ' + brandOf(o).name).toLowerCase();
-      return (activeFilter === 'all' || o.id === activeFilter) && (!q || hay.indexOf(q) > -1) && (net === 'all' || o.network === net);
+      var catOk = cat === 'all' || (o.category || '').toLowerCase().indexOf('gift') > -1 || !(o.category || '').trim();
+      return (activeFilter === 'all' || o.id === activeFilter) && (!q || hay.indexOf(q) > -1) && (net === 'all' || o.network === net) && catOk;
     });
     if (sort === 'quick') list.sort(function(a,b){ return a.minutes - b.minutes; });
     if (sort === 'az') list.sort(function(a,b){ return a.title.localeCompare(b.title); });
     if (sort === 'clicks') list.sort(function(a,b){ return clickCountFor(b.id) - clickCountFor(a.id); });
+    var featuredId = activeOffers()[0] ? activeOffers()[0].id : null;
     var grid = document.getElementById('grid');
-    grid.innerHTML = list.map(function(o){
-      var clicks = clickCountFor(o.id);
-      var b = brandOf(o);
-      var v = vals[o.id] || '$25';
-      var applePay = o.id === 'apple' ? '<span>Apple Pay ✓</span>' : '';
-      return '<article class="card"><div class="card-top"><span class="brand-logo' + (o.id === 'amazon' ? ' amazon' : '') + '" style="--tint:' + b.tint + '"><img src="' + b.img + '" alt="' + esc(b.name) + ' logo" loading="lazy"></span><span><span class="brand-name">' + esc(b.name) + '</span><br><span class="net">' + esc(o.network) + '</span></span><span class="sponsored">Sponsored</span></div>'
-        + '<div class="gift-visual' + (o.id === 'amazon' ? ' amazon' : '') + '" style="background:' + b.grad + '"><img src="' + b.img + '" alt="' + esc(b.name) + ' logo"><span><b>' + esc(b.name) + ' Gift Card</b><span>Tap to claim on the advertiser\'s page</span></span><span class="amt">' + esc(v) + '</span></div>'
-        + '<div class="card-body"><h3>' + esc(o.title) + '</h3><p class="desc">' + esc(o.desc) + '</p>'
-        + '<div class="vals"><span>Choose a value:</span>' + ['$10','$25','$50'].map(function(x){ return '<button class="val-btn" type="button" data-val="' + o.id + ':' + x + '" aria-pressed="' + (v === x) + '">' + x + '</button>'; }).join('') + '</div>'
-        + '<div class="meta"><span>Action <b>' + esc(o.action) + '</b></span><span>Time <b>~' + o.minutes + ' min</b></span><span>Device <b>' + esc(o.device) + '</b></span>' + (o.payout ? '<span>Payout <b>' + esc(o.payout) + '</b></span>' : '') + '<span>Clicks <b>' + clicks + '</b></span>' + applePay + '</div>'
-        + '<div class="card-actions"><button class="btn ' + (o.link ? 'btn-primary' : 'btn-amber') + ' offer-cta" type="button" data-offer-click="' + o.id + '">Claim ' + esc(v) + ' gift card →</button><button class="btn btn-white" type="button" data-details="' + o.id + '">Details</button></div>'
-        + (o.link ? '' : '<p class="link-note">⚠ Link not set yet — check back soon.</p>') + '</div></article>';
-    }).join('');
+    grid.innerHTML = list.map(function(o){ return cardHTML(o, o.id === featuredId); }).join('');
     document.getElementById('count').textContent = list.length + (list.length === 1 ? ' gift card' : ' gift cards') + (activeFilter === 'all' ? '' : ' · ' + esc((BRAND[activeFilter] || {}).name || activeFilter));
     document.getElementById('empty').style.display = list.length ? 'none' : 'block';
     grid.style.display = list.length ? '' : 'none';
     renderSlots();
+    renderFeatured();
     observeCards();
   }
   function setFilter(cat){
@@ -608,12 +954,27 @@ footer nav a:hover{color:#fff}
   document.getElementById('search').addEventListener('input', renderOffers);
   document.getElementById('sort').addEventListener('change', renderOffers);
   document.getElementById('networkFilter').addEventListener('change', renderOffers);
+  document.getElementById('categoryFilter').addEventListener('change', renderOffers);
   document.getElementById('reset').addEventListener('click', function(){ document.getElementById('search').value=''; setFilter('all'); });
+  document.getElementById('retryLoad').addEventListener('click', function(){
+    document.getElementById('count').textContent = 'Loading gift cards…';
+    document.getElementById('grid').innerHTML = '<div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>';
+    loadState().catch(function(e){
+      document.getElementById('loadErrorMsg').textContent = 'Could not load offers: ' + e.message;
+      document.getElementById('loadError').classList.add('show');
+      document.getElementById('count').textContent = 'Could not load offers: ' + e.message;
+    });
+  });
   async function handleOfferClick(id){
     if (!currentUser) { showGate(); window.scrollTo({top: 0, behavior: 'smooth'}); toast('Sign up first to claim a gift card.'); return; }
+    var offer = state ? state.offers.find(function(x){ return x.id === id; }) : null;
     try {
       var r = await api('/api/click', {offerId: id});
-      if (r.ok && r.url) { window.open(r.url, '_blank', 'noopener'); renderOffers(); }
+      if (r.ok && r.url) {
+        if (offer) recordMyClick(offer);
+        if (state) state.clicks.push({offerId: id});
+        window.open(r.url, '_blank', 'noopener'); renderOffers();
+      }
       else if (r.error === 'no-link') toast('This gift card has no link yet — the owner still needs to add one. Check back soon.');
       else if (r.error === 'paused') toast('This offer is paused.');
       else toast('Could not open this offer right now.');
@@ -628,7 +989,11 @@ footer nav a:hover{color:#fff}
   }
   document.addEventListener('click', function(e){
     var vb = e.target.closest ? e.target.closest('[data-val]') : null;
-    if (vb) { var parts = vb.getAttribute('data-val').split(':'); vals[parts[0]] = parts[1]; renderOffers(); return; }
+    if (vb) { var parts = vb.getAttribute('data-val').split(':'); vals[parts[0]] = parts[1]; renderOffers(); refreshModalVals(); return; }
+    var sv = e.target.closest ? e.target.closest('[data-save]') : null;
+    if (sv) { toggleSaved(sv.getAttribute('data-save')); renderOffers(); toast(isSaved(sv.getAttribute('data-save')) ? 'Offer saved.' : 'Offer removed from saved.'); return; }
+    var us = e.target.closest ? e.target.closest('[data-unsave]') : null;
+    if (us) { toggleSaved(us.getAttribute('data-unsave')); renderOffers(); return; }
     var oc = e.target.closest ? e.target.closest('[data-offer-click]') : null;
     if (oc) { handleOfferClick(oc.getAttribute('data-offer-click')); return; }
     var sc = e.target.closest ? e.target.closest('[data-slot-click]') : null;
@@ -638,17 +1003,37 @@ footer nav a:hover{color:#fff}
   });
   var detailsOverlay = document.getElementById('detailsOverlay');
   var currentDetailId = null;
+  function refreshModalVals(){
+    if (!currentDetailId || !detailsOverlay.classList.contains('open') || !state) return;
+    var o = state.offers.find(function(x){ return x.id === currentDetailId; });
+    if (!o) return;
+    var v = vals[o.id] || '$25';
+    document.getElementById('dVals').innerHTML = '<span>Choose a value:</span>' + ['$10','$25','$50'].map(function(x){ return '<button class="val-btn" type="button" data-val="' + o.id + ':' + x + '" aria-pressed="' + (v === x) + '">' + x + '</button>'; }).join('');
+    document.getElementById('dCta').textContent = 'Claim ' + v + ' gift card →';
+    var amt = document.querySelector('#dBanner .amt');
+    if (amt) amt.textContent = v;
+  }
   function openDetails(id){
+    if (!state) return;
     var o = state.offers.find(function(x){ return x.id === id; });
     if (!o) return;
     currentDetailId = id;
     var b = brandOf(o);
-    document.getElementById('dLogo').innerHTML = '<img src="' + b.img + '" alt="' + esc(b.name) + ' logo">';
+    var v = vals[o.id] || '$25';
+    document.getElementById('dLogo').innerHTML = '<img src="' + b.img + '" alt="' + esc(b.name) + ' logo" loading="lazy">';
     document.getElementById('dTitle').textContent = o.title;
     document.getElementById('dMeta').textContent = b.name + ' · ' + o.network + ' · Sponsored offer';
+    document.getElementById('dBanner').style.background = b.grad;
+    document.getElementById('dBanner').innerHTML = '<img src="' + b.img + '" alt="' + esc(b.name) + ' logo" loading="lazy"><span><b>' + esc(b.name) + ' Gift Card</b><span>' + (o.link ? 'Tap Claim to go to the advertiser\'s page.' : 'Link not set yet — check back soon.') + '</span></span><span class="amt">' + esc(v) + '</span>';
     document.getElementById('dDesc').textContent = o.desc;
-    document.getElementById('dSteps').innerHTML = (o.steps || []).map(function(s){ return '<li><span>✓</span><span>' + esc(s) + '</span></li>'; }).join('');
+    document.getElementById('dDevice').textContent = o.device || '—';
+    document.getElementById('dTime').textContent = o.minutes ? ('~' + o.minutes + ' min') : '—';
+    document.getElementById('dSteps').innerHTML = (o.steps || []).map(function(s){ return '<li><span aria-hidden="true">✓</span><span>' + esc(s) + '</span></li>'; }).join('') || '<li><span>Follow the instructions on the advertiser\'s page.</span></li>';
+    document.getElementById('dMoreBody').textContent = 'Network: ' + (o.network || '—') + '. Action: ' + (o.action || '—') + '. Clicks so far: ' + clickCountFor(o.id) + '.' + (o.payout ? ' Payout shown on the card: ' + o.payout + '.' : '') + ' Eligibility, deadlines and reward details are set by the advertiser — see their page for the full terms.';
+    refreshModalVals();
     detailsOverlay.classList.add('open');
+    var closeBtn = detailsOverlay.querySelector('.x');
+    if (closeBtn) closeBtn.focus();
   }
   document.getElementById('dCta').addEventListener('click', function(){
     detailsOverlay.classList.remove('open');
@@ -658,31 +1043,190 @@ footer nav a:hover{color:#fff}
   detailsOverlay.addEventListener('click', function(e){ if (e.target === detailsOverlay) detailsOverlay.classList.remove('open'); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') detailsOverlay.classList.remove('open'); });
 
-  /* ---------- Scroll reveal + running animations ---------- */
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- Dashboard + Profile (real records only) ---------- */
+  function renderDashboard(){
+    if (!currentUser) return;
+    var email = currentUser.email || '—';
+    var name = currentUser.displayName || email;
+    var el = document.getElementById('dashUserEmail'); if (el) el.textContent = email;
+    if (state) {
+      var u = document.getElementById('dashUsers'); if (u) u.textContent = (typeof state.usersCount === 'number') ? String(state.usersCount) : '—';
+      var c = document.getElementById('dashClicks'); if (c) c.textContent = String((state.clicks || []).length);
+      var conv = document.getElementById('dashConversions');
+      if (conv) {
+        var n = 0;
+        if (Array.isArray(state.conversions)) n = state.conversions.length;
+        else if (typeof state.conversions === 'number') n = state.conversions;
+        conv.textContent = n > 0 ? (n + (n === 1 ? ' verified claim recorded by the owner.' : ' verified claims recorded by the owner.')) : 'No verified claims recorded yet.';
+      }
+    }
+    var mine = myClicks();
+    var mc = document.getElementById('dashMyClicks'); if (mc) mc.textContent = String(mine.length);
+    var sv = savedOffers();
+    var ds = document.getElementById('dashSaved'); if (ds) ds.textContent = String(sv.length);
+    var list = document.getElementById('myClicksList');
+    if (list) {
+      list.innerHTML = mine.map(function(m){
+        return '<li><div class="grow"><b>' + esc(m.title) + '</b><small>' + esc(m.value || '') + ' · ' + esc(fmtTime(m.time)) + '</small></div><a class="btn btn-white btn-sm" href="#marketplace">View offer</a></li>';
+      }).join('');
+    }
+    var me = document.getElementById('myClicksEmpty');
+    if (me) me.style.display = mine.length ? 'none' : 'block';
+    var slist = document.getElementById('savedList');
+    if (slist) {
+      slist.innerHTML = sv.map(function(id){
+        var o = state ? state.offers.find(function(x){ return x.id === id; }) : null;
+        var title = o ? o.title : id;
+        return '<li><div class="grow"><b>' + esc(title) + '</b><small>Saved on this device</small></div><button class="btn btn-white btn-sm" type="button" data-details="' + esc(id) + '">Details</button><button class="btn btn-ghost btn-sm" type="button" data-unsave="' + esc(id) + '">Remove</button></li>';
+      }).join('');
+    }
+    var se = document.getElementById('savedEmpty');
+    if (se) se.style.display = sv.length ? 'none' : 'block';
+  }
+  function renderProfile(){
+    if (!currentUser) return;
+    var email = currentUser.email || '—';
+    var name = currentUser.displayName || email;
+    var set = function(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; };
+    set('profName', name); set('profEmail', email); set('profEmail2', email); set('profName2', currentUser.displayName || '—');
+    set('profCreated', currentUser.createdAt ? fmtTime(currentUser.createdAt) : '—');
+    set('profSavedCount', String(savedOffers().length));
+    set('profClicksCount', String(myClicks().length));
+    var av = document.getElementById('profAvatar');
+    if (av) av.textContent = (name || 'B').trim().charAt(0).toUpperCase();
+  }
+
+  /* ---------- Scroll reveal (IntersectionObserver; content stays visible without it) ---------- */
   var revealObserver = null;
   if (!reduceMotion && 'IntersectionObserver' in window) {
     revealObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
     }, {threshold: 0.12});
-    document.querySelectorAll('.reveal, .showcase, .step, .tips').forEach(function(el){ el.classList.add('reveal'); revealObserver.observe(el); });
+    document.querySelectorAll('.benefit, .preview-card, .step').forEach(function(el){ el.classList.add('reveal'); revealObserver.observe(el); });
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
   function observeCards(){
     if (!revealObserver) return;
-    document.querySelectorAll('#grid .card').forEach(function(el, i){
+    document.querySelectorAll('#grid .card, #featuredOffer .card').forEach(function(el, i){
+      if (el.classList.contains('in')) return;
       el.classList.add('reveal'); el.style.transitionDelay = (i * 70) + 'ms'; revealObserver.observe(el);
     });
   }
-  function renderAll(){ if (!state) return; renderOffers(); }
+  function renderAll(){ if (!state) return; renderOffers(); renderDashboard(); renderProfile(); }
+
+  /* ---------- GSAP scroll reveals: loaded after first paint, guarded ---------- */
+  function loadGsap(){
+    if (reduceMotion) return;
+    var run = function(){
+      loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(function(){
+        return loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+      }).then(function(){
+        if (!window.gsap || !window.ScrollTrigger) return;
+        window.gsap.registerPlugin(window.ScrollTrigger);
+        window.gsap.utils.toArray('.gs-reveal').forEach(function(el){
+          window.gsap.from(el, {opacity: 0, y: 26, duration: 0.7, ease: 'power2.out',
+            scrollTrigger: {trigger: el, start: 'top 88%', once: true}});
+        });
+      }).catch(function(){ /* GSAP failed: content stays visible, no hiding was applied */ });
+    };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(run, {timeout: 2500});
+    else window.setTimeout(run, 600);
+  }
+
+  /* ---------- Three.js floating gift box: lazy, hero-visible only, WebGL-gated ---------- */
+  var threeStarted = false;
+  function webglAvailable(){
+    try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); }
+    catch (e) { return false; }
+  }
+  function initThree(){
+    if (threeStarted || reduceMotion || !webglAvailable() || !window.THREE) return;
+    threeStarted = true;
+    var stage = document.getElementById('heroStage');
+    try {
+      var THREE = window.THREE;
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(42, stage.clientWidth / stage.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.4, 6);
+      var renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+      stage.appendChild(renderer.domElement);
+      stage.classList.add('has-3d');
+      scene.add(new THREE.AmbientLight(0x8B5CF6, 1.1));
+      var p1 = new THREE.PointLight(0xA78BFA, 60, 30); p1.position.set(3, 4, 4); scene.add(p1);
+      var p2 = new THREE.PointLight(0x6246EA, 40, 30); p2.position.set(-4, -2, 3); scene.add(p2);
+      var dir = new THREE.DirectionalLight(0xffffff, 1.2); dir.position.set(2, 4, 5); scene.add(dir);
+      var group = new THREE.Group();
+      var boxMat = new THREE.MeshStandardMaterial({color: 0x6246EA, roughness: 0.35, metalness: 0.25});
+      var lidMat = new THREE.MeshStandardMaterial({color: 0x8B5CF6, roughness: 0.3, metalness: 0.3});
+      var ribbonMat = new THREE.MeshStandardMaterial({color: 0xF8FAFC, roughness: 0.25, metalness: 0.4, emissive: 0xA78BFA, emissiveIntensity: 0.25});
+      var goldMat = new THREE.MeshStandardMaterial({color: 0xFBBF24, roughness: 0.3, metalness: 0.6});
+      var box = new THREE.Mesh(new THREE.BoxGeometry(2, 1.5, 2), boxMat); group.add(box);
+      var lid = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.35, 2.2), lidMat); lid.position.y = 0.92; group.add(lid);
+      var r1 = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.55, 2.05), ribbonMat); group.add(r1);
+      var r2 = new THREE.Mesh(new THREE.BoxGeometry(2.05, 1.55, 0.35), ribbonMat); group.add(r2);
+      var r3 = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.4, 2.25), ribbonMat); r3.position.y = 0.92; group.add(r3);
+      var r4 = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.4, 0.37), ribbonMat); r4.position.y = 0.92; group.add(r4);
+      var bow = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.11, 12, 24), goldMat);
+      bow.position.y = 1.25; bow.rotation.x = Math.PI / 2.4; group.add(bow);
+      scene.add(group);
+      var count = 140, pos = new Float32Array(count * 3);
+      for (var i = 0; i < count; i++) {
+        pos[i*3] = (Math.random() - 0.5) * 8;
+        pos[i*3+1] = (Math.random() - 0.5) * 5;
+        pos[i*3+2] = (Math.random() - 0.5) * 4 - 1;
+      }
+      var pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      var points = new THREE.Points(pGeo, new THREE.PointsMaterial({color: 0xA78BFA, size: 0.06, transparent: true, opacity: 0.85}));
+      scene.add(points);
+      var visible = true, clock = new THREE.Clock();
+      var visObs = new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }, {threshold: 0.05});
+      visObs.observe(stage);
+      window.addEventListener('resize', function(){
+        camera.aspect = stage.clientWidth / stage.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(stage.clientWidth, stage.clientHeight);
+      });
+      (function animate(){
+        requestAnimationFrame(animate);
+        if (!visible) return;
+        var t = clock.getElapsedTime();
+        group.rotation.y = t * 0.45;
+        group.rotation.x = Math.sin(t * 0.5) * 0.08;
+        group.position.y = Math.sin(t * 1.1) * 0.18;
+        points.rotation.y = t * 0.05;
+        renderer.render(scene, camera);
+      })();
+    } catch (e) { /* 3D failed: static brand tiles stay as the fallback */ }
+  }
+  function setupThreeLazy(){
+    if (reduceMotion || !webglAvailable()) return;
+    var stage = document.getElementById('heroStage');
+    if (!('IntersectionObserver' in window)) { loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js').then(initThree).catch(function(){}); return; }
+    var obs = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) {
+        obs.disconnect();
+        loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js').then(initThree).catch(function(){});
+      }
+    }, {threshold: 0.1});
+    obs.observe(stage);
+  }
+
   // Sign-up gate first: offers stay hidden until Firebase Auth signs the
   // visitor in (or the gate explains that Firebase isn't connected yet).
   initAuth();
   loadState().catch(function(e){
+    document.getElementById('loadErrorMsg').textContent = 'Could not load offers: ' + e.message;
+    document.getElementById('loadError').classList.add('show');
     document.getElementById('count').textContent = 'Could not load offers: ' + e.message;
+    document.getElementById('grid').innerHTML = '';
     toast('Backend error: ' + e.message);
   });
+  loadGsap();
+  setupThreeLazy();
 })();
 </script>
 </body>
