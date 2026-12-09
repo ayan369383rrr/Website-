@@ -16,9 +16,24 @@ owner's own tracking link, where the visitor signs up / logs in.
 
 ## How it works
 
-- Frontend: `public/index.html` — one static page with two views:
-  Offers (public gift cards) and Admin (owner: Manage offers, ad slots,
-  site settings, Dashboard).
+- Frontend: two separate pages, no admin on the public page:
+  - `public/index.html` — public Beast Code gift-card page only (hero,
+    offers, value picker, how-it-works, FAQ, disclosure). No admin
+    buttons, links or sections anywhere on it.
+  - `public/admin.html` — separate, distinct admin panel (dark
+    control-panel style, "Beast Code — Admin"), reachable at
+    `/admin.html` (and `/admin`, rewritten to it). Not linked from the
+    public site — bookmark the URL. It has Manage offers, ad slots,
+    site settings and Dashboard, using the same API and Blob store.
+  - Logo: original Beast Code mark (code chevrons + gift knot, drawn in
+    SVG) — no MrBeast logo/likeness, no copied brand logos; each gift
+    card uses a stylised brand-colour tile with the brand name in text.
+  - 3D / visuals: layered gift-card visuals with gradients, depth,
+    shadows, tilt on hover/press (pointer), floating hero elements and
+    a shine sweep on each card. Mobile-first, reduced-motion respected.
+  - Empty links: a Claim button for an offer with no link yet stays
+    tappable, shows an amber "Link not set yet" note on the card, and
+    tapping it shows a clear toast — it never fails silently.
 - API (Vercel Serverless Functions, Node.js, no framework):
   - `GET /api/state` — whole site state.
   - `POST /api/click` — records a click, returns the stored tracking link.
