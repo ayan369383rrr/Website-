@@ -14,6 +14,52 @@ owner's own tracking link, where the visitor signs up / logs in.
   (the `main` branch keeps the original static GitHub Pages site live at
   https://ayan369383rrr.github.io/Website-/)
 
+## Sign-up gate — visitors sign up first (real Firebase Auth)
+
+- On first visit, the public page shows a **Sign Up screen, not the offers**.
+  Two real options: **Continue with Gmail / Google** (Google Sign-In popup)
+  and **Continue with Mobile Number** (SMS OTP code, invisible reCAPTCHA).
+  Only after Firebase Auth verifies the account can the visitor see and tap
+  the gift-card offers. Signed-in visitors stay signed in (Firebase Auth
+  persistence + a local session record); the header shows who is signed in
+  and a Sign out button.
+- This is real verification, not a form that just saves an email/number:
+  Google verifies the Gmail account, and Firebase sends a real SMS code to
+  the mobile number. No password or OTP code is ever stored on this site.
+  Signed-up visitors are recorded in the backend (`POST /api/auth`,
+  stored in the Blob state as `users`: Firebase uid, method, email/phone,
+  name, created time) and listed in **Admin → Dashboard → Signed-up users**.
+  The public `/api/state` endpoint only exposes `usersCount`, never the
+  list of emails/phone numbers.
+- **Firebase is NOT connected yet.** The only env var in Vercel today is
+  `BLOB_READ_WRITE_TOKEN`. Until the owner adds Firebase, the gate shows
+  “Sign-up isn’t connected yet” and the Google / OTP buttons are disabled —
+  nobody can get past the gate, and nothing is faked. To connect it:
+  1. Create a Firebase project at https://console.firebase.google.com/
+     (free Spark plan is enough to start; Phone Auth SMS has a free quota,
+     then it is pay-as-you-go on Blaze).
+  2. In the Firebase console, **Authentication → Sign-in method**: enable
+     **Google** and enable **Phone**.
+  3. In **Authentication → Settings → Authorized domains**, add
+     `topoffers-green.vercel.app` (and `topoffers-ayan-e371.vercel.app`).
+  4. In **Project settings → Your apps → Web app**, copy the Firebase web
+     config values.
+  5. In Vercel (**topoffers → Settings → Environment Variables**, Production):
+     add `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`,
+     `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`,
+     `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID` with those values,
+     then redeploy. The site reads them through `GET /api/config` — the
+     values are never hardcoded in the code or in GitHub.
+  6. For Phone OTP, Firebase also needs the reCAPTCHA setup it does
+     automatically; test with a real number. (In-app browsers such as
+     WhatsApp’s can block Google popups — the site falls back to a Google
+     redirect in that case; opening the site in Chrome/Safari works best.)
+- Server-side note: `POST /api/auth` records the identity the Firebase
+  client SDK verified. The ID token itself is not verified server-side
+  (that would need a Firebase Admin service account, which is not
+  configured), so treat the stored user record as client-verified by
+  Firebase Auth.
+
 ## How it works
 
 - Frontend: two separate pages, no admin on the public page:
@@ -48,12 +94,14 @@ owner's own tracking link, where the visitor signs up / logs in.
     tappable, shows an amber "Link not set yet" note on the card, and
     tapping it shows a clear toast — it never fails silently.
 - API (Vercel Serverless Functions, Node.js, no framework):
-  - `GET /api/state` — whole site state.
+  - `GET /api/state` — whole site state (users are stripped; only `usersCount`).
+  - `GET /api/config` — whether Firebase Auth is connected (public config only).
+  - `POST /api/auth` — record a Firebase-verified signed-up visitor.
   - `POST /api/click` — records a click, returns the stored tracking link.
     The frontend only opens the link after this call succeeds.
   - `POST /api/admin` — create/update/delete/pause offers, manage Adsterra
     ad slots, record conversions, save settings, load starter offers,
-    reset click stats.
+    reset click stats, list/delete signed-up users (`getUsers`, `deleteUser`).
 
 ## Persistence — Vercel Blob
 

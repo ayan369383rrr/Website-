@@ -222,6 +222,7 @@ footer a{color:#fff;font-weight:700}
         <div class="stat"><b id="statToday">0</b><span>Clicks today</span></div>
         <div class="stat"><b id="statConv">0</b><span>Conversions</span></div>
         <div class="stat"><b id="statRev">$0.00</b><span>Revenue recorded</span></div>
+        <div class="stat"><b id="statUsers">0</b><span>Signed-up users</span></div>
       </div>
       <div class="panel"><h3>Clicks — last 7 days</h3><div class="chart" id="chart"></div></div>
       <div class="panel"><h3>Top offers</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Network</th><th>Clicks</th><th>Conversions</th><th>Revenue</th></tr></thead><tbody id="topRows"></tbody></table></div></div>
@@ -239,6 +240,11 @@ footer a{color:#fff;font-weight:700}
         <div style="overflow-x:auto;margin-top:18px"><table class="tbl"><thead><tr><th>Offer</th><th>Amount</th><th>When</th><th>Note</th><th></th></tr></thead><tbody id="convRows"></tbody></table></div>
       </div>
       <div class="panel"><h3>Recent clicks</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer / slot</th><th>Network</th><th>When</th></tr></thead><tbody id="clickRows"></tbody></table></div></div>
+      <div class="panel">
+        <h3>Signed-up users (<span id="userCount">0</span>)</h3>
+        <p class="muted" style="margin-bottom:14px">Visitors who signed up on the public site with real Firebase Auth (Gmail/Google or mobile OTP). No passwords or OTP codes are stored. <span id="firebaseStatus">Checking sign-up status…</span></p>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Signed up as</th><th>Method</th><th>When</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
+      </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-white btn-sm" type="button" id="csvClicks">Export clicks (CSV)</button>
         <button class="btn btn-white btn-sm" type="button" id="csvConv">Export conversions (CSV)</button>
@@ -276,6 +282,23 @@ footer a{color:#fff;font-weight:700}
     document.getElementById('admin-dashboard').classList.toggle('active', tab === 'dashboard');
   }
   document.querySelectorAll('[data-admin-tab]').forEach(function(b){ b.addEventListener('click', function(){ showAdminTab(b.getAttribute('data-admin-tab')); }); });
+  var users = [];
+  async function loadUsers(){
+    try {
+      var d = await api('/api/admin', {action: 'getUsers'});
+      users = d.users || [];
+    } catch (e) { users = []; }
+    renderUsers();
+  }
+  function renderUsers(){
+    var el = document.getElementById('userCount'); if (el) el.textContent = users.length;
+    var st = document.getElementById('statUsers'); if (st) st.textContent = users.length;
+    var rows = document.getElementById('userRows'); if (!rows) return;
+    rows.innerHTML = users.slice(0, 50).map(function(u){
+      var contact = u.email || u.phone || u.displayName || u.id;
+      return '<tr><td><b>' + esc(contact) + '</b>' + (u.displayName && u.displayName !== contact ? '<br><span class="muted">' + esc(u.displayName) + '</span>' : '') + '</td><td>' + esc(u.method === 'phone' ? 'Mobile OTP' : 'Gmail / Google') + '</td><td>' + fmtDate(u.createdAt) + '</td><td><button class="btn btn-white btn-sm" type="button" data-del-user="' + esc(u.id) + '">Delete</button></td></tr>';
+    }).join('') || '<tr><td colspan="4" class="muted">No one has signed up yet. Once Firebase is connected, signed-up visitors appear here.</td></tr>';
+  }
   async function loadState(){
     var data = await api('/api/state');
     state = data;
@@ -284,6 +307,12 @@ footer a{color:#fff;font-weight:700}
     else { anote.textContent = 'Backend: NOT saving — Blob token missing.'; anote.classList.add('bad'); }
     document.getElementById('adminSiteName').textContent = data.settings.siteName;
     renderAll();
+    loadUsers();
+    try {
+      var cfg = await api('/api/config');
+      var fs = document.getElementById('firebaseStatus');
+      if (fs) fs.textContent = cfg.firebaseConfigured ? 'Sign-up is connected (Firebase Auth: Google + Phone OTP).' : 'Sign-up is NOT connected yet — add Firebase in Vercel (see README) before visitors can sign up.';
+    } catch (e) {}
   }
   function renderAll(){ if (!state) return; renderManage(); renderDashboard(); }
   function renderManage(){
@@ -304,7 +333,10 @@ footer a{color:#fff;font-weight:700}
   }
   async function admin(action, payload){
     var data = await api('/api/admin', Object.assign({action: action}, payload || {}));
-    if (data.ok) { state = data; renderAll(); }
+    // NOTE: /api/admin returns { ok, state, persisted } — the state lives
+    // in data.state, not in data itself. (An earlier version assigned
+    // state = data here, which broke rendering after every save.)
+    if (data.ok && data.state) { state = data.state; renderAll(); }
     return data;
   }
   function clearEditMode(){
@@ -450,6 +482,8 @@ footer a{color:#fff;font-weight:700}
     } catch (err) { toast('Could not record: ' + err.message); }
   });
   document.addEventListener('click', async function(e){
+    var du = e.target.closest('[data-del-user]');
+    if (du) { if (!confirm('Delete this signed-up user?')) return; try { await admin('deleteUser', {userId: du.getAttribute('data-del-user')}); toast('User deleted.'); loadUsers(); } catch (err) { toast(err.message); } return; }
     var dc = e.target.closest('[data-del-conv]');
     if (dc) { try { await admin('deleteConversion', {conversionId: dc.getAttribute('data-del-conv')}); toast('Conversion deleted.'); } catch (err) { toast(err.message); } }
   });

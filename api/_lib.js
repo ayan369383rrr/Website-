@@ -42,6 +42,11 @@ function seed() {
     ],
     clicks: [],
     conversions: [],
+    // Signed-up visitors (recorded after real Firebase Auth verification —
+    // Google Sign-In or Phone OTP). No passwords and no OTP codes are stored.
+    // Each entry: { id (Firebase uid), method: 'google'|'phone',
+    //   email, phone, displayName, createdAt }.
+    users: [],
   };
 }
 
@@ -75,6 +80,9 @@ async function readState() {
   if (!res.ok) throw new Error('Blob read failed: HTTP ' + res.status);
   const state = await res.json();
   if (!state || !Array.isArray(state.offers)) throw new Error('Blob data is not a valid TopOffers state document');
+  if (!Array.isArray(state.users)) state.users = [];
+  if (!Array.isArray(state.clicks)) state.clicks = [];
+  if (!Array.isArray(state.conversions)) state.conversions = [];
   return { state, persisted: true };
 }
 

@@ -185,6 +185,37 @@ footer nav a:hover{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
+/* --- Sign-up gate --- */
+#siteContent[hidden]{display:none}
+.gate{background:linear-gradient(180deg,#eef2ff 0%,#f4f6fb 100%);padding:56px 0 64px}
+.gate-card{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:32px 28px;text-align:center}
+.gate-card img.gate-logo{width:64px;height:64px;border-radius:16px}
+.gate-card h1{font-size:1.7rem;font-weight:900;margin:16px 0 8px}
+.gate-card .gate-sub{color:var(--muted);margin-bottom:22px}
+.auth-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:12px;padding:14px 18px;font-weight:800;cursor:pointer;min-height:52px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.auth-btn:hover{border-color:#cbd5e1}
+.auth-btn:disabled{opacity:.55;cursor:not-allowed}
+.auth-btn.google img{height:22px;width:22px}
+.auth-btn.phone{background:var(--brand);color:#fff;border-color:var(--brand)}
+.auth-btn.phone:hover{background:var(--brand-dark)}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;font-size:.85rem;margin:18px 0}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.phone-row{display:flex;gap:8px}
+.phone-row select{flex:0 0 96px}
+.phone-row input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;width:100%;outline:none;font-weight:600}
+.phone-row input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.otp-row{display:flex;gap:8px}
+.otp-row input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;width:100%;outline:none;font-weight:700;letter-spacing:.3em;text-align:center}
+.auth-error{display:none;background:#fee2e2;color:#991b1b;border-radius:10px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-top:14px;text-align:left}
+.auth-error.show{display:block}
+.setup-notice{display:none;background:var(--amber-bg);border:1px solid #fcd34d;border-radius:12px;padding:14px 16px;font-size:.92rem;color:#451a03;text-align:left;margin-bottom:18px}
+.setup-notice.show{display:block}
+.setup-notice b{color:#451a03}
+.gate-note{font-size:.85rem;color:var(--muted);margin-top:18px}
+.account-chip{display:inline-flex;align-items:center;gap:8px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem;color:#312e81;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;font-size:.9rem;font-weight:600;color:var(--muted)}
+.account-bar.show{display:flex}
+
 /* --- Running / scrolling animations --- */
 .marquee{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0}
 .marquee-track{display:flex;gap:14px;width:max-content;animation:marquee 26s linear infinite}
@@ -216,10 +247,55 @@ footer nav a:hover{color:#fff}
       <a href="#offers">Gift cards</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
+      <span class="account-chip" id="accountChip" hidden></span>
+      <button class="btn btn-white btn-sm" type="button" id="signInBtn">Sign up / Sign in</button>
+      <button class="btn btn-white btn-sm" type="button" id="signOutBtn" hidden>Sign out</button>
     </nav>
   </div>
 </header>
 
+<!-- Sign-up gate: visitors must sign up (Gmail/Google or mobile OTP, real Firebase Auth) before they can see the offers. -->
+<div class="gate" id="authGate" hidden>
+  <div class="wrap">
+    <div class="gate-card">
+      <img class="gate-logo" src="/images/logo.svg" alt="Beast Code logo">
+      <h1>Sign up to see the gift cards</h1>
+      <p class="gate-sub">Create your free account first — then you can browse and claim Google Play, Amazon, Xbox, Apple and PayPal gift cards.</p>
+      <div class="setup-notice" id="authNotConfigured">
+        <b>Sign-up isn’t connected yet.</b> Real sign-up needs Firebase Auth, and the owner hasn’t added it to this site yet. Please check back later — no account can be created until the owner adds the Firebase settings in Vercel (see the site README: Firebase project, Google + Phone sign-in enabled, and the FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN and FIREBASE_PROJECT_ID values).
+      </div>
+      <button class="auth-btn google" type="button" id="googleBtn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo"> Continue with Gmail / Google</button>
+      <div class="auth-divider">or continue with mobile</div>
+      <div id="phoneStep1">
+        <div class="phone-row">
+          <select id="phoneCc" aria-label="Country code">
+            <option value="+91" selected>+91 IN</option>
+            <option value="+1">+1 US</option>
+            <option value="+44">+44 UK</option>
+            <option value="+61">+61 AU</option>
+            <option value="+971">+971 AE</option>
+          </select>
+          <input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number, e.g. 98765 43210" aria-label="Mobile number">
+        </div>
+        <div style="margin-top:12px"><button class="auth-btn phone" type="button" id="sendOtpBtn">Send OTP by SMS →</button></div>
+        <div id="recaptcha-container"></div>
+      </div>
+      <div id="phoneStep2" hidden>
+        <p style="text-align:left;font-weight:700;margin-bottom:10px" id="otpLabel">Enter the 6-digit code sent by SMS</p>
+        <div class="otp-row">
+          <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="OTP code">
+          <button class="auth-btn phone" type="button" id="verifyOtpBtn" style="flex:0 0 130px">Verify</button>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-white btn-sm" type="button" id="otpBackBtn">← Change number</button></div>
+      </div>
+      <p class="auth-error" id="authError"></p>
+      <p class="gate-note">Your Gmail or mobile number is used only to sign you in. It is verified by Google (Firebase Auth) — no password is stored on this site. By signing up you agree to follow each advertiser’s terms on their own page.</p>
+    </div>
+  </div>
+</div>
+
+<div id="siteContent" hidden>
+<div class="account-bar" id="accountBar"><div class="wrap" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>Signed in as <b id="accountBarName"></b></span><button class="btn btn-white btn-sm" type="button" id="signOutBtn2">Sign out</button></div></div>
 <main id="top">
   <div class="hero">
     <div class="wrap hero-grid">
@@ -232,7 +308,7 @@ footer nav a:hover{color:#fff}
           <a class="btn btn-white" href="#how">How it works</a>
         </div>
         <p class="status-line"><span class="dot"></span><span id="backendNote">Backend: checking…</span></p>
-        <p class="hero-note">Free to browse. Sign-up may be required on the advertiser's page, and availability varies by country.</p>
+        <p class="hero-note">Sign up first with Gmail or your mobile number to see the gift cards. Free to browse once signed in. Sign-up may also be required on the advertiser's page, and availability varies by country.</p>
       </div>
       <div class="showcase" aria-label="Gift card brands">
         <h3>Real brands, one page</h3>
@@ -317,7 +393,7 @@ footer nav a:hover{color:#fff}
 
   <section class="how" id="how">
     <div class="wrap">
-      <div class="sec-head"><h2>How it works</h2><p>Three steps, no account needed on this page.</p></div>
+      <div class="sec-head"><h2>How it works</h2><p>First sign up here with Gmail or your mobile number — then three steps.</p></div>
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Tap a gift card</h3><p>Pick Google Play, Amazon, Xbox, Apple or PayPal above and read the details — what you need to do and which devices it works on.</p></div>
         <div class="step"><div class="num">2</div><h3>Sign up / log in</h3><p>You'll go to the advertiser's page. Sign up or log in there with accurate details — that's how they check your action.</p></div>
@@ -358,6 +434,7 @@ footer nav a:hover{color:#fff}
     <p class="disclosure"><strong style="color:#fff">Advertising disclosure:</strong> This page contains sponsored gift-card offers and advertising slots. When you tap an offer, your click is recorded and you are taken to the advertiser's page, where you may need to sign up or log in and follow their instructions. The site owner may earn a commission from the advertiser or network when you complete the required action, at no extra cost to you. Gift-card values, availability, eligibility and terms are set solely by each advertiser and vary by country. Nothing on this page guarantees a free code, a specific amount, or instant delivery. Brand logos are shown to identify each gift card; no brand endorses this site.</p>
   </div>
 </footer>
+</div>
 
 <div class="overlay" id="detailsOverlay" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="sheet">
@@ -379,6 +456,156 @@ footer nav a:hover{color:#fff}
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   var vals = {};
+
+  /* ---------- Sign-up gate (real Firebase Auth: Google + Phone OTP) ---------- */
+  var USER_KEY = 'beastcode_user_v1';
+  var currentUser = null;           // { uid, method, email, phone, displayName }
+  var firebaseApp = null, firebaseAuth = null, firebaseConfigured = false;
+  var phoneConfirmation = null, recaptchaVerifier = null;
+  function storedUser(){ try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch (e) { return null; } }
+  function saveUser(u){ currentUser = u; try { localStorage.setItem(USER_KEY, JSON.stringify(u)); } catch (e) {} updateAccountUI(); }
+  function clearUser(){ currentUser = null; try { localStorage.removeItem(USER_KEY); } catch (e) {} updateAccountUI(); }
+  function authError(msg){ var el = document.getElementById('authError'); el.textContent = msg; el.classList.add('show'); }
+  function clearAuthError(){ var el = document.getElementById('authError'); el.textContent = ''; el.classList.remove('show'); }
+  function updateAccountUI(){
+    var label = currentUser ? (currentUser.email || currentUser.phone || 'Signed in') : '';
+    var chip = document.getElementById('accountChip');
+    chip.textContent = label; chip.hidden = !currentUser;
+    document.getElementById('signInBtn').hidden = !!currentUser;
+    document.getElementById('signOutBtn').hidden = !currentUser;
+    var bar = document.getElementById('accountBar');
+    bar.classList.toggle('show', !!currentUser);
+    document.getElementById('accountBarName').textContent = label;
+  }
+  function showGate(){
+    document.getElementById('authGate').hidden = false;
+    document.getElementById('siteContent').hidden = true;
+    document.getElementById('phoneStep2').hidden = true;
+    document.getElementById('phoneStep1').hidden = false;
+  }
+  function showSite(){
+    document.getElementById('authGate').hidden = true;
+    document.getElementById('siteContent').hidden = false;
+  }
+  function loadScript(src){
+    return new Promise(function(resolve, reject){
+      var s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = function(){ reject(new Error('Could not load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  async function recordSignedUpUser(user, method){
+    try {
+      await api('/api/auth', {uid: user.uid, method: method, email: user.email || '', phone: user.phoneNumber || '', displayName: user.displayName || ''});
+    } catch (e) { /* recording is best-effort; sign-in itself already succeeded */ }
+  }
+  async function finishSignIn(firebaseUser, method){
+    var u = {uid: firebaseUser.uid, method: method, email: firebaseUser.email || '', phone: firebaseUser.phoneNumber || '', displayName: firebaseUser.displayName || ''};
+    await recordSignedUpUser(firebaseUser, method);
+    saveUser(u);
+    showSite();
+    toast('Signed up — welcome' + (u.displayName ? ', ' + u.displayName : '') + '!');
+  }
+  async function initAuth(){
+    updateAccountUI();
+    var cfg;
+    try { cfg = await api('/api/config'); } catch (e) { cfg = {firebaseConfigured: false}; }
+    firebaseConfigured = !!(cfg && cfg.firebaseConfigured && cfg.firebase);
+    if (!firebaseConfigured) {
+      // No Firebase project connected yet: say so plainly, disable sign-up,
+      // and do NOT fake a verification or let anyone past the gate.
+      document.getElementById('authNotConfigured').classList.add('show');
+      document.getElementById('googleBtn').disabled = true;
+      document.getElementById('sendOtpBtn').disabled = true;
+      showGate();
+      return;
+    }
+    try {
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+      if (!window.firebase.apps.length) firebaseApp = window.firebase.initializeApp(cfg.firebase);
+      firebaseAuth = window.firebase.auth();
+      await firebaseAuth.setPersistence(window.firebase.auth.Auth.Persistence.LOCAL);
+      firebaseAuth.onAuthStateChanged(function(user){
+        if (user) {
+          var method = user.providerData && user.providerData[0] ? user.providerData[0].providerId : '';
+          var m = method === 'phone' ? 'phone' : 'google';
+          var cached = storedUser();
+          if (cached && cached.uid === user.uid) { currentUser = cached; updateAccountUI(); }
+          else { saveUser({uid: user.uid, method: m, email: user.email || '', phone: user.phoneNumber || '', displayName: user.displayName || ''}); }
+          showSite();
+        } else { clearUser(); showGate(); }
+      });
+    } catch (e) {
+      authError('Sign-up could not start: ' + e.message);
+      showGate();
+    }
+  }
+  function requireFirebase(){
+    if (!firebaseConfigured || !firebaseAuth) { authError('Sign-up isn’t connected yet — the owner still needs to add Firebase.'); return false; }
+    return true;
+  }
+  document.getElementById('googleBtn').addEventListener('click', async function(){
+    clearAuthError();
+    if (!requireFirebase()) return;
+    var btn = document.getElementById('googleBtn'); btn.disabled = true; btn.textContent = 'Opening Google…';
+    try {
+      var provider = new window.firebase.auth.GoogleAuthProvider();
+      var result = await firebaseAuth.signInWithPopup(provider);
+      await finishSignIn(result.user, 'google');
+    } catch (e) {
+      if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/popup-closed-by-user')) {
+        try { await firebaseAuth.signInWithRedirect(new window.firebase.auth.GoogleAuthProvider()); return; }
+        catch (e2) { authError('Google sign-in failed: ' + (e2.message || e2.code || e2)); }
+      } else authError('Google sign-in failed: ' + (e.message || e.code || e));
+    }
+    btn.disabled = false; btn.innerHTML = '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo"> Continue with Gmail / Google';
+  });
+  document.getElementById('sendOtpBtn').addEventListener('click', async function(){
+    clearAuthError();
+    if (!requireFirebase()) return;
+    var cc = document.getElementById('phoneCc').value;
+    var digits = document.getElementById('phoneNumber').value.replace(/[^0-9]/g, '');
+    if (digits.length < 10) { authError('Enter your full mobile number (at least 10 digits).'); return; }
+    var phone = cc + digits;
+    var btn = document.getElementById('sendOtpBtn'); btn.disabled = true; btn.textContent = 'Sending SMS…';
+    try {
+      if (!recaptchaVerifier) recaptchaVerifier = new window.firebase.auth.RecaptchaVerifier(firebaseAuth, 'recaptcha-container', {size: 'invisible'});
+      phoneConfirmation = await firebaseAuth.signInWithPhoneNumber(phone, recaptchaVerifier);
+      document.getElementById('otpLabel').textContent = 'Enter the 6-digit code sent by SMS to ' + phone;
+      document.getElementById('phoneStep1').hidden = true;
+      document.getElementById('phoneStep2').hidden = false;
+      document.getElementById('otpCode').focus();
+    } catch (e) {
+      authError('Could not send the SMS code: ' + (e.message || e.code || e) + ' (Check the number, and that Phone sign-in is enabled in Firebase.)');
+      if (recaptchaVerifier) { try { recaptchaVerifier.clear(); } catch (e2) {} recaptchaVerifier = null; }
+    }
+    btn.disabled = false; btn.textContent = 'Send OTP by SMS →';
+  });
+  document.getElementById('verifyOtpBtn').addEventListener('click', async function(){
+    clearAuthError();
+    var code = document.getElementById('otpCode').value.trim();
+    if (!phoneConfirmation || code.length < 6) { authError('Enter the 6-digit code from the SMS.'); return; }
+    var btn = document.getElementById('verifyOtpBtn'); btn.disabled = true; btn.textContent = 'Checking…';
+    try {
+      var result = await phoneConfirmation.confirm(code);
+      await finishSignIn(result.user, 'phone');
+    } catch (e) { authError('That code didn’t work: ' + (e.message || e.code || e) + ' Try sending a new code.'); }
+    btn.disabled = false; btn.textContent = 'Verify';
+  });
+  document.getElementById('otpBackBtn').addEventListener('click', function(){
+    clearAuthError();
+    document.getElementById('phoneStep2').hidden = true;
+    document.getElementById('phoneStep1').hidden = false;
+  });
+  async function signOut(){
+    try { if (firebaseAuth) await firebaseAuth.signOut(); } catch (e) {}
+    clearUser(); showGate(); toast('Signed out.');
+  }
+  document.getElementById('signOutBtn').addEventListener('click', signOut);
+  document.getElementById('signOutBtn2').addEventListener('click', signOut);
+  document.getElementById('signInBtn').addEventListener('click', function(){
+    showGate(); window.scrollTo({top: 0, behavior: 'smooth'});
+  });
   var BRAND = {
     'google-play': {name:'Google Play', img:'/images/google-play.svg', tint:'#e8f5e9', grad:'linear-gradient(135deg,#01875f,#00c853)'},
     'amazon': {name:'Amazon', img:'/images/amazon.svg', tint:'#fff7ed', grad:'linear-gradient(135deg,#ff9900,#ff5e00)'},
@@ -458,6 +685,7 @@ footer nav a:hover{color:#fff}
   document.getElementById('networkFilter').addEventListener('change', renderOffers);
   document.getElementById('reset').addEventListener('click', function(){ document.getElementById('search').value=''; setFilter('all'); });
   async function handleOfferClick(id){
+    if (!currentUser) { showGate(); window.scrollTo({top: 0, behavior: 'smooth'}); toast('Sign up first to claim a gift card.'); return; }
     try {
       var r = await api('/api/click', {offerId: id});
       if (r.ok && r.url) { window.open(r.url, '_blank', 'noopener'); renderOffers(); }
@@ -523,6 +751,9 @@ footer nav a:hover{color:#fff}
     });
   }
   function renderAll(){ if (!state) return; renderOffers(); }
+  // Sign-up gate first: offers stay hidden until Firebase Auth signs the
+  // visitor in (or the gate explains that Firebase isn't connected yet).
+  initAuth();
   loadState().catch(function(e){
     document.getElementById('count').textContent = 'Could not load offers: ' + e.message;
     toast('Backend error: ' + e.message);

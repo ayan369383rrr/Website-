@@ -1,7 +1,8 @@
 // POST /api/admin — every owner write action. Body: { action, ...fields }.
 // Actions: createOffer, updateOffer, deleteOffer, toggleOffer,
 // createAdSlot, updateAdSlot, deleteAdSlot,
-// recordConversion, deleteConversion, saveSettings, loadStarter, resetClicks.
+// recordConversion, deleteConversion, saveSettings, loadStarter, resetClicks,
+// getUsers, deleteUser.
 // Returns { ok, state, persisted }.
 const { readState, writeState, seed, newId } = require('./_lib');
 
@@ -36,9 +37,17 @@ module.exports = async (req, res) => {
   try {
     const body = req.body || {};
     const { state } = await readState();
+    if (!Array.isArray(state.users)) state.users = [];
     const action = body.action;
 
-    if (action === 'createOffer') {
+    if (action === 'getUsers') {
+      // Read-only for the Admin dashboard. The public /api/state endpoint
+      // deliberately does not expose users; this one is only called by
+      // the (unlisted) admin page. No passwords or OTP codes are stored.
+      return res.status(200).json({ ok: true, users: state.users });
+    } else if (action === 'deleteUser') {
+      state.users = state.users.filter((u) => u.id !== body.userId);
+    } else if (action === 'createOffer') {
       state.offers.unshift(cleanOffer(body.offer || body));
     } else if (action === 'updateOffer') {
       const i = state.offers.findIndex((o) => o.id === body.offer.id);
