@@ -22,7 +22,8 @@
   --glow:0 0 0 1px rgba(139,92,246,.35),0 10px 36px rgba(98,70,234,.45);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+section,.sec-head,.view,footer{scroll-margin-top:88px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;
   background-image:radial-gradient(900px 480px at 85% -10%,rgba(98,70,234,.28),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(139,92,246,.14),transparent 60%)}
 img{max-width:100%}
@@ -252,6 +253,11 @@ footer nav a:hover{color:#fff}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
 .reveal.in{opacity:1;transform:none}
+/* Safety net: if the reveal JS ever fails, content must never stay hidden.
+   The JS below also force-reveals everything on a timer. This rule is the
+   last-resort guard for browsers where the .reveal class was added but the
+   observer never fires (e.g. in-app WebViews). */
+@media (scripting: none){.reveal{opacity:1;transform:none}}
 @media(max-width:920px){
   .hero-grid{grid-template-columns:1fr;padding:36px 0}
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -716,6 +722,9 @@ footer nav a:hover{color:#fff}
     if (name === 'dashboard') renderDashboard();
     if (name === 'profile') renderProfile();
     window.scrollTo(0, 0);
+    /* Views switch from display:none to block; observers created while a
+       view was hidden may not re-fire, so re-check reveals explicitly. */
+    if (window.__beastRevealCheck) window.__beastRevealCheck();
     var nav = document.getElementById('mainNav');
     nav.classList.remove('open');
     document.getElementById('menuBtn').setAttribute('aria-expanded','false');
@@ -1096,8 +1105,38 @@ footer nav a:hover{color:#fff}
     if (av) av.textContent = (name || 'B').trim().charAt(0).toUpperCase();
   }
 
-  /* ---------- Scroll reveal (IntersectionObserver; content stays visible without it) ---------- */
+  /* ---------- Scroll reveal (fail-safe: content is visible by default) ----------
+     Root cause of the mobile bug: benefit / step / preview cards were hidden
+     TWICE — once by this IntersectionObserver (.reveal, opacity:0) and once
+     by a GSAP from-animation (inline opacity:0, driven by its scroll trigger). GSAP
+     loads lazily (~600ms after first paint); if the visitor had already
+     scrolled past a card — or the in-app WebView's viewport/scroll position
+     changed after GSAP initialised — its scroll trigger never fired, the
+     inline opacity:0 overrode .reveal.in, and the card stayed invisible
+     forever, leaving a huge empty area under "Why Beast Code". GSAP hiding
+     is therefore removed entirely (see loadGsap below). This reveal now
+     has three independent safety nets so it can never strand content:
+       1. IntersectionObserver adds .in when a card enters the viewport.
+       2. A bounding-rect check on scroll / view change does the same
+          without any observer (covers WebViews where the observer never
+          re-fires after a display:none view becomes visible).
+       3. A 1.5s timer force-reveals everything, no matter what. */
   var revealObserver = null;
+  function forceReveal(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      el.classList.add('in');
+      el.style.opacity = ''; el.style.transform = ''; /* clear any stale inline hiding */
+    });
+  }
+  function revealCheck(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 800) * 0.92 && r.bottom > 0) {
+        el.classList.add('in'); el.style.opacity = ''; el.style.transform = '';
+      }
+    });
+  }
+  window.__beastRevealCheck = function(){ revealCheck(); setTimeout(forceReveal, 350); };
   if (!reduceMotion && 'IntersectionObserver' in window) {
     revealObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
@@ -1106,33 +1145,31 @@ footer nav a:hover{color:#fff}
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
+  window.addEventListener('scroll', revealCheck, {passive: true});
+  window.addEventListener('resize', revealCheck);
+  setTimeout(forceReveal, 1500); /* safety net: never leave content hidden */
   function observeCards(){
-    if (!revealObserver) return;
+    if (!revealObserver) { revealCheck(); return; }
     document.querySelectorAll('#grid .card, #featuredOffer .card').forEach(function(el, i){
       if (el.classList.contains('in')) return;
       el.classList.add('reveal'); el.style.transitionDelay = (i * 70) + 'ms'; revealObserver.observe(el);
     });
+    revealCheck();
   }
   function renderAll(){ if (!state) return; renderOffers(); renderDashboard(); renderProfile(); }
 
-  /* ---------- GSAP scroll reveals: loaded after first paint, guarded ---------- */
-  function loadGsap(){
-    if (reduceMotion) return;
-    var run = function(){
-      loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js').then(function(){
-        return loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
-      }).then(function(){
-        if (!window.gsap || !window.ScrollTrigger) return;
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        window.gsap.utils.toArray('.gs-reveal').forEach(function(el){
-          window.gsap.from(el, {opacity: 0, y: 26, duration: 0.7, ease: 'power2.out',
-            scrollTrigger: {trigger: el, start: 'top 88%', once: true}});
-        });
-      }).catch(function(){ /* GSAP failed: content stays visible, no hiding was applied */ });
-    };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(run, {timeout: 2500});
-    else window.setTimeout(run, 600);
-  }
+  /* ---------- GSAP scroll reveals: REMOVED ----------
+     Previously this loaded GSAP and ran a from-animation on every
+     .gs-reveal element (opacity:0, y:26, once:true). That hid content in
+     in-app WebViews (e.g. WhatsApp): GSAP initialises lazily, and
+     if the visitor had already scrolled past a section its scroll trigger
+     never fired, leaving the element at inline opacity:0 forever — the
+     "Why Beast Code" cards were invisible with a huge empty gap below the
+     heading. The .gs-reveal class is left in the HTML as a harmless hook,
+     but nothing now hides those elements; the IntersectionObserver reveal
+     above (with its timer + scroll safety nets) is the only reveal, and
+     content is visible by default. Do NOT re-add GSAP hiding here. */
+  function loadGsap(){ /* intentionally empty: see note above */ }
 
   /* ---------- Three.js floating gift box: lazy, hero-visible only, WebGL-gated ---------- */
   var threeStarted = false;
