@@ -242,7 +242,7 @@ footer a{color:#fff;font-weight:700}
       <div class="panel"><h3>Recent clicks</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer / slot</th><th>Network</th><th>When</th></tr></thead><tbody id="clickRows"></tbody></table></div></div>
       <div class="panel">
         <h3>Signed-up users (<span id="userCount">0</span>)</h3>
-        <p class="muted" style="margin-bottom:14px">Visitors who signed up on the public site with real Firebase Auth (Gmail/Google or mobile OTP). No passwords or OTP codes are stored. <span id="firebaseStatus">Checking sign-up status…</span></p>
+        <p class="muted" style="margin-bottom:14px">Visitors who signed up on the public site with real Firebase Auth (Gmail/Google). No passwords are stored. <span id="firebaseStatus">Checking sign-up status…</span></p>
         <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Signed up as</th><th>Method</th><th>When</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -311,7 +311,7 @@ footer a{color:#fff;font-weight:700}
     try {
       var cfg = await api('/api/config');
       var fs = document.getElementById('firebaseStatus');
-      if (fs) fs.textContent = cfg.firebaseConfigured ? 'Sign-up is connected (Firebase Auth: Google + Phone OTP).' : 'Sign-up is NOT connected yet — add Firebase in Vercel (see README) before visitors can sign up.';
+      if (fs) fs.textContent = cfg.firebaseConfigured ? 'Sign-up is connected (Firebase Auth: Google only).' : 'Sign-up is NOT connected yet — add Firebase in Vercel (see README) before visitors can sign up.';
     } catch (e) {}
   }
   function renderAll(){ if (!state) return; renderManage(); renderDashboard(); }

@@ -17,29 +17,28 @@ owner's own tracking link, where the visitor signs up / logs in.
 ## Sign-up gate — visitors sign up first (real Firebase Auth)
 
 - On first visit, the public page shows a **Sign Up screen, not the offers**.
-  Two real options: **Continue with Gmail / Google** (Google Sign-In popup)
-  and **Continue with Mobile Number** (SMS OTP code, invisible reCAPTCHA).
-  Only after Firebase Auth verifies the account can the visitor see and tap
-  the gift-card offers. Signed-in visitors stay signed in (Firebase Auth
-  persistence + a local session record); the header shows who is signed in
-  and a Sign out button.
-- This is real verification, not a form that just saves an email/number:
-  Google verifies the Gmail account, and Firebase sends a real SMS code to
-  the mobile number. No password or OTP code is ever stored on this site.
-  Signed-up visitors are recorded in the backend (`POST /api/auth`,
-  stored in the Blob state as `users`: Firebase uid, method, email/phone,
+  One real option: **Continue with Gmail / Google** (Google Sign-In popup).
+  Phone / SMS sign-in was removed in Dec 2026 — it was blocked by Firebase
+  (`BILLING_NOT_ENABLED` on the free Spark plan), so only Google sign-in
+  remains. Only after Firebase Auth verifies the account can the visitor
+  see and tap the gift-card offers. Signed-in visitors stay signed in
+  (Firebase Auth persistence + a local session record); the header shows
+  who is signed in and a Sign out button.
+- This is real verification, not a form that just saves an email:
+  Google verifies the Gmail account. No password is ever stored on this
+  site. Signed-up visitors are recorded in the backend (`POST /api/auth`,
+  stored in the Blob state as `users`: Firebase uid, method, email,
   name, created time) and listed in **Admin → Dashboard → Signed-up users**.
   The public `/api/state` endpoint only exposes `usersCount`, never the
-  list of emails/phone numbers.
-- **Firebase is NOT connected yet.** The only env var in Vercel today is
-  `BLOB_READ_WRITE_TOKEN`. Until the owner adds Firebase, the gate shows
-  “Sign-up isn’t connected yet” and the Google / OTP buttons are disabled —
-  nobody can get past the gate, and nothing is faked. To connect it:
+  list of emails.
+- **Firebase is connected** (project `beast-code`, since Dec 2026) — the
+  gate shows “Continue with Gmail / Google” and Google sign-in works.
+  The setup steps below are kept for reference; the gate no longer offers
+  Phone / SMS sign-in. To connect it (if ever re-done):
   1. Create a Firebase project at https://console.firebase.google.com/
-     (free Spark plan is enough to start; Phone Auth SMS has a free quota,
-     then it is pay-as-you-go on Blaze).
+     (free Spark plan is enough for Google sign-in).
   2. In the Firebase console, **Authentication → Sign-in method**: enable
-     **Google** and enable **Phone**.
+     **Google** only (Phone / SMS is not used).
   3. In **Authentication → Settings → Authorized domains**, add
      `topoffers-green.vercel.app` (and `topoffers-ayan-e371.vercel.app`).
   4. In **Project settings → Your apps → Web app**, copy the Firebase web
@@ -50,10 +49,9 @@ owner's own tracking link, where the visitor signs up / logs in.
      `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID` with those values,
      then redeploy. The site reads them through `GET /api/config` — the
      values are never hardcoded in the code or in GitHub.
-  6. For Phone OTP, Firebase also needs the reCAPTCHA setup it does
-     automatically; test with a real number. (In-app browsers such as
-     WhatsApp’s can block Google popups — the site falls back to a Google
-     redirect in that case; opening the site in Chrome/Safari works best.)
+  6. In-app browsers such as WhatsApp’s can block Google popups — the site
+     falls back to a Google redirect in that case; opening the site in
+     Chrome/Safari works best.
 - Server-side note: `POST /api/auth` records the identity the Firebase
   client SDK verified. The ID token itself is not verified server-side
   (that would need a Firebase Admin service account, which is not
