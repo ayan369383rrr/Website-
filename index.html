@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Top Offers — CPA Offers Landing Page</title>
+<meta name="description" content="Browse sponsored CPA offers: surveys, app installs, gaming, finance quotes, shopping deals and sweepstakes entries in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --surface2:#e6edf2; --ink:#0b1526; --muted:#526174;
+  --line:#d5dee6; --lime:#b8e62e; --lime-ink:#16240a; --blue:#1d5cff; --blue-soft:#e3ebff;
+  --navy:#0b1526; --navy2:#12233d; --amber:#ffb020; --pink:#ff5c7a; --teal:#0db5a6; --violet:#7c5cff;
+  --shadow:0 18px 40px rgba(11,21,38,.10); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#080e18;--surface:#101a2b;--surface2:#16233a;--ink:#eef3f9;--muted:#a7b4c6;--line:#23344e;
+  --blue-soft:#16294f;--shadow:0 18px 40px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,input,select{font:inherit}
+button,[role=button],select,summary{min-height:40px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Archivo,Manrope,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+p{margin:0}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:900;font-size:1.15rem;letter-spacing:-.02em;min-height:40px}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);flex:none}
+.logo span em{font-style:normal;color:var(--blue)}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:700;font-size:.93rem;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
+  font-weight:800;border-radius:12px;padding:12px 20px;min-height:46px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{background:#c9f24d}
+.btn-dark{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.btn-dark{background:#eef3f9;color:#0b1526}}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{padding:9px 16px;min-height:40px;font-size:.92rem}
+
+/* Hero */
+.hero{background:var(--navy);color:#f2f6fb;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 300px at 88% -10%,rgba(184,230,46,.28),transparent 65%),
+  radial-gradient(520px 320px at -10% 110%,rgba(29,92,255,.35),transparent 65%);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding-top:58px;padding-bottom:64px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+  padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.1rem);font-weight:900;margin:20px 0 16px}
+.hero h1 .hl{color:var(--lime)}
+.hero .sub{color:#b9c6d8;font-size:1.08rem;max-width:34rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.hero-note{margin-top:16px;font-size:.85rem;color:#8fa2ba}
+.picks{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px}
+.picks h2{font-size:1rem;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center}
+.picks h2 span{font-family:Manrope,sans-serif;font-size:.75rem;font-weight:800;color:var(--lime-ink);background:var(--lime);padding:3px 9px;border-radius:999px}
+.pick{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.10);text-decoration:none;min-height:56px}
+.pick:last-child{border-bottom:0}
+.pick-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:#0b1526}
+.pick b{display:block;font-size:.98rem;line-height:1.3}
+.pick small{color:#9db0c7;font-weight:600}
+.pick .go{margin-left:auto;color:var(--lime);font-weight:900;font-size:1.1rem}
+.networks{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.networks span{font-size:.8rem;font-weight:800;letter-spacing:.04em;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;color:#cdd9e8}
+
+/* Ad slot */
+.adslot{border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:18px}
+.adslot b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.adslot span{font-size:.88rem;font-weight:600}
+.adslot.wide{min-height:104px;margin:26px 0 0}
+.adslot.box{min-height:250px}
+
+/* Toolbar */
+section{padding:52px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900}
+.sec-head p{color:var(--muted);max-width:36rem;margin-top:8px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+.search svg{flex:none;color:var(--muted)}
+.search input{border:0;background:transparent;color:var(--ink);width:100%;min-height:46px;outline:none;font-weight:600}
+select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px;font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;min-height:40px}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.chip[aria-pressed=true]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}}
+.count{color:var(--muted);font-weight:700;font-size:.9rem;margin:10px 0 18px}
+
+/* Offer cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.card-top{padding:20px 20px 0;display:flex;align-items:flex-start;gap:14px}
+.card-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:#0b1526;flex:none}
+.card-top .cat{font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sponsored{margin-left:auto;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--surface2);color:var(--muted);padding:4px 8px;border-radius:6px;flex:none}
+.card-body{padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.22rem;font-weight:800}
+.card .desc{color:var(--muted);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.meta span{font-size:.78rem;font-weight:700;background:var(--surface2);border-radius:999px;padding:5px 10px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.card-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.card-actions .offer-cta{flex:1}
+.empty{display:none;text-align:center;padding:52px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty b{color:var(--ink);font-family:Archivo,sans-serif;font-size:1.2rem;display:block;margin-bottom:6px}
+
+/* How it works */
+.how{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:26px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--line)}
+.step .num{width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--lime);display:grid;place-items:center;
+  font-family:Archivo,sans-serif;font-weight:900;font-size:1.05rem;margin-bottom:16px}
+@media(prefers-color-scheme:dark){.step .num{background:var(--lime);color:var(--lime-ink)}}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+.split{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;align-items:stretch;margin-top:18px}
+.tips{background:var(--navy);color:#eef3f9;border-radius:var(--radius);padding:28px}
+.tips h3{font-size:1.3rem;margin-bottom:14px}
+.tips ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+.tips li{display:flex;gap:11px;color:#b9c6d8;font-size:.96rem}
+.tips li svg{flex:none;margin-top:3px;color:var(--lime)}
+.tips b{color:#fff}
+
+/* FAQ */
+.faq{max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Archivo,sans-serif;font-size:1.3rem;color:var(--blue);flex:none}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 18px;color:var(--muted)}
+
+/* Footer */
+footer{background:var(--navy);color:#9db0c7;padding:44px 0 34px;font-size:.9rem}
+footer .logo{color:#fff}
+.foot-grid{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer nav{display:flex;gap:4px;flex-wrap:wrap}
+footer nav a{padding:10px 12px;text-decoration:none;font-weight:700;border-radius:10px}
+footer nav a:hover{color:#fff}
+.disclosure{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:20px;line-height:1.65;max-width:62rem}
+
+/* Modal + drawer */
+.overlay{position:fixed;inset:0;background:rgba(5,10,20,.62);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);color:var(--ink);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:26px}
+@media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:22px}}
+.sheet-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.sheet-head h2{font-size:1.45rem;font-weight:900}
+.sheet-head p{color:var(--muted);font-size:.9rem;font-weight:700;margin-top:4px}
+.x{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1.05rem}
+.sheet .desc{color:var(--muted);margin-bottom:16px}
+.checklist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:11px;font-weight:600}
+.checklist svg{flex:none;margin-top:3px;color:var(--teal)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:46px;outline:none}
+.field input:focus{border-color:var(--blue)}
+.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sheet-actions .btn{flex:1}
+.hint{background:var(--blue-soft);border-radius:12px;padding:14px 16px;font-size:.9rem;color:var(--muted);margin-bottom:18px}
+.hint b{color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy);color:#fff;font-weight:700;padding:13px 20px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-color-scheme:dark){.toast{background:#eef3f9;color:#0b1526}}
+
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;padding-top:42px;padding-bottom:48px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .nav nav{display:none}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  section{padding:40px 0}
+  .nav .btn{padding:9px 14px}
+  .hero-ctas .btn{flex:1;padding-left:12px;padding-right:12px}
+  .card-actions{flex-direction:column}
+  .card-actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Top Offers home">
+      <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+      <span>Top<em>Offers</em></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#offers">Offers</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-lime btn-sm" href="#offers" style="margin-left:auto">View offers</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><i></i> Sponsored offers · Updated by the site owner</span>
+        <h1>Today's top offers, <span class="hl">all in one place.</span></h1>
+        <p class="sub">Browse surveys, app installs, games, finance quotes, shopping deals and sweepstakes entries. Pick an offer, follow the steps on the advertiser's page, and complete the action to qualify.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lime" href="#offers">Browse offers
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <p class="hero-note">Free to browse. Every offer is sponsored — terms, eligibility and rewards are set by each advertiser.</p>
+        <div class="networks" aria-label="Ad networks this page is built for">
+          <span>ADBLUEMEDIA</span><span>CPAGRIP</span><span>ADSTERRA</span>
+        </div>
+      </div>
+      <div class="picks" aria-label="Featured offer categories">
+        <h2>Featured picks <span>SPONSORED</span></h2>
+        <a class="pick" href="#offers" data-jump="surveys">
+          <span class="pick-ic" style="background:var(--lime)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span>
+          <span><b>Paid surveys</b><small>Share your opinion · ~5–15 min</small></span><span class="go">→</span>
+        </a>
+        <a class="pick" href="#offers" data-jump="apps">
+          <span class="pick-ic" style="background:var(--amber)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <span><b>App installs</b><small>Install &amp; open · ~2 min</small></span><span class="go">→</span>
+        </a>
+        <a class="pick" href="#offers" data-jump="gaming">
+          <span class="pick-ic" style="background:var(--pink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg></span>
+          <span><b>Play &amp; earn games</b><small>Reach a level · varies</small></span><span class="go">→</span>
+        </a>
+        <a class="pick" href="#offers" data-jump="sweepstakes">
+          <span class="pick-ic" style="background:var(--teal)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V10H3V6.5z"/><path d="M12 5v11M12 5a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></svg></span>
+          <span><b>Sweepstakes entries</b><small>Enter the draw · ~3 min</small></span><span class="go">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="adslot wide" role="complementary" aria-label="Advertisement slot">
+      <b>Advertisement</b>
+      <span>Adsterra banner slot · 728 × 90 — paste your ad code here</span>
+    </div>
+  </div>
+
+  <!-- OFFERS -->
+  <section id="offers">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Browse offers</h2>
+          <p>Filter by category or search. Tap “Details” to see exactly what each offer asks you to do before you start.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" data-open-editor>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Site owner: add your offer links
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="search" type="search" placeholder="Search offers — try “survey” or “game”" aria-label="Search offers">
+        </label>
+        <select id="sort" aria-label="Sort offers">
+          <option value="featured">Sort: Featured</option>
+          <option value="quick">Sort: Quickest first</option>
+          <option value="az">Sort: A to Z</option>
+        </select>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All offers</button>
+        <button class="chip" type="button" data-filter="surveys" aria-pressed="false">Surveys</button>
+        <button class="chip" type="button" data-filter="apps" aria-pressed="false">App installs</button>
+        <button class="chip" type="button" data-filter="gaming" aria-pressed="false">Gaming</button>
+        <button class="chip" type="button" data-filter="finance" aria-pressed="false">Finance</button>
+        <button class="chip" type="button" data-filter="shopping" aria-pressed="false">Shopping</button>
+        <button class="chip" type="button" data-filter="sweepstakes" aria-pressed="false">Sweepstakes</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+
+      <div class="grid" id="grid">
+        <!-- 1 -->
+        <article class="card" data-cat="surveys" data-minutes="10" data-search="paid survey opinion questionnaire cash points">
+          <div class="card-top">
+            <span class="card-ic" style="background:var(--lime)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span>
+            <span class="cat">Surveys</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Share your opinion, earn rewards</h3>
+            <p class="desc">Answer a short questionnaire about products and services you use. Complete it in full to qualify for the reward shown on the offer page.</p>
+            <div class="meta"><span>Action <b>Complete survey</b></span><span>Time <b>~10 min</b></span><span>Device <b>Any</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="survey-1" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="survey-1">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 2 -->
+        <article class="card" data-cat="apps" data-minutes="2" data-search="app install mobile download android ios">
+          <div class="card-top">
+            <span class="card-ic" style="background:var(--amber)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+            <span class="cat">App installs</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Install a free app</h3>
+            <p class="desc">Download the featured app from your app store and open it once. New installs only — check the offer page for device requirements.</p>
+            <div class="meta"><span>Action <b>Install &amp; open</b></span><span>Time <b>~2 min</b></span><span>Device <b>Mobile</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="app-1" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="app-1">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 3 -->
+        <article class="card" data-cat="gaming" data-minutes="30" data-search="game play level reach mobile gaming">
+          <div class="card-top">
+            <span class="card-ic" style="background:var(--pink)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7.5 11v3M6 12.5h3"/></svg></span>
+            <span class="cat">Gaming</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Play a game, reach the target level</h3>
+            <p class="desc">Install the featured game and reach the level stated on the offer page within the time limit to qualify.</p>
+            <div class="meta"><span>Action <b>Reach level</b></span><span>Time <b>Varies</b></span><span>Device <b>Mobile</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="game-1" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="game-1">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 4 -->
+        <article class="card" data-cat="sweepstakes" data-minutes="3" data-search="sweepstakes prize draw enter win gift card">
+          <div class="card-top">
+            <span class="card-ic" style="background:var(--teal)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V10H3V6.5z"/><path d="M12 5v11"/></svg></span>
+            <span class="cat">Sweepstakes</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Enter a prize draw</h3>
+            <p class="desc">Submit your entry on the advertiser's page for a chance to win the prize described there. No purchase is needed unless the official rules say otherwise.</p>
+            <div class="meta"><span>Action <b>Submit entry</b></span><span>Time <b>~3 min</b></span><span>Device <b>Any</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="sweep-1" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="sweep-1">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 5 -->
+        <article class="card" data-cat="finance" data-minutes="5" data-search="finance quote insurance loan credit card compare">
+          <div class="card-top">
+            <span class="card-ic" style="background:#9ec1ff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span>
+            <span class="cat">Finance</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Get a free finance quote</h3>
+            <p class="desc">Answer a few questions to compare quotes from providers. Submitting a quote request is free; any product you choose is between you and the provider.</p>
+            <div class="meta"><span>Action <b>Request quote</b></span><span>Time <b>~5 min</b></span><span>Device <b>Any</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="finance-1" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="finance-1">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 6 -->
+        <article class="card" data-cat="shopping" data-minutes="4" data-search="shopping deal discount cashback coupon store">
+          <div class="card-top">
+            <span class="card-ic" style="background:#ffc4d1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span>
+            <span class="cat">Shopping</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Shopping deals &amp; cashback</h3>
+            <p class="desc">Browse current deals from featured stores. Discounts and cashback rates are shown on the retailer's page and can change at any time.</p>
+            <div class="meta"><span>Action <b>Shop deal</b></span><span>Time <b>~4 min</b></span><span>Device <b>Any</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="shop-1" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="shop-1">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 7 -->
+        <article class="card" data-cat="surveys" data-minutes="15" data-search="survey panel join sign up email">
+          <div class="card-top">
+            <span class="card-ic" style="background:#c9f24d"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span class="cat">Surveys</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Join a survey panel</h3>
+            <p class="desc">Create a free account with a survey panel and confirm your email to start receiving paid survey invitations.</p>
+            <div class="meta"><span>Action <b>Sign up</b></span><span>Time <b>~5 min</b></span><span>Device <b>Any</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="survey-2" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="survey-2">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 8 -->
+        <article class="card" data-cat="apps" data-minutes="6" data-search="app trial subscription free register account">
+          <div class="card-top">
+            <span class="card-ic" style="background:#ffd98a"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7L12 3z"/></svg></span>
+            <span class="cat">App installs</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>Try a featured app or service</h3>
+            <p class="desc">Register for the featured service and complete the first step described on the offer page. Check trial and billing terms before you continue.</p>
+            <div class="meta"><span>Action <b>Register</b></span><span>Time <b>~6 min</b></span><span>Device <b>Any</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="app-2" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="app-2">Details</button>
+            </div>
+          </div>
+        </article>
+        <!-- 9 -->
+        <article class="card" data-cat="gaming" data-minutes="20" data-search="casino slots game play register bonus">
+          <div class="card-top">
+            <span class="card-ic" style="background:#d6ccff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+            <span class="cat">Gaming</span><span class="sponsored">Sponsored</span>
+          </div>
+          <div class="card-body">
+            <h3>New-player game offers</h3>
+            <p class="desc">See current welcome offers from featured game sites. Age and location restrictions apply — read the site's terms before registering.</p>
+            <div class="meta"><span>Action <b>Register</b></span><span>Time <b>~5 min</b></span><span>Device <b>Any</b></span></div>
+            <div class="card-actions">
+              <a class="btn btn-lime offer-cta" href="#" data-offer-id="game-2" rel="sponsored noopener">View offer →</a>
+              <button class="btn btn-ghost" type="button" data-details="game-2">Details</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="empty">
+        <b>No offers match that search</b>
+        Try a different keyword, or clear the filter to see everything.
+        <div style="margin-top:16px"><button class="btn btn-dark btn-sm" type="button" id="reset">Show all offers</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>How it works</h2>
+          <p>Three steps, no account needed on this page.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Pick an offer</h3>
+          <p>Choose a category above and read the details — what you need to do, roughly how long it takes, and which devices it works on.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Complete the action</h3>
+          <p>You'll be taken to the advertiser's page. Follow their instructions exactly — a survey finished in full, an app installed and opened, a level reached.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Qualify for the reward</h3>
+          <p>The advertiser checks the completed action and applies the reward or entry described on their page. Timelines and eligibility are theirs to set.</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="tips">
+          <h3>Before you start</h3>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Read the offer page first.</b> Reward amounts, deadlines and eligibility live there — not on this page.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Use accurate details.</b> Fake information usually disqualifies an offer and can close your account with the advertiser.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>Never pay to “unlock” a reward.</b> Legitimate offers don't ask for an upfront fee to release earnings.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg><span><b>One account per person.</b> Duplicate sign-ups are the most common reason offers don't credit.</span></li>
+          </ul>
+        </div>
+        <div class="adslot box" role="complementary" aria-label="Advertisement slot">
+          <b>Advertisement</b>
+          <span>Adsterra slot · 300 × 250<br>Paste your ad code here</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="sec-head"><div><h2>Questions</h2></div></div>
+      <details>
+        <summary>Is this page free to use?</summary>
+        <p>Yes. Browsing offers costs nothing. Some advertisers may offer paid products or trials on their own pages — always check their pricing and terms before agreeing to anything.</p>
+      </details>
+      <details>
+        <summary>Who pays the rewards?</summary>
+        <p>The advertiser behind each offer. This page links to sponsored offers from networks such as AdBlueMedia and CPAGrip; the advertiser verifies your completed action and handles any reward, entry or payout.</p>
+      </details>
+      <details>
+        <summary>Why didn't my offer credit?</summary>
+        <p>Common reasons: the action wasn't finished in full, you already had an account or the app installed, a VPN or ad blocker interrupted tracking, or the offer's deadline passed. The advertiser's support team can check a specific case.</p>
+      </details>
+      <details>
+        <summary>Are sweepstakes guaranteed?</summary>
+        <p>No. A sweepstakes entry is a chance to win, never a guarantee. Read the official rules on the advertiser's page for prize details, draw dates and eligibility.</p>
+      </details>
+      <details>
+        <summary>I'm the site owner — how do I add my links?</summary>
+        <p>Tap “Site owner: add your offer links” above the offers, paste your AdBlueMedia or CPAGrip tracking link for each card, then download the updated page and publish it. For Adsterra, paste your banner code into the two labelled ad slots in the page file.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+        <span>TopOffers</span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#offers">Offers</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-open-editor>Owner: add links</a>
+      </nav>
+    </div>
+    <p class="disclosure"><strong style="color:#fff">Advertising disclosure:</strong> This page contains sponsored CPA (cost-per-action) offers and advertising slots. When you click an offer and complete the required action, the site owner may earn a commission from the advertiser or network (such as AdBlueMedia, CPAGrip or Adsterra) at no extra cost to you. Rewards, prizes and eligibility are determined solely by each advertiser under their own terms. Nothing on this page guarantees earnings or a prize.</p>
+  </div>
+</footer>
+
+<!-- Offer details modal -->
+<div class="overlay" id="detailsOverlay" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="dTitle">Offer</h2><p id="dMeta"></p></div>
+      <button class="x" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <p class="desc" id="dDesc"></p>
+    <ul class="checklist" id="dSteps"></ul>
+    <div class="sheet-actions">
+      <a class="btn btn-lime" id="dCta" href="#" rel="sponsored noopener">Go to offer →</a>
+      <button class="btn btn-ghost" type="button" data-close>Back to offers</button>
+    </div>
+  </div>
+</div>
+
+<!-- Owner link editor -->
+<div class="overlay" id="editorOverlay" role="dialog" aria-modal="true" aria-labelledby="eTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="eTitle">Add your offer links</h2><p>For the site owner</p></div>
+      <button class="x" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="hint">Paste your tracking link from <b>AdBlueMedia</b> or <b>CPAGrip</b> for each card, tap <b>Apply links</b>, then <b>Download page</b> and publish that file. For <b>Adsterra</b>, paste your banner code into the two labelled ad slots in the downloaded file.</div>
+    <div id="editorFields"></div>
+    <div class="sheet-actions">
+      <button class="btn btn-dark" type="button" id="applyLinks">Apply links</button>
+      <button class="btn btn-lime" type="button" id="downloadPage">Download page</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var grid=document.getElementById('grid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var countEl=document.getElementById('count');
+  var emptyEl=document.getElementById('empty');
+  var searchEl=document.getElementById('search');
+  var sortEl=document.getElementById('sort');
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var activeFilter='all';
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show')},3200);
+  }
+
+  function applyFilters(){
+    var q=searchEl.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var matchCat=(activeFilter==='all'||card.getAttribute('data-cat')===activeFilter);
+      var hay=(card.textContent+' '+(card.getAttribute('data-search')||'')).toLowerCase();
+      var matchQ=(!q||hay.indexOf(q)>-1);
+      var show=matchCat&&matchQ;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    countEl.textContent=visible+(visible===1?' offer':' offers')+(activeFilter==='all'?'':' in this category');
+    emptyEl.style.display=visible?'none':'block';
+    grid.style.display=visible?'':'none';
+  }
+
+  function setFilter(cat){
+    activeFilter=cat;
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-filter')===cat?'true':'false')});
+    applyFilters();
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){setFilter(c.getAttribute('data-filter'))})});
+  searchEl.addEventListener('input',applyFilters);
+  document.getElementById('reset').addEventListener('click',function(){searchEl.value='';setFilter('all')});
+
+  document.querySelectorAll('[data-jump]').forEach(function(a){
+    a.addEventListener('click',function(){setFilter(a.getAttribute('data-jump'))});
+  });
+
+  sortEl.addEventListener('change',function(){
+    var mode=sortEl.value;
+    var sorted=cards.slice();
+    if(mode==='quick')sorted.sort(function(a,b){return (+a.getAttribute('data-minutes'))-(+b.getAttribute('data-minutes'))});
+    if(mode==='az')sorted.sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent)});
+    sorted.forEach(function(c){grid.appendChild(c)});
+  });
+
+  /* Offer details */
+  var DETAILS={
+    'survey-1':{steps:['Open the offer and answer the screening questions honestly.','Complete the full questionnaire — partial surveys usually don\'t qualify.','Keep the confirmation screen until the reward shows as pending.']},
+    'app-1':{steps:['Open the offer on the phone you\'ll install on.','Install the app from the official store link provided.','Open the app once and finish any first-run setup.']},
+    'game-1':{steps:['Install the game through the offer link (new players only).','Reach the target level within the stated time limit.','Don\'t delete and reinstall — it can break tracking.']},
+    'sweep-1':{steps:['Open the entry page and read the official rules.','Submit your entry with accurate contact details.','Watch your inbox — winners are usually notified by email.']},
+    'finance-1':{steps:['Answer the quote questions accurately.','Compare the quotes returned; submitting is free.','Any product you take is agreed directly with the provider.']},
+    'shop-1':{steps:['Open the deal and check the final price at the retailer.','Apply any code exactly as shown before checkout.','Cashback, if offered, follows the retailer\'s own timeline.']},
+    'survey-2':{steps:['Register with a valid email address.','Confirm your email to activate the account.','Complete your profile so surveys match you correctly.']},
+    'app-2':{steps:['Register through the offer link.','Complete the first step described on the offer page.','Check trial end dates and billing terms in your account.']},
+    'game-2':{steps:['Check age and location eligibility on the site.','Register as a new player through the offer link.','Read bonus terms — wagering requirements usually apply.']}
+  };
+  var detailsOverlay=document.getElementById('detailsOverlay');
+  var editorOverlay=document.getElementById('editorOverlay');
+  var checkSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+
+  function openOverlay(el){el.classList.add('open');var f=el.querySelector('input,button,a.btn');if(f)f.focus();}
+  function closeOverlay(el){el.classList.remove('open');}
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click',function(){closeOverlay(detailsOverlay);closeOverlay(editorOverlay);});
+  });
+  [detailsOverlay,editorOverlay].forEach(function(el){
+    el.addEventListener('click',function(e){if(e.target===el)closeOverlay(el);});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){closeOverlay(detailsOverlay);closeOverlay(editorOverlay);}
+  });
+
+  document.querySelectorAll('[data-details]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var id=btn.getAttribute('data-details');
+      var card=btn.closest('.card');
+      document.getElementById('dTitle').textContent=card.querySelector('h3').textContent;
+      document.getElementById('dMeta').textContent=card.querySelector('.cat').textContent+' · Sponsored offer';
+      document.getElementById('dDesc').textContent=card.querySelector('.desc').textContent;
+      var steps=(DETAILS[id]&&DETAILS[id].steps)||[];
+      document.getElementById('dSteps').innerHTML=steps.map(function(s){
+        return '<li>'+checkSvg+'<span>'+s+'</span></li>';
+      }).join('');
+      var cta=card.querySelector('.offer-cta');
+      var dCta=document.getElementById('dCta');
+      dCta.setAttribute('href',cta.getAttribute('href'));
+      dCta.setAttribute('data-offer-id',id);
+      openOverlay(detailsOverlay);
+    });
+  });
+
+  /* CTA behaviour: real links open in a new tab; unset links prompt the owner */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a.offer-cta, #dCta'):null;
+    if(!a)return;
+    var href=a.getAttribute('href');
+    if(!href||href==='#'){
+      e.preventDefault();
+      closeOverlay(detailsOverlay);
+      toast('This offer link isn\'t set yet — site owner, add your tracking link.');
+      openEditor();
+    }else{
+      a.setAttribute('target','_blank');
+    }
+  });
+
+  /* Owner editor */
+  var editorFields=document.getElementById('editorFields');
+  function buildEditor(){
+    editorFields.innerHTML='';
+    document.querySelectorAll('.offer-cta').forEach(function(cta){
+      var id=cta.getAttribute('data-offer-id');
+      var title=cta.closest('.card').querySelector('h3').textContent;
+      var wrap=document.createElement('div');
+      wrap.className='field';
+      var label=document.createElement('label');
+      label.setAttribute('for','link-'+id);
+      label.textContent=title;
+      var input=document.createElement('input');
+      input.id='link-'+id;
+      input.type='url';
+      input.placeholder='https://your-tracking-link…';
+      var current=cta.getAttribute('href');
+      input.value=(current&&current!=='#')?current:'';
+      input.setAttribute('data-target',id);
+      wrap.appendChild(label);wrap.appendChild(input);
+      editorFields.appendChild(wrap);
+    });
+  }
+  function openEditor(){buildEditor();openOverlay(editorOverlay);}
+  document.querySelectorAll('[data-open-editor]').forEach(function(b){
+    b.addEventListener('click',function(e){e.preventDefault();openEditor();});
+  });
+
+  function applyLinks(showToast){
+    var set=0;
+    editorFields.querySelectorAll('input').forEach(function(input){
+      var url=input.value.trim();
+      input.setAttribute('value',url);
+      var cta=document.querySelector('.offer-cta[data-offer-id="'+input.getAttribute('data-target')+'"]');
+      if(cta){
+        if(url){cta.setAttribute('href',url);set++;}
+        else cta.setAttribute('href','#');
+      }
+    });
+    if(showToast)toast(set?set+' offer link'+(set===1?'':'s')+' applied. Download the page to publish it.':'No links entered yet — paste a tracking link first.');
+    return set;
+  }
+  document.getElementById('applyLinks').addEventListener('click',function(){applyLinks(true);});
+
+  document.getElementById('downloadPage').addEventListener('click',function(){
+    applyLinks(false);
+    closeOverlay(editorOverlay);closeOverlay(detailsOverlay);
+    var clone=document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.overlay').forEach(function(el){el.classList.remove('open');});
+    var t=clone.querySelector('#toast');if(t){t.classList.remove('show');t.textContent='';}
+    var html='<!doctype html>\n'+clone.outerHTML;
+    var blob=new Blob([html],{type:'text/html'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download='cpa-offers-landing-page.html';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},2000);
+    toast('Page downloaded — publish that file on your hosting.');
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>
