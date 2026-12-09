@@ -3,414 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/images/logo.svg" type="image/svg+xml">
 <title>Beast Code — Admin</title>
 <meta name="description" content="Beast Code admin panel — manage gift-card offers, tracking links, ad slots, settings and dashboard. Not linked from the public site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0713; --surface:#171226; --surface2:#221a38; --ink:#f4f1ff; --muted:#b3a9d6;
-  --line:#2e2450; --lime:#b8e62e; --blue:#1d5cff; --amber:#ffb020; --pink:#ff5c7a; --teal:#0db5a6; --violet:#7c5cff;
-  --g-grad:linear-gradient(135deg,#00d2ff,#00c853);
-  --g-glow:rgba(0,200,83,.55);
-  --shadow:0 18px 40px rgba(0,0,0,.45); --radius:20px;
+  --bg:#f4f6fb; --surface:#fff; --ink:#0f172a; --muted:#5b6478; --line:#e3e7f0;
+  --brand:#059669; --brand-dark:#047857; --indigo:#4f46e5; --amber:#b45309; --amber-bg:#fef3c7;
+  --green-bg:#dcfce7; --red-bg:#fee2e2; --red:#991b1b; --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  background-image:radial-gradient(700px 420px at 85% -5%,rgba(124,92,255,.28),transparent 65%),radial-gradient(600px 400px at -10% 30%,rgba(0,210,255,.14),transparent 65%),radial-gradient(500px 380px at 50% 110%,rgba(255,92,122,.12),transparent 65%)}
-a{color:inherit}
-button,input,select{font:inherit}
-button,[role=button],select,summary{min-height:40px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:Archivo,Manrope,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+img{max-width:100%}
+a{color:var(--indigo)}
+button,input,select,textarea{font:inherit}
+button,[role=button],select,summary{min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.02em}
 p{margin:0}
-
-/* Header */
-header{position:sticky;top:0;z-index:40;background:rgba(11,7,19,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.02em;min-height:40px}
-.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff5c7a,#7c5cff,#00d2ff);display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 6px 18px rgba(124,92,255,.5)}
-.logo span em{font-style:normal;background:linear-gradient(90deg,#ff5c7a,#ffb020,#00d2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav nav{display:flex;gap:4px;margin-left:auto}
-.nav nav a{text-decoration:none;font-weight:700;font-size:.93rem;padding:10px 12px;border-radius:10px;color:var(--muted)}
-.nav nav a:hover{color:var(--ink);background:var(--surface2)}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
-  font-weight:800;border-radius:14px;padding:12px 20px;min-height:46px;transition:transform .15s,box-shadow .2s,background .15s}
-.btn:active{transform:scale(.96)}
-.btn-glow{background:linear-gradient(135deg,#ff5c7a,#7c5cff);color:#fff;box-shadow:0 10px 26px rgba(124,92,255,.45)}
-.btn-glow:hover{box-shadow:0 14px 32px rgba(255,92,122,.5);transform:translateY(-1px)}
-.btn-lime{background:var(--lime);color:#16240a}
-.btn-lime:hover{background:#c9f24d}
-.btn-dark{background:#fff;color:#0b1526}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn-sm{padding:9px 16px;min-height:40px;font-size:.92rem}
-.admin-btn{background:rgba(255,255,255,.08);border:1.5px solid var(--line);color:var(--ink)}
-
-/* Hero */
-.hero{overflow:hidden;position:relative}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;padding-top:56px;padding-bottom:60px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
-  padding:7px 13px;border-radius:999px;font-size:.82rem;font-weight:700}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,230,46,.6)}50%{box-shadow:0 0 0 6px rgba(184,230,46,0)}}
-.hero h1{font-size:clamp(2.5rem,5.8vw,4.3rem);font-weight:900;margin:20px 0 16px}
-.hero h1 .hl{background:linear-gradient(90deg,#ff5c7a,#ffb020,#00d2ff,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{color:var(--muted);font-size:1.08rem;max-width:34rem}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-note{margin-top:16px;font-size:.85rem;color:var(--muted)}
-.brand-strip{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.brand-strip div{display:flex;gap:10px;width:max-content;animation:slide 22s linear infinite}
-.brand-strip span{font-size:.82rem;font-weight:800;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);white-space:nowrap;background:rgba(255,255,255,.04)}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-/* Floating gift cards */
-.stage{position:relative;height:340px}
-.gcard{position:absolute;width:250px;border-radius:20px;padding:20px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
-.gcard b{display:block;font-family:Archivo,sans-serif;font-size:1.25rem;line-height:1.15}
-.gcard small{opacity:.85;font-weight:700}
-.gcard .amt{font-family:Archivo,sans-serif;font-weight:900;font-size:2rem;margin-top:14px}
-.gcard .code{margin-top:8px;font-family:monospace;letter-spacing:.2em;font-size:.8rem;opacity:.85}
-.gcard.g1{top:6px;left:8px;background:linear-gradient(135deg,#00a8e8,#00c853);transform:rotate(-6deg)}
-.gcard.g2{top:96px;right:0;background:linear-gradient(135deg,#ff9900,#ff5e00);transform:rotate(5deg);animation-delay:1.2s}
-.gcard.g3{bottom:0;left:52px;background:linear-gradient(135deg,#1a1a1a,#4b4b4b);border:1px solid #555;transform:rotate(-2deg);animation-delay:2.2s}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
-
-/* Ad slot */
-.adslot{border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);color:var(--muted);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:18px}
-.adslot b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.adslot span{font-size:.88rem;font-weight:600}
-.adslot.wide{min-height:104px;margin:26px 0 0}
-.adslot.box{min-height:250px}
-
-/* Sections */
-section{padding:52px 0}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900}
-.sec-head p{color:var(--muted);max-width:36rem;margin-top:8px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.search{flex:1 1 240px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
-.search svg{flex:none;color:var(--muted)}
-.search input{border:0;background:transparent;color:var(--ink);width:100%;min-height:46px;outline:none;font-weight:600}
-select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px;font-weight:700;cursor:pointer}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
-  padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;min-height:40px;transition:transform .15s}
-.chip:hover{color:var(--ink);transform:translateY(-1px)}
-.chip[aria-pressed=true]{background:linear-gradient(135deg,#ff5c7a,#7c5cff);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(124,92,255,.45)}
-.count{color:var(--muted);font-weight:700;font-size:.9rem;margin:10px 0 18px}
-
-/* Gift cards */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative;
-  transition:transform .2s,box-shadow .25s,border-color .2s;animation:rise .5s ease both}
-.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.25);box-shadow:0 26px 54px rgba(0,0,0,.55)}
-.card:active{transform:scale(.97)}
-.card::before{content:"";height:6px;background:var(--brand-grad,linear-gradient(135deg,#7c5cff,#00d2ff))}
-.card-top{padding:20px 20px 0;display:flex;align-items:flex-start;gap:14px}
-.card-ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;flex:none;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:1.5rem;background:var(--brand-grad,linear-gradient(135deg,#7c5cff,#00d2ff));box-shadow:0 10px 22px var(--brand-glow,rgba(124,92,255,.45))}
-.card-top .cat{font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.sponsored{margin-left:auto;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
-  background:rgba(255,255,255,.1);color:var(--muted);padding:4px 8px;border-radius:6px;flex:none}
-.card-body{padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:1.28rem;font-weight:800}
-.card .desc{color:var(--muted);font-size:.95rem}
-.vals{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.vals span{font-size:.8rem;font-weight:800;color:var(--muted)}
-.val-btn{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.88rem;cursor:pointer;min-height:36px;transition:transform .15s}
-.val-btn:active{transform:scale(.94)}
-.val-btn[aria-pressed=true]{background:var(--brand-grad,linear-gradient(135deg,#7c5cff,#00d2ff));border-color:transparent;color:#fff}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.meta span{font-size:.78rem;font-weight:700;background:rgba(255,255,255,.07);border-radius:999px;padding:5px 10px;color:var(--muted)}
-.meta b{color:var(--ink)}
-.card-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}
-.card-actions .offer-cta{flex:1}
-.empty{display:none;text-align:center;padding:52px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
-.empty b{color:var(--ink);font-family:Archivo,sans-serif;font-size:1.2rem;display:block;margin-bottom:6px}
-
-/* How it works */
-.how{background:rgba(255,255,255,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{padding:26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:transform .2s}
-.step:hover{transform:translateY(-4px)}
-.step .num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff5c7a,#7c5cff);color:#fff;display:grid;place-items:center;
-  font-family:Archivo,sans-serif;font-weight:900;font-size:1.05rem;margin-bottom:16px}
-.step h3{font-size:1.15rem;margin-bottom:8px}
-.step p{color:var(--muted);font-size:.95rem}
-.split{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;align-items:stretch;margin-top:18px}
-.tips{background:linear-gradient(135deg,#1c1440,#241a4d);color:#eef3f9;border-radius:var(--radius);padding:28px;border:1px solid var(--line)}
-.tips h3{font-size:1.3rem;margin-bottom:14px}
-.tips ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
-.tips li{display:flex;gap:11px;color:#c6bde8;font-size:.96rem}
-.tips li svg{flex:none;margin-top:3px;color:var(--lime)}
-.tips b{color:#fff}
-
-/* FAQ */
-.faq{max-width:820px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:800;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:Archivo,sans-serif;font-size:1.3rem;color:var(--pink);flex:none}
-details[open] summary::after{content:"–"}
-details p{padding:0 20px 18px;color:var(--muted)}
-
-/* Footer */
-footer{background:#080512;color:#9db0c7;padding:44px 0 34px;font-size:.9rem;border-top:1px solid var(--line)}
-footer .logo{color:#fff}
-.foot-grid{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
-footer nav{display:flex;gap:4px;flex-wrap:wrap}
-footer nav a{padding:10px 12px;text-decoration:none;font-weight:700;border-radius:10px}
-footer nav a:hover{color:#fff}
-.disclosure{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:20px;line-height:1.65;max-width:62rem}
-
-/* Modal */
-.overlay{position:fixed;inset:0;background:rgba(5,10,20,.7);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
-.overlay.open{display:flex}
-.sheet{background:var(--surface);color:var(--ink);width:min(640px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:26px;border:1px solid var(--line)}
-@media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:22px}}
-.sheet-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
-.sheet-head h2{font-size:1.45rem;font-weight:900}
-.sheet-head p{color:var(--muted);font-size:.9rem;font-weight:700;margin-top:4px}
-.x{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1.05rem}
-.sheet .desc{color:var(--muted);margin-bottom:16px}
-.checklist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
-.checklist li{display:flex;gap:11px;font-weight:600}
-.checklist svg{flex:none;margin-top:3px;color:var(--teal)}
-.field{margin-bottom:14px}
-.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
-.field input{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:46px;outline:none}
-.field input:focus{border-color:var(--violet)}
-.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.sheet-actions .btn{flex:1}
-.hint{background:rgba(124,92,255,.15);border-radius:12px;padding:14px 16px;font-size:.9rem;color:var(--muted);margin-bottom:18px}
-.hint b{color:var(--ink)}
-.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:#fff;color:#0b1526;font-weight:700;padding:13px 20px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:920px){
-  .hero-grid{grid-template-columns:1fr;padding-top:42px;padding-bottom:48px}
-  .stage{height:300px;max-width:420px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr}
-  .nav nav{display:none}
-}
-@media(max-width:600px){
-  .grid{grid-template-columns:1fr}
-  section{padding:40px 0}
-  .nav .btn{padding:9px 14px}
-  .hero-ctas .btn{flex:1;padding-left:12px;padding-right:12px}
-  .card-actions{flex-direction:column}
-  .card-actions .btn{width:100%}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-
-/* --- Admin: tabs, forms, dashboard --- */
-.tabs{display:flex;gap:6px}
-.tabs button{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem;cursor:pointer;min-height:40px}
-.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#ff5c7a,#7c5cff);color:#fff;border-color:transparent}
-.view{display:none}
-.view.active{display:block}
-.backend-note{font-size:.85rem;font-weight:700;padding:8px 12px;border-radius:999px;background:rgba(124,92,255,.2);color:var(--muted)}
-.backend-note.bad{background:#ffe1e1;color:#8a1f1f}
-.admin-hero{background:linear-gradient(135deg,#241a4d,#3b1f5e);border:1px solid var(--line);border-radius:24px;padding:26px;margin-bottom:20px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:1.2rem}
+.logo img{width:40px;height:40px;border-radius:11px;display:block}
+.admin-badge{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--green-bg);color:#14532d;padding:5px 11px;border-radius:999px}
+.nav nav{margin-left:auto}
+.nav nav a{text-decoration:none;font-weight:700;font-size:.93rem;padding:10px 14px;border-radius:10px;color:var(--muted)}
+.nav nav a:hover{color:var(--ink);background:#f1f5f9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px;min-height:48px;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-green{background:var(--brand);color:#fff}
+.btn-green:hover{background:var(--brand-dark)}
+.btn-indigo{background:var(--indigo);color:#fff}
+.btn-white{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-white:hover{border-color:#cbd5e1}
+.btn-sm{padding:10px 15px;min-height:44px;font-size:.9rem}
+.btn:disabled{opacity:.6;cursor:wait}
+.admin-note{background:var(--green-bg);border:1px solid #86efac;border-radius:12px;padding:14px 16px;font-size:.92rem;color:#14532d;margin:22px 0 18px}
+.admin-note b{color:#052e16}
+.admin-hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}
 .admin-hero h2{font-size:1.6rem}
-.admin-hero p{color:var(--muted);margin-top:8px;max-width:44rem}
+.admin-hero p{color:var(--muted);margin-top:8px;max-width:46rem}
+.backend-status{display:block;margin-top:14px;font-size:.88rem;font-weight:700;color:var(--muted);background:#f1f5f9;border-radius:10px;padding:10px 14px}
+.backend-status.ok{color:#14532d;background:var(--green-bg)}
+.backend-status.bad{color:var(--red);background:var(--red-bg)}
 .subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.subtabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;min-height:44px}
-.subtabs button[aria-pressed=true]{background:#fff;color:#0b1526;border-color:#fff}
+.subtabs button{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:12px;padding:11px 20px;font-weight:700;cursor:pointer;min-height:48px}
+.subtabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .admin-section{display:none}
 .admin-section.active{display:block}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.stat b{font-family:Archivo,sans-serif;font-size:1.9rem;display:block;line-height:1.1}
-.stat span{color:var(--muted);font-weight:700;font-size:.88rem}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.stat b{font-size:1.9rem;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-weight:600;font-size:.88rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
 .panel h3{font-size:1.2rem;margin-bottom:14px}
+.panel.editing{outline:3px solid var(--indigo);outline-offset:2px;box-shadow:0 0 0 6px rgba(79,70,229,.15),var(--shadow)}
+.edit-banner{display:none;background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;border-radius:10px;padding:12px 14px;font-weight:700;font-size:.92rem;margin-bottom:14px}
+.edit-banner.show{display:block}
+.hint{background:#f1f5f9;border-radius:10px;padding:12px 14px;font-size:.9rem;color:var(--muted);margin-bottom:16px}
+.hint b{color:var(--ink)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-grid .full{grid-column:1/-1}
-.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);padding:12px 14px;min-height:46px;outline:none;font:inherit}
-.field textarea{min-height:90px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--violet)}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:12px 14px;min-height:48px;outline:none;font:inherit}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
 table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
-.tbl th{text-align:left;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1.5px solid var(--line)}
-.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}
 .tbl .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
-.badge{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--muted)}
-.badge.paused{background:#ffe1e1;color:#8a1f1f}
-.badge.active{background:#dff5c0;color:#2c4a05}
+.tbl .offer-cell{display:flex;align-items:center;gap:10px;min-width:180px}
+.tbl .offer-cell img{width:36px;height:36px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:4px;flex:none}
+.tbl .offer-cell img.amazon{padding:8px 4px}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#f1f5f9;color:var(--muted)}
+.badge.paused{background:var(--red-bg);color:var(--red)}
+.badge.active{background:var(--green-bg);color:#14532d}
+.link-ok{color:#14532d;font-weight:700}
+.link-no{color:var(--muted);font-weight:600}
 .chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.bar i{display:block;width:100%;max-width:44px;background:linear-gradient(180deg,#ff5c7a,#7c5cff);border-radius:8px 8px 0 0;min-height:3px}
-.bar span{font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.bar i{display:block;width:100%;max-width:44px;background:var(--brand);border-radius:8px 8px 0 0;min-height:3px}
+.bar span{font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .bar b{font-size:.8rem}
 .muted{color:var(--muted)}
+footer{background:#0f172a;color:#94a3b8;padding:36px 0 30px;font-size:.9rem;margin-top:20px}
+footer a{color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:24px;background:var(--ink);color:#fff;font-weight:600;padding:14px 22px;border-radius:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:920px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* --- Admin panel: distinct control-panel look --- */
-body{background:#0d1526;background-image:radial-gradient(700px 380px at 85% -5%,rgba(16,185,129,.16),transparent 65%),radial-gradient(600px 380px at -10% 30%,rgba(59,130,246,.14),transparent 65%)}
-header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
-.admin-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.admin-top .logo-mark{background:linear-gradient(135deg,#10b981,#0ea5e9);box-shadow:0 6px 18px rgba(16,185,129,.45)}
-.admin-badge{font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;background:#10b981;color:#04120c;padding:4px 10px;border-radius:999px}
-.admin-note{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:12px;padding:12px 16px;font-size:.9rem;color:#a7f3d0;margin-bottom:18px}
-.admin-note b{color:#ecfdf5}
-.panel,.stat{transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease}
-.panel:hover{transform:translateY(-2px);box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.subtabs button[aria-pressed=true]{background:#10b981;color:#04120c;border-color:#10b981}
-.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#10b981,#0ea5e9);color:#fff;border-color:transparent}
-.btn-lime{background:#10b981;color:#04120c}
-.btn-lime:hover{background:#34d399}
-.admin-hero{background:linear-gradient(135deg,#0f2a22,#123a5c);border:1px solid #1e293b}
-
+/* --- Subtle motion (admin) --- */
+.admin-hero,.panel,.stat{animation:fadeUp .45s ease both}
+.admin-section.active .panel:nth-child(2){animation-delay:.05s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mini-marquee{overflow:hidden;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;margin-bottom:18px}
+.mini-marquee-track{display:flex;gap:12px;width:max-content;animation:marquee 30s linear infinite}
+.mini-marquee-track span{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.mini-marquee-track img{height:22px;width:auto;object-fit:contain}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.admin-hero,.panel,.stat,.mini-marquee-track{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap nav admin-top">
+  <div class="wrap nav">
     <a class="logo" href="/" aria-label="Back to Beast Code site">
-      <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5 4 12l4.5 4.5"/><path d="M15.5 7.5 20 12l-4.5 4.5"/><path d="M12 3.5c-1.4 0-2.4 1-2.4 2.1 0 1.2 1.1 1.9 2.4 1.9s2.4-.7 2.4-1.9c0-1.1-1-2.1-2.4-2.1z" fill="#fff" stroke="none" opacity=".9"/></svg></span>
-      <span>Beast <em>Code</em></span>
+      <img src="/images/logo.svg" alt="Beast Code logo" width="40" height="40">
+      <span>Beast Code</span>
     </a>
     <span class="admin-badge">Admin</span>
-    <nav aria-label="Admin" style="margin-left:auto;display:flex;gap:4px">
-      <a href="/" style="text-decoration:none;font-weight:700;font-size:.93rem;padding:10px 12px;border-radius:10px;color:var(--muted)">← Back to site</a>
-    </nav>
+    <nav aria-label="Admin"><a href="/">← Back to site</a></nav>
   </div>
 </header>
 <main>
   <div class="wrap">
-      <div class="admin-note" style="margin-top:22px"><b>Private admin page.</b> This panel is <b>not linked from the public site</b> — bookmark this URL (<b>/admin.html</b>) to come back. Anyone who knows this URL can edit offers, because there is no login yet.</div>
-    <section>
-      <div class="wrap">
-        <div class="admin-hero">
-          <h2>Admin — control this website</h2>
-          <p>Everything the owner needs in one place: gift-card offers and tracking links, ad slots, site settings, and the dashboard. Every change saves to the backend and shows on the public page straight away. <span id="adminBackendNote" class="backend-note">Backend: checking…</span></p>
-        </div>
-        <div class="subtabs" role="group" aria-label="Admin sections">
-          <button type="button" data-admin-tab="manage" aria-pressed="true">Manage offers</button>
-          <button type="button" data-admin-tab="dashboard" aria-pressed="false">Dashboard</button>
-        </div>
-
-        <!-- Admin: Manage -->
-        <div class="admin-section active" id="admin-manage">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:14px">
-            <button class="btn btn-ghost btn-sm" type="button" id="loadStarter">Load 5 gift-card offers</button>
-            <button class="btn btn-ghost btn-sm" type="button" id="resetClicks">Reset click stats</button>
-          </div>
-          <div class="panel">
-            <h3 id="offerFormTitle">Add a new offer</h3>
-            <div class="hint">Paste <b>your own tracking link</b> for each gift card below. When a visitor taps the offer, the click is recorded first, then they are redirected to your link to sign up / log in.</div>
-            <form id="offerForm">
-              <input type="hidden" id="fId">
-              <div class="form-grid">
-                <div class="field"><label for="fTitle">Title *</label><input id="fTitle" required placeholder="e.g. Amazon Gift Card"></div>
-                <div class="field"><label for="fCategory">Category</label><select id="fCategory"><option value="gift-cards">Gift Cards</option><option value="surveys">Surveys</option><option value="apps">App installs</option><option value="gaming">Gaming</option><option value="finance">Finance</option><option value="shopping">Shopping</option><option value="sweepstakes">Sweepstakes</option></select></div>
-                <div class="field"><label for="fNetwork">Network</label><select id="fNetwork"><option>My Link</option><option>AdBlueMedia</option><option>CPAGrip</option><option>Adsterra</option></select></div>
-                <div class="field"><label for="fAction">Action</label><input id="fAction" placeholder="e.g. Claim gift card"></div>
-                <div class="field"><label for="fMinutes">Time (minutes)</label><input id="fMinutes" type="number" min="1" value="3"></div>
-                <div class="field"><label for="fDevice">Device</label><select id="fDevice"><option>Any</option><option>Mobile</option><option>Desktop</option></select></div>
-                <div class="field"><label for="fPayout">Payout (optional)</label><input id="fPayout" placeholder="e.g. $1.20 or leave blank"></div>
-                <div class="field"><label for="fStatus">Status</label><select id="fStatus"><option value="active">Active</option><option value="paused">Paused</option></select></div>
-                <div class="field full"><label for="fDesc">Description</label><textarea id="fDesc" placeholder="One or two honest lines about what the visitor has to do. No guaranteed amounts."></textarea></div>
-                <div class="field full"><label for="fLink">Your tracking link *</label><input id="fLink" type="url" placeholder="https://your-tracking-link…"></div>
-                <div class="field full"><label for="fSteps">Steps (one per line)</label><textarea id="fSteps" placeholder="Tap this offer&#10;Sign up or log in on the advertiser's page&#10;Follow the instructions there to qualify"></textarea></div>
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-                <button class="btn btn-lime" type="submit" id="offerSubmit">Save offer</button>
-                <button class="btn btn-ghost" type="button" id="offerCancel" hidden>Cancel edit</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="panel">
-            <h3>All offers (<span id="manageCount">0</span>)</h3>
-            <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Category</th><th>Network</th><th>Link</th><th>Clicks</th><th>Status</th><th></th></tr></thead><tbody id="manageRows"></tbody></table></div>
-          </div>
-
-          <div class="panel">
-            <h3>Ad slots (Adsterra)</h3>
-            <form id="slotForm" style="margin-bottom:16px">
-              <div class="form-grid">
-                <div class="field"><label for="sLabel">Label</label><input id="sLabel" placeholder="e.g. Adsterra banner · 728 × 90"></div>
-                <div class="field"><label for="sSize">Size</label><input id="sSize" placeholder="728 × 90"></div>
-                <div class="field"><label for="sPosition">Position</label><select id="sPosition"><option value="top">Top (wide)</option><option value="sidebar">Sidebar (box)</option></select></div>
-                <div class="field"><label for="sLink">Destination link</label><input id="sLink" type="url" placeholder="https://…"></div>
-              </div>
-              <div style="margin-top:14px"><button class="btn btn-dark" type="submit">Add ad slot</button></div>
-            </form>
-            <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Label</th><th>Size</th><th>Position</th><th>Clicks</th><th></th></tr></thead><tbody id="slotRows"></tbody></table></div>
-          </div>
-
-          <div class="panel">
-            <h3>Site settings</h3>
-            <form id="settingsForm">
-              <div class="form-grid">
-                <div class="field"><label for="setName">Site name</label><input id="setName"></div>
-                <div class="field full"><label for="setHeadline">Headline</label><input id="setHeadline"></div>
-                <div class="field full"><label for="setSub">Sub-headline</label><textarea id="setSub"></textarea></div>
-              </div>
-              <div style="margin-top:14px"><button class="btn btn-lime" type="submit">Save settings</button></div>
-            </form>
-          </div>
-        </div>
-
-        <!-- Admin: Dashboard -->
-        <div class="admin-section" id="admin-dashboard">
-          <div class="stats">
-            <div class="stat"><b id="statClicks">0</b><span>Total clicks</span></div>
-            <div class="stat"><b id="statToday">0</b><span>Clicks today</span></div>
-            <div class="stat"><b id="statConv">0</b><span>Conversions</span></div>
-            <div class="stat"><b id="statRev">$0.00</b><span>Revenue recorded</span></div>
-          </div>
-          <div class="panel"><h3>Clicks — last 7 days</h3><div class="chart" id="chart"></div></div>
-          <div class="panel"><h3>Top offers</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Network</th><th>Clicks</th><th>Conversions</th><th>Revenue</th></tr></thead><tbody id="topRows"></tbody></table></div></div>
-          <div class="panel">
-            <h3>Record a conversion</h3>
-            <p class="muted" style="margin-bottom:14px">Conversions are reported by your network. Add them here with the payout so revenue is tracked.</p>
-            <form id="convForm">
-              <div class="form-grid">
-                <div class="field"><label for="cOffer">Offer</label><select id="cOffer"></select></div>
-                <div class="field"><label for="cAmount">Payout ($) *</label><input id="cAmount" type="number" step="0.01" min="0" required placeholder="e.g. 2.50"></div>
-                <div class="field full"><label for="cNote">Note (optional)</label><input id="cNote" placeholder="e.g. Network postback / manual check"></div>
-              </div>
-              <div style="margin-top:14px"><button class="btn btn-lime" type="submit">Record conversion</button></div>
-            </form>
-            <div style="overflow-x:auto;margin-top:18px"><table class="tbl"><thead><tr><th>Offer</th><th>Amount</th><th>When</th><th>Note</th><th></th></tr></thead><tbody id="convRows"></tbody></table></div>
-          </div>
-          <div class="panel"><h3>Recent clicks</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer / slot</th><th>Network</th><th>When</th></tr></thead><tbody id="clickRows"></tbody></table></div></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn btn-ghost btn-sm" type="button" id="csvClicks">Export clicks (CSV)</button>
-            <button class="btn btn-ghost btn-sm" type="button" id="csvConv">Export conversions (CSV)</button>
-          </div>
-        </div>
+    <div class="admin-note"><b>Private admin page.</b> This panel is <b>not linked from the public site</b> — bookmark this URL (<b>/admin.html</b>) to come back. Anyone who knows this URL can edit offers, because there is no login yet.</div>
+    <div class="admin-hero">
+      <h2>Admin — control this website</h2>
+      <p>Everything the owner needs in one place: gift-card offers and tracking links, ad slots, site settings, and the dashboard. Every change saves to the backend and shows on the public page straight away.</p>
+      <span class="backend-status" id="adminBackendNote">Backend: checking…</span>
+    </div>
+    <div class="mini-marquee" aria-label="Gift card brands">
+      <div class="mini-marquee-track">
+        <span><img src="/images/google-play.svg" alt="Google Play logo"> Google Play</span>
+        <span><img src="/images/amazon.svg" alt="Amazon logo"> Amazon</span>
+        <span><img src="/images/xbox.svg" alt="Xbox logo"> Xbox</span>
+        <span><img src="/images/apple.svg" alt="Apple logo"> Apple</span>
+        <span><img src="/images/paypal.svg" alt="PayPal logo"> PayPal</span>
+        <span><img src="/images/apple-pay.svg" alt="Apple Pay logo"> Apple Pay</span>
+        <span><img src="/images/google-play.svg" alt="Google Play logo"> Google Play</span>
+        <span><img src="/images/amazon.svg" alt="Amazon logo"> Amazon</span>
+        <span><img src="/images/xbox.svg" alt="Xbox logo"> Xbox</span>
+        <span><img src="/images/apple.svg" alt="Apple logo"> Apple</span>
+        <span><img src="/images/paypal.svg" alt="PayPal logo"> PayPal</span>
+        <span><img src="/images/apple-pay.svg" alt="Apple Pay logo"> Apple Pay</span>
       </div>
+    </div>
+    <div class="subtabs" role="group" aria-label="Admin sections">
+      <button type="button" data-admin-tab="manage" aria-pressed="true">Manage offers</button>
+      <button type="button" data-admin-tab="dashboard" aria-pressed="false">Dashboard</button>
+    </div>
+
+    <div class="admin-section active" id="admin-manage">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:14px">
+        <button class="btn btn-white btn-sm" type="button" id="loadStarter">Load 5 gift-card offers</button>
+        <button class="btn btn-white btn-sm" type="button" id="resetClicks">Reset click stats</button>
+      </div>
+      <div class="panel" id="offerPanel">
+        <div class="edit-banner" id="editBanner"></div>
+        <h3 id="offerFormTitle">Add a new offer</h3>
+        <div class="hint"><b>How to edit:</b> find the offer in “All offers” below, tap its <b>Edit</b> button, change the link (or anything else) in this form, then tap the green <b>Save offer</b> button. You will see “Offer updated and saved” and the table will show “link ✓”.</div>
+        <form id="offerForm">
+          <input type="hidden" id="fId">
+          <div class="form-grid">
+            <div class="field"><label for="fTitle">Title *</label><input id="fTitle" required placeholder="e.g. Amazon Gift Card"></div>
+            <div class="field"><label for="fCategory">Category</label><select id="fCategory"><option value="gift-cards">Gift Cards</option><option value="surveys">Surveys</option><option value="apps">App installs</option><option value="gaming">Gaming</option><option value="finance">Finance</option><option value="shopping">Shopping</option><option value="sweepstakes">Sweepstakes</option></select></div>
+            <div class="field"><label for="fNetwork">Network</label><select id="fNetwork"><option>My Link</option><option>AdBlueMedia</option><option>CPAGrip</option><option>Adsterra</option></select></div>
+            <div class="field"><label for="fAction">Action</label><input id="fAction" placeholder="e.g. Claim gift card"></div>
+            <div class="field"><label for="fMinutes">Time (minutes)</label><input id="fMinutes" type="number" min="1" value="3"></div>
+            <div class="field"><label for="fDevice">Device</label><select id="fDevice"><option>Any</option><option>Mobile</option><option>Desktop</option></select></div>
+            <div class="field"><label for="fPayout">Payout (optional)</label><input id="fPayout" placeholder="e.g. $1.20 or leave blank"></div>
+            <div class="field"><label for="fStatus">Status</label><select id="fStatus"><option value="active">Active</option><option value="paused">Paused</option></select></div>
+            <div class="field full"><label for="fDesc">Description</label><textarea id="fDesc" placeholder="One or two honest lines about what the visitor has to do. No guaranteed amounts."></textarea></div>
+            <div class="field full"><label for="fLink">Your tracking link</label><input id="fLink" type="url" placeholder="https://your-tracking-link…"></div>
+            <div class="field full"><label for="fSteps">Steps (one per line)</label><textarea id="fSteps" placeholder="Tap this offer&#10;Sign up or log in on the advertiser's page&#10;Follow the instructions there to qualify"></textarea></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn btn-green" type="submit" id="offerSubmit">Save offer</button>
+            <button class="btn btn-white" type="button" id="offerCancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel" id="offersPanel">
+        <h3>All offers (<span id="manageCount">0</span>)</h3>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Category</th><th>Network</th><th>Link</th><th>Clicks</th><th>Status</th><th></th></tr></thead><tbody id="manageRows"></tbody></table></div>
+      </div>
+
+      <div class="panel">
+        <h3>Ad slots (Adsterra)</h3>
+        <form id="slotForm" style="margin-bottom:16px">
+          <div class="form-grid">
+            <div class="field"><label for="sLabel">Label</label><input id="sLabel" placeholder="e.g. Adsterra banner · 728 × 90"></div>
+            <div class="field"><label for="sSize">Size</label><input id="sSize" placeholder="728 × 90"></div>
+            <div class="field"><label for="sPosition">Position</label><select id="sPosition"><option value="top">Top (wide)</option><option value="sidebar">Sidebar (box)</option></select></div>
+            <div class="field"><label for="sLink">Destination link</label><input id="sLink" type="url" placeholder="https://…"></div>
+          </div>
+          <div style="margin-top:14px"><button class="btn btn-indigo" type="submit">Add ad slot</button></div>
+        </form>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Label</th><th>Size</th><th>Position</th><th>Clicks</th><th></th></tr></thead><tbody id="slotRows"></tbody></table></div>
+      </div>
+
+      <div class="panel">
+        <h3>Site settings</h3>
+        <form id="settingsForm">
+          <div class="form-grid">
+            <div class="field"><label for="setName">Site name</label><input id="setName"></div>
+            <div class="field full"><label for="setHeadline">Headline</label><input id="setHeadline"></div>
+            <div class="field full"><label for="setSub">Sub-headline</label><textarea id="setSub"></textarea></div>
+          </div>
+          <div style="margin-top:14px"><button class="btn btn-green" type="submit" id="settingsSubmit">Save settings</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="admin-section" id="admin-dashboard">
+      <div class="stats">
+        <div class="stat"><b id="statClicks">0</b><span>Total clicks</span></div>
+        <div class="stat"><b id="statToday">0</b><span>Clicks today</span></div>
+        <div class="stat"><b id="statConv">0</b><span>Conversions</span></div>
+        <div class="stat"><b id="statRev">$0.00</b><span>Revenue recorded</span></div>
+      </div>
+      <div class="panel"><h3>Clicks — last 7 days</h3><div class="chart" id="chart"></div></div>
+      <div class="panel"><h3>Top offers</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer</th><th>Network</th><th>Clicks</th><th>Conversions</th><th>Revenue</th></tr></thead><tbody id="topRows"></tbody></table></div></div>
+      <div class="panel">
+        <h3>Record a conversion</h3>
+        <p class="muted" style="margin-bottom:14px">Conversions are reported by your network. Add them here with the payout so revenue is tracked.</p>
+        <form id="convForm">
+          <div class="form-grid">
+            <div class="field"><label for="cOffer">Offer</label><select id="cOffer"></select></div>
+            <div class="field"><label for="cAmount">Payout ($) *</label><input id="cAmount" type="number" step="0.01" min="0" required placeholder="e.g. 2.50"></div>
+            <div class="field full"><label for="cNote">Note (optional)</label><input id="cNote" placeholder="e.g. Network postback / manual check"></div>
+          </div>
+          <div style="margin-top:14px"><button class="btn btn-green" type="submit">Record conversion</button></div>
+        </form>
+        <div style="overflow-x:auto;margin-top:18px"><table class="tbl"><thead><tr><th>Offer</th><th>Amount</th><th>When</th><th>Note</th><th></th></tr></thead><tbody id="convRows"></tbody></table></div>
+      </div>
+      <div class="panel"><h3>Recent clicks</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Offer / slot</th><th>Network</th><th>When</th></tr></thead><tbody id="clickRows"></tbody></table></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-white btn-sm" type="button" id="csvClicks">Export clicks (CSV)</button>
+        <button class="btn btn-white btn-sm" type="button" id="csvConv">Export conversions (CSV)</button>
+      </div>
+    </div>
   </div>
 </main>
 <footer>
   <div class="wrap">
-    <p class="disclosure"><strong style="color:#fff">Beast Code — Admin.</strong> <span id="adminSiteName">Beast Code</span> control panel. Changes save to the backend (Vercel Blob) and show on the public page straight away. <a href="/" style="color:#fff;font-weight:800">Back to site →</a></p>
+    <p><strong style="color:#fff">Beast Code — Admin.</strong> <span id="adminSiteName">Beast Code</span> control panel. Changes save to the backend (Vercel Blob) and show on the public page straight away. <a href="/">Back to site →</a></p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
-
   var state = null;
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
   var CAT_LABEL = {'gift-cards':'Gift Cards',surveys:'Surveys',apps:'App installs',gaming:'Gaming',finance:'Finance',shopping:'Shopping',sweepstakes:'Sweepstakes'};
-  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400); }
+  var BRAND_IMG = {'google-play':'/images/google-play.svg','amazon':'/images/amazon.svg','xbox':'/images/xbox.svg','apple':'/images/apple.svg','paypal':'/images/paypal.svg'};
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 4200); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmtDate(ts){ return new Date(ts).toLocaleString(); }
   function fmtDay(ts){ return new Date(ts).toLocaleDateString(undefined, {weekday:'short'}); }
@@ -421,25 +270,31 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
     return data;
   }
   function clickCountFor(id){ return state.clicks.filter(function(c){ return c.offerId === id || c.slotId === id; }).length; }
+  function showAdminTab(tab){
+    document.querySelectorAll('[data-admin-tab]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-admin-tab') === tab ? 'true' : 'false'); });
+    document.getElementById('admin-manage').classList.toggle('active', tab === 'manage');
+    document.getElementById('admin-dashboard').classList.toggle('active', tab === 'dashboard');
+  }
+  document.querySelectorAll('[data-admin-tab]').forEach(function(b){ b.addEventListener('click', function(){ showAdminTab(b.getAttribute('data-admin-tab')); }); });
   async function loadState(){
     var data = await api('/api/state');
     state = data;
     var anote = document.getElementById('adminBackendNote');
-    if (data.persisted) { if (anote) anote.textContent = 'Backend: connected (Vercel Blob)'; }
-    else { if (anote) anote.textContent = 'Backend: NOT saving — Blob token missing'; }
+    if (data.persisted) { anote.textContent = 'Backend: connected (Vercel Blob) — changes save.'; anote.classList.add('ok'); }
+    else { anote.textContent = 'Backend: NOT saving — Blob token missing.'; anote.classList.add('bad'); }
     document.getElementById('adminSiteName').textContent = data.settings.siteName;
     renderAll();
   }
   function renderAll(){ if (!state) return; renderManage(); renderDashboard(); }
-  /* ---------- Admin: Manage ---------- */
   function renderManage(){
     document.getElementById('manageCount').textContent = state.offers.length;
     document.getElementById('manageRows').innerHTML = state.offers.map(function(o){
-      return '<tr><td><b>' + esc(o.title) + '</b><br><span class="muted">' + esc(o.desc).slice(0, 80) + '</span></td><td>' + esc(CAT_LABEL[o.category] || o.category) + '</td><td>' + esc(o.network) + '</td><td>' + (o.link ? '<a href="' + esc(o.link) + '" target="_blank" rel="noopener">link ✓</a>' : '<span class="muted">no link</span>') + '</td><td>' + clickCountFor(o.id) + '</td><td><span class="badge ' + o.status + '">' + o.status + '</span></td>'
-        + '<td><div class="rowbtns"><button class="btn btn-ghost btn-sm" type="button" data-edit-offer="' + o.id + '">Edit</button><button class="btn btn-ghost btn-sm" type="button" data-toggle-offer="' + o.id + '">' + (o.status === 'paused' ? 'Resume' : 'Pause') + '</button><button class="btn btn-ghost btn-sm" type="button" data-del-offer="' + o.id + '">Delete</button></div></td></tr>';
+      var img = BRAND_IMG[o.id] || '/images/logo.svg';
+      return '<tr><td><div class="offer-cell"><img src="' + img + '" alt="' + esc(o.title) + ' logo" class="' + (o.id === 'amazon' ? 'amazon' : '') + '"><span><b>' + esc(o.title) + '</b><br><span class="muted">' + esc(o.desc).slice(0, 80) + '</span></span></div></td><td>' + esc(CAT_LABEL[o.category] || o.category) + '</td><td>' + esc(o.network) + '</td><td>' + (o.link ? '<a class="link-ok" href="' + esc(o.link) + '" target="_blank" rel="noopener">link ✓</a>' : '<span class="link-no">no link</span>') + '</td><td>' + clickCountFor(o.id) + '</td><td><span class="badge ' + o.status + '">' + o.status + '</span></td>'
+        + '<td><div class="rowbtns"><button class="btn btn-white btn-sm" type="button" data-edit-offer="' + o.id + '">Edit</button><button class="btn btn-white btn-sm" type="button" data-toggle-offer="' + o.id + '">' + (o.status === 'paused' ? 'Resume' : 'Pause') + '</button><button class="btn btn-white btn-sm" type="button" data-del-offer="' + o.id + '">Delete</button></div></td></tr>';
     }).join('');
     document.getElementById('slotRows').innerHTML = state.adSlots.map(function(s){
-      return '<tr><td><b>' + esc(s.label) + '</b></td><td>' + esc(s.size) + '</td><td>' + esc(s.position) + '</td><td>' + clickCountFor(s.id) + '</td><td><div class="rowbtns"><button class="btn btn-ghost btn-sm" type="button" data-del-slot="' + s.id + '">Delete</button></div></td></tr>';
+      return '<tr><td><b>' + esc(s.label) + '</b></td><td>' + esc(s.size) + '</td><td>' + esc(s.position) + '</td><td>' + clickCountFor(s.id) + '</td><td><div class="rowbtns"><button class="btn btn-white btn-sm" type="button" data-del-slot="' + s.id + '">Delete</button></div></td></tr>';
     }).join('');
     document.getElementById('setName').value = state.settings.siteName;
     document.getElementById('setHeadline').value = state.settings.headline;
@@ -452,8 +307,19 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
     if (data.ok) { state = data; renderAll(); }
     return data;
   }
+  function clearEditMode(){
+    document.getElementById('offerForm').reset();
+    document.getElementById('fId').value = '';
+    document.getElementById('offerFormTitle').textContent = 'Add a new offer';
+    document.getElementById('offerCancel').hidden = true;
+    document.getElementById('editBanner').classList.remove('show');
+    document.getElementById('offerPanel').classList.remove('editing');
+    document.getElementById('offerSubmit').textContent = 'Save offer';
+  }
   document.getElementById('offerForm').addEventListener('submit', async function(e){
     e.preventDefault();
+    var btn = document.getElementById('offerSubmit');
+    btn.disabled = true; btn.textContent = 'Saving…';
     var offer = {
       id: document.getElementById('fId').value || undefined,
       title: document.getElementById('fTitle').value,
@@ -469,34 +335,30 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
       steps: document.getElementById('fSteps').value,
     };
     try {
-      if (offer.id) { await admin('updateOffer', {offer: offer}); toast('Offer updated and saved.'); }
-      else { await admin('createOffer', {offer: offer}); toast('Offer added and saved.'); }
-      e.target.reset();
-      document.getElementById('fId').value = '';
-      document.getElementById('offerFormTitle').textContent = 'Add a new offer';
-      document.getElementById('offerCancel').hidden = true;
+      if (offer.id) { await admin('updateOffer', {offer: offer}); toast('✓ Offer updated and saved — "' + offer.title + '" now shows link ✓ in the table below.'); }
+      else { await admin('createOffer', {offer: offer}); toast('✓ Offer added and saved.'); }
+      var wasEditing = !!offer.id;
+      clearEditMode();
+      if (wasEditing) document.getElementById('offersPanel').scrollIntoView({behavior:'smooth', block:'start'});
     } catch (err) { toast('Could not save: ' + err.message); }
+    btn.disabled = false; btn.textContent = 'Save offer';
   });
-  document.getElementById('offerCancel').addEventListener('click', function(){
-    document.getElementById('offerForm').reset();
-    document.getElementById('fId').value = '';
-    document.getElementById('offerFormTitle').textContent = 'Add a new offer';
-    this.hidden = true;
-  });
+  document.getElementById('offerCancel').addEventListener('click', function(){ clearEditMode(); toast('Edit cancelled — nothing was changed.'); });
   document.getElementById('slotForm').addEventListener('submit', async function(e){
     e.preventDefault();
     try {
       await admin('createAdSlot', {slot: {label: document.getElementById('sLabel').value, size: document.getElementById('sSize').value, position: document.getElementById('sPosition').value, link: document.getElementById('sLink').value}});
-      toast('Ad slot added and saved.');
-      e.target.reset();
+      toast('✓ Ad slot added and saved.'); e.target.reset();
     } catch (err) { toast('Could not save: ' + err.message); }
   });
   document.getElementById('settingsForm').addEventListener('submit', async function(e){
     e.preventDefault();
+    var btn = document.getElementById('settingsSubmit'); btn.disabled = true; btn.textContent = 'Saving…';
     try {
       await admin('saveSettings', {settings: {siteName: document.getElementById('setName').value, headline: document.getElementById('setHeadline').value, subheadline: document.getElementById('setSub').value}});
-      toast('Settings saved.');
+      toast('✓ Settings saved.');
     } catch (err) { toast('Could not save: ' + err.message); }
+    btn.disabled = false; btn.textContent = 'Save settings';
   });
   document.getElementById('loadStarter').addEventListener('click', async function(){
     if (!confirm('Replace all offers and ad slots with the 5 gift-card offers?')) return;
@@ -523,10 +385,17 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
       document.getElementById('fDesc').value = o.desc;
       document.getElementById('fLink').value = o.link || '';
       document.getElementById('fSteps').value = (o.steps || []).join('\n');
-      document.getElementById('offerFormTitle').textContent = 'Edit offer';
+      document.getElementById('offerFormTitle').textContent = 'Edit offer: ' + o.title;
       document.getElementById('offerCancel').hidden = false;
+      document.getElementById('offerSubmit').textContent = 'Save changes';
+      var banner = document.getElementById('editBanner');
+      banner.textContent = '✏️ Editing "' + o.title + '" — change the tracking link below, then tap the green “Save changes” button.';
+      banner.classList.add('show');
+      document.getElementById('offerPanel').classList.add('editing');
       showAdminTab('manage');
-      window.scrollTo({top: 0});
+      document.getElementById('offerPanel').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(function(){ document.getElementById('fLink').focus({preventScroll:true}); }, 450);
+      toast('Editing "' + o.title + '" — paste the link, then tap Save changes.');
       return;
     }
     var tg = e.target.closest('[data-toggle-offer]');
@@ -536,8 +405,6 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
     var ds = e.target.closest('[data-del-slot]');
     if (ds) { if (!confirm('Delete this ad slot?')) return; try { await admin('deleteAdSlot', {slotId: ds.getAttribute('data-del-slot')}); toast('Ad slot deleted.'); } catch (err) { toast(err.message); } }
   });
-
-  /* ---------- Admin: Dashboard ---------- */
   function renderDashboard(){
     if (!state) return;
     var clicks = state.clicks;
@@ -567,7 +434,7 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
       return '<tr><td><b>' + esc(t.o.title) + '</b></td><td>' + esc(t.o.network) + '</td><td>' + t.clicks + '</td><td>' + t.convs + '</td><td>$' + t.rev.toFixed(2) + '</td></tr>';
     }).join('') || '<tr><td colspan="5" class="muted">No offers yet.</td></tr>';
     document.getElementById('convRows').innerHTML = state.conversions.slice(0, 30).map(function(c){
-      return '<tr><td><b>' + esc(c.label) + '</b></td><td>$' + Number(c.amount).toFixed(2) + '</td><td>' + fmtDate(c.ts) + '</td><td>' + esc(c.note || '') + '</td><td><button class="btn btn-ghost btn-sm" type="button" data-del-conv="' + c.id + '">Delete</button></td></tr>';
+      return '<tr><td><b>' + esc(c.label) + '</b></td><td>$' + Number(c.amount).toFixed(2) + '</td><td>' + fmtDate(c.ts) + '</td><td>' + esc(c.note || '') + '</td><td><button class="btn btn-white btn-sm" type="button" data-del-conv="' + c.id + '">Delete</button></td></tr>';
     }).join('') || '<tr><td colspan="5" class="muted">No conversions recorded yet.</td></tr>';
     document.getElementById('clickRows').innerHTML = clicks.slice(0, 30).map(function(c){
       return '<tr><td><b>' + esc(c.label) + '</b></td><td>' + esc(c.network) + '</td><td>' + fmtDate(c.ts) + '</td></tr>';
@@ -579,8 +446,7 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
     e.preventDefault();
     try {
       await admin('recordConversion', {conversion: {offerId: document.getElementById('cOffer').value, amount: document.getElementById('cAmount').value, note: document.getElementById('cNote').value}});
-      toast('Conversion recorded.');
-      e.target.reset();
+      toast('✓ Conversion recorded.'); e.target.reset();
     } catch (err) { toast('Could not record: ' + err.message); }
   });
   document.addEventListener('click', async function(e){
@@ -601,10 +467,7 @@ header{background:rgba(13,21,38,.92);border-bottom:1px solid #1e293b}
   document.getElementById('csvConv').addEventListener('click', function(){
     downloadCsv('beast-code-conversions.csv', [['When','Offer','Amount ($)','Note']].concat(state.conversions.map(function(c){ return [new Date(c.ts).toISOString(), c.label, c.amount, c.note || '']; })));
   });
-
-
   loadState().catch(function(e){ toast('Backend error: ' + e.message); });
-
 })();
 </script>
 </body>

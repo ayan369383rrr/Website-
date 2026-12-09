@@ -17,20 +17,33 @@ owner's own tracking link, where the visitor signs up / logs in.
 ## How it works
 
 - Frontend: two separate pages, no admin on the public page:
-  - `public/index.html` — public Beast Code gift-card page only (hero,
-    offers, value picker, how-it-works, FAQ, disclosure). No admin
-    buttons, links or sections anywhere on it.
-  - `public/admin.html` — separate, distinct admin panel (dark
-    control-panel style, "Beast Code — Admin"), reachable at
+  - `public/index.html` — public Beast Code gift-card page only (hero
+    with real brand logos, offers, value picker, how-it-works, FAQ,
+    disclosure). No admin buttons, links or sections anywhere on it.
+  - `public/admin.html` — separate, distinct admin panel (light,
+    clean control-panel style, "Beast Code — Admin"), reachable at
     `/admin.html` (and `/admin`, rewritten to it). Not linked from the
     public site — bookmark the URL. It has Manage offers, ad slots,
     site settings and Dashboard, using the same API and Blob store.
-  - Logo: original Beast Code mark (code chevrons + gift knot, drawn in
-    SVG) — no MrBeast logo/likeness, no copied brand logos; each gift
-    card uses a stylised brand-colour tile with the brand name in text.
-  - 3D / visuals: layered gift-card visuals with gradients, depth,
-    shadows, tilt on hover/press (pointer), floating hero elements and
-    a shine sweep on each card. Mobile-first, reduced-motion respected.
+    Edit flow: tap Edit in "All offers" → the form is highlighted,
+    scrolled to and focused, its title changes to "Edit offer: …",
+    then Save shows a clear success toast and the table updates to
+    "link ✓".
+  - Logo: original Beast Code mark in `public/images/logo.svg` (indigo
+    gift/code mark, drawn in SVG) — no MrBeast logo/likeness.
+  - Real brand images: every offer shows its real brand logo, saved
+    locally in `public/images/` so they load from the site:
+    Google Play (Simple Icons, green), Amazon (Wikimedia Commons
+    official Amazon logo), Xbox (Wikimedia Commons official Xbox
+    logo), Apple (Simple Icons, black), PayPal (Simple Icons, blue),
+    plus Apple Pay (Simple Icons) on the Apple card / hero. Logos are
+    shown to identify each gift card; no brand endorses the site.
+  - UI/UX (bright store redesign, Dec 2026): light background, white
+    cards, large tap targets, real logo tiles on every card, brand
+    gradient gift-card visual, value picker, search / brand chips /
+    sort. No dark aurora theme, no overlapping badges — the admin
+    backend status is its own line. Mobile-first, reduced-motion
+    respected.
   - Empty links: a Claim button for an offer with no link yet stays
     tappable, shows an amber "Link not set yet" note on the card, and
     tapping it shows a clear toast — it never fails silently.
